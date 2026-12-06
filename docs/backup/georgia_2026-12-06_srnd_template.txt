@@ -1,0 +1,8754 @@
+﻿focus_tree = {
+	id = Georgia_Focus
+
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = GEO
+		}
+	}
+
+	default = no
+	continuous_focus_position = { x = 1100 y = 700 }
+
+	### Black Monday ###
+	focus = {
+		id = GEO_black_monday
+		icon = GFX_HUN_blackest_monday
+		available = {
+			always = no
+		}
+		cost = 0
+		x = 3
+		y = 0
+
+		ai_will_do = {
+			factor = 100
+		}
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_black_monday"
+			custom_effect_tooltip = unlock_focuses
+		}
+	}
+	focus = {
+		id = GEO_pipeline_issue
+		icon = GFX_goal_NFA_review_economy
+		available = {
+			has_idea = GEO_black_monday_hits
+		}
+		cost = 2
+		relative_position_id = GEO_black_monday
+		x = 0
+		y = 1
+
+		ai_will_do = {
+			factor = 20
+		}
+		prerequisite = {
+			focus = GEO_black_monday
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_pipeline_issue"
+			custom_effect_tooltip = "德格关系濒临破裂" 	# The Fate of the German-Georgian Relationship lies in the Balance
+			country_event = geo.2
+		}
+	}
+	focus = {
+		id = GEO_pipeline_seized
+		icon = GFX_goal_skull_treaty
+		available = {
+			has_country_flag = GEO_end_treaty
+		}
+
+		prerequisite = {
+			focus = GEO_pipeline_issue
+		}
+		cost = 2
+		relative_position_id = GEO_pipeline_issue
+		x = -1
+		y = 1
+
+		mutually_exclusive = {
+			focus = GEO_kept_pipeline
+		}
+
+		ai_will_do = {
+			factor = 20
+		}
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_pipeline_seized"
+			remove_ideas = GEO_treaty_of_poti_idea
+			add_timed_idea = {
+				idea = GEO_economic_fallout_of_treaty_of_poti_idea
+				days = 120
+			}
+			activate_targeted_decision = { target = RUS decision = GEO_join_moscow_accord }
+		}
+	}
+	focus = {
+		id = GEO_kept_pipeline
+		icon = GFX_germanprimacy
+		available = {
+			has_country_flag = GEO_keep_treaty
+		}
+		prerequisite = {
+			focus = GEO_pipeline_issue
+		}
+		cost = 2
+		relative_position_id = GEO_pipeline_issue
+		x = 1
+		y = 1
+
+		mutually_exclusive = {
+			focus = GEO_pipeline_seized
+		}
+
+		ai_will_do = {
+			factor = 20
+		}
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_kept_pipeline"
+			swap_ideas = {
+				remove_idea = GEO_treaty_of_poti_idea
+				add_idea = GEO_treaty_of_poti_idea2
+			}
+			activate_targeted_decision = { target = GER decision = GEO_join_reichspakt_decision }
+		}
+	}
+	focus = {
+		id = GEO_nationalisation
+		icon = GFX_RUS_Partial_Nationalization
+
+		prerequisite = {
+			focus = GEO_pipeline_seized
+		}
+		cost = 4
+		relative_position_id = GEO_pipeline_seized
+		x = -1
+		y = 1
+
+		ai_will_do = {
+			factor = 20
+		}
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_nationalisation"
+			random_owned_controlled_state = {
+				prioritize = { 231 }
+				limit = {
+					is_core_of = ROOT
+					free_building_slots = { building = industrial_complex size > 0 include_locked = yes }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	focus = {
+		id = GEO_farmers_fund
+		icon = GFX_USA_sweep_farm_tariffs
+
+		prerequisite = {
+			focus = GEO_nationalisation
+		}
+		cost = 4
+		relative_position_id = GEO_nationalisation
+		x = 0
+		y = 1
+
+		ai_will_do = {
+			factor = 20
+		}
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_farmers_fund"
+			add_ideas = GEO_farmers_relief
+		}
+	}
+	focus = {
+		id = GEO_seize_companies
+		icon = GFX_focus_rus_industry
+
+		prerequisite = {
+			focus = GEO_pipeline_seized
+		}
+		cost = 4
+		relative_position_id = GEO_pipeline_seized
+		x = -3
+		y = 1
+
+		ai_will_do = {
+			factor = 20
+		}
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_seize_companies"
+			swap_ideas = {
+				remove_idea = GEO_black_monday_hits
+				add_idea = GEO_black_monday_2
+			}
+		}
+	}
+	focus = {
+		id = GEO_expand_batumi_harbour
+		icon = GFX_USA_ports_atlantic
+
+		prerequisite = {
+			focus = GEO_seize_companies
+		}
+		available = {
+			1188 = { is_owned_and_controlled_by = ROOT }
+		}
+		cost = 4
+		relative_position_id = GEO_seize_companies
+		x = 0
+		y = 1
+
+		ai_will_do = {
+			factor = 20
+		}
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_expand_batumi_harbour"
+			1188 = {
+				add_building_construction = {
+					type = coastal_bunker
+					level = 3
+					province = 772
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = naval_base
+					level = 3
+					province = 772
+					instant_build = yes
+				}
+			}
+		}
+	}
+	focus = {
+		id = GEO_dam
+		icon = GFX_goal_VNC_vajont_dam
+		prerequisite = {
+			focus = GEO_expand_batumi_harbour
+		}
+		prerequisite = {
+			focus = GEO_farmers_fund
+		}
+		cost = 4
+		relative_position_id = GEO_farmers_fund
+		x = -1
+		y = 1
+
+		ai_will_do = {
+			factor = 20
+		}
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_dam"
+			custom_effect_tooltip = GEO_dam_tooltip
+			hidden_effect = {
+				activate_mission = GEO_Dam_mission
+			}
+		}
+	}
+	focus = {
+		id = GEO_state_bank
+		icon = GFX_goal_generic_banking_legislation
+
+		prerequisite = {
+			focus = GEO_pipeline_seized
+			focus = GEO_kept_pipeline
+		}
+		cost = 4
+		relative_position_id = GEO_pipeline_seized
+		x = 1
+		y = 1
+
+		ai_will_do = {
+			factor = 20
+		}
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_state_bank"
+			add_political_power = 90
+			add_stability = 0.02
+		}
+	}
+	focus = {
+		id = GEO_infrastructure_program
+		icon = GFX_BAY_RAILWAYS
+
+		prerequisite = {
+			focus = GEO_state_bank
+		}
+		cost = 4
+		relative_position_id = GEO_state_bank
+		x = 0
+		y = 1
+
+		ai_will_do = {
+			factor = 20
+		}
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_infrastructure_program"
+			random_owned_controlled_state = {
+				prioritize = { 1188 }
+				limit = {
+					is_core_of = ROOT
+					free_building_slots = { building = infrastructure size > 0  }
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	focus = {
+		id = GEO_modernize_existing_industry
+		icon = GFX_goal_KIV_modern
+
+		prerequisite = {
+			focus = GEO_infrastructure_program
+		}
+		cost = 6
+		relative_position_id = GEO_infrastructure_program
+		x = 0
+		y = 1
+
+		ai_will_do = {
+			factor = 20
+		}
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_modernize_existing_industry"
+			add_tech_bonus = {
+				name = GEO_modernize_existing_industry
+				bonus = 1
+				uses = 1
+				category = construction_tech
+			}
+		}
+	}
+	focus = {
+		id = GEO_bailouts
+		icon = GFX_goal_bag_of_money
+
+		prerequisite = {
+			focus = GEO_kept_pipeline
+		}
+		cost = 4
+		relative_position_id = GEO_kept_pipeline
+		x = 1
+		y = 1
+
+		ai_will_do = {
+			factor = 20
+		}
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_bailouts"
+			add_political_power = -100
+			swap_ideas = {
+				remove_idea = GEO_black_monday_hits
+				add_idea = GEO_black_monday_2
+			}
+		}
+	}
+	focus = {
+		id = GEO_manganese
+		icon = GFX_RUS_Money_For_Industrialization
+
+		prerequisite = {
+			focus = GEO_bailouts
+		}
+		cost = 4
+		relative_position_id = GEO_bailouts
+		x = 0
+		y = 1
+
+		ai_will_do = {
+			factor = 20
+		}
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_manganese"
+			add_political_power = -25
+			random_owned_controlled_state = {
+				prioritize = { 231 }
+				limit = {
+					is_core_of = ROOT
+					free_building_slots = { building = industrial_complex size > 0 include_locked = yes }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	focus = {
+		id = GEO_tiflis_coal_power_plant
+		icon = GFX_RUS_Rural_Electro
+
+		prerequisite = {
+			focus = GEO_manganese
+		}
+		prerequisite = {
+			focus = GEO_krupp
+		}
+		cost = 4
+		relative_position_id = GEO_manganese
+		x = 1
+		y = 1
+
+		ai_will_do = {
+			factor = 20
+		}
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_tiflis_coal_power_plant"
+			custom_effect_tooltip = GEO_coal_tooltip
+			hidden_effect = {
+				activate_mission = GEO_coal_mission
+			}
+		}
+	}
+	focus = {
+		id = GEO_german_recovery_model
+		icon = GFX_MAF_african_war_industries
+
+		prerequisite = {
+			focus = GEO_kept_pipeline
+		}
+		cost = 4
+		relative_position_id = GEO_kept_pipeline
+		x = 3
+		y = 1
+
+		ai_will_do = {
+			factor = 20
+		}
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_german_recovery_model"
+			random_owned_controlled_state = {
+				prioritize = { 231 }
+				limit = {
+					is_core_of = ROOT
+					free_building_slots = { building = arms_factory size > 0 include_locked = yes }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	focus = {
+		id = GEO_krupp
+		icon = GFX_goal_LEP_krupp_industial
+
+		prerequisite = {
+			focus = GEO_german_recovery_model
+		}
+		cost = 4
+		relative_position_id = GEO_german_recovery_model
+		x = 0
+		y = 1
+
+		ai_will_do = {
+			factor = 20
+		}
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_krupp"
+			random_owned_controlled_state = {
+				prioritize = { 231 }
+				limit = {
+					is_core_of = ROOT
+					free_building_slots = { building = industrial_complex size > 0 include_locked = yes }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = available_designer
+			show_ideas_tooltip = krupp_georgia
+			custom_effect_tooltip = tooltip_white_line
+			activate_targeted_decision = { target = 1188 decision = GEO_krupp_kutais }
+			activate_targeted_decision = { target = 231 decision = GEO_extra_railroad }
+		}
+	}
+	focus = {
+		id = GEO_the_azeri_armenian_pipeline
+		icon = GFX_goal_generic_pipeline
+
+		prerequisite = {
+			focus = GEO_modernize_existing_industry
+		}
+		prerequisite = {
+			focus = GEO_tiflis_coal_power_plant
+			focus = GEO_dam
+		}
+		available = {
+			is_subject = no
+			AZE = { is_ally_of_ROOT = no }
+		}
+		bypass_if_unavailable = yes
+		
+		cost = 4
+		relative_position_id = GEO_modernize_existing_industry
+		x = 0
+		y = 1
+
+		ai_will_do = {
+			factor = 15
+		}
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_the_azeri_armenian_pipeline"
+			country_event = geo.3
+		}
+	}
+	focus = {
+		id = GEO_black_monday_solved
+		icon = GFX_GRU_german_industrial_miracle-4038
+
+		prerequisite = {
+			focus = GEO_the_azeri_armenian_pipeline
+		}
+		cost = 4
+		relative_position_id = GEO_the_azeri_armenian_pipeline
+		x = 0
+		y = 1
+
+		ai_will_do = {
+			factor = 20
+		}
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_black_monday_solved"
+			remove_ideas = GEO_black_monday_2
+			add_political_power = 50
+			if = {
+				limit = { has_idea = GEO_food_commission }
+				remove_ideas = GEO_food_commission
+			}
+			if = {
+				limit = { has_idea = GEO_food_imports }
+				remove_ideas = GEO_food_imports
+			}
+		}
+	}
+	focus = {
+		id = GEO_army_focus
+		icon = GFX_goal_georgian_army
+		available_if_capitulated = yes
+		cost = 6
+		x = 7
+		y = 8
+
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 4
+				has_war = yes
+			}
+			modifier = {
+				factor = 2
+				date > 1937.1.1
+			}
+			modifier = {
+				factor = 2
+				date > 1938.1.1
+			}
+		}
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_army_focus"
+			country_event = geo.5
+			army_experience = 25
+		}
+	}
+	focus = {
+		id = GEO_officer_training_scheme
+		icon = GFX_goal_LPD_white_officer_primacy
+		cost = 6
+		prerequisite = {
+			focus = GEO_army_focus
+		}
+		x = 0
+		y = 1
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 4
+				has_war = yes
+			}
+			modifier = {
+				factor = 2
+				date > 1937.1.1
+			}
+			modifier = {
+				factor = 2
+				date > 1938.1.1
+			}
+		}
+		relative_position_id = GEO_army_focus
+
+		available_if_capitulated = yes
+
+		available = {
+			has_completed_focus = GEO_pipeline_issue
+		}
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_officer_training_scheme"
+			add_doctrine_cost_reduction = {
+				name = GEO_officer_training_scheme
+				cost_reduction = 0.5
+				uses = 1
+				category = land_doctrine
+			}
+		}
+	}
+	focus = {
+		id = GEO_small_arms_development
+		icon = GFX_BBR_building_our_arms
+		cost = 6
+		prerequisite = {
+			focus = GEO_officer_training_scheme
+		}
+		x = -1
+		y = 2
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 4
+				has_war = yes
+			}
+			modifier = {
+				factor = 2
+				date > 1937.1.1
+			}
+			modifier = {
+				factor = 2
+				date > 1938.1.1
+			}
+		}
+		relative_position_id = GEO_army_focus
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_small_arms_development"
+			add_tech_bonus = {
+				name = GEO_small_arms_development
+				bonus = 1
+				uses = 1
+				category = infantry_weapons
+			}
+		}
+	}
+	focus = {
+		id = GEO_artillery_investments
+		icon = GFX_goal_generic_mountain_artillery
+		cost = 6
+		prerequisite = {
+			focus = GEO_small_arms_development
+		}
+		x = -2
+		y = 3
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 4
+				has_war = yes
+			}
+			modifier = {
+				factor = 2
+				date > 1937.1.1
+			}
+			modifier = {
+				factor = 2
+				date > 1938.1.1
+			}
+		}
+		relative_position_id = GEO_army_focus
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_artillery_investments"
+			add_tech_bonus = {
+				name = GEO_artillery_investments
+				bonus = 1
+				uses = 1
+				category = artillery
+			}
+		}
+	}
+	focus = {
+		id = GEO_aa_investments
+		icon = GFX_focus_generic_air_defense2
+		cost = 6
+		prerequisite = {
+			focus = GEO_artillery_investments
+		}
+		x = -3
+		y = 4
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 4
+				has_war = yes
+			}
+			modifier = {
+				factor = 2
+				date > 1937.1.1
+			}
+			modifier = {
+				factor = 2
+				date > 1938.1.1
+			}
+		}
+		relative_position_id = GEO_army_focus
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_aa_investments"
+			add_tech_bonus = {
+				name = GEO_aa_investments
+				bonus = 1
+				uses = 1
+				category = cat_anti_air
+			}
+		}
+	}
+	focus = {
+		id = GEO_at_investments
+		icon = GFX_focus_generic_tank_destroyer
+		cost = 6
+		prerequisite = {
+			focus = GEO_artillery_investments
+		}
+		x = -1
+		y = 4
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 4
+				has_war = yes
+			}
+			modifier = {
+				factor = 2
+				date > 1937.1.1
+			}
+			modifier = {
+				factor = 2
+				date > 1938.1.1
+			}
+		}
+		relative_position_id = GEO_army_focus
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_at_investments"
+			add_tech_bonus = {
+				name = GEO_at_investments
+				bonus = 1
+				uses = 1
+				category = cat_anti_tank
+			}
+		}
+	}
+	focus = {
+		id = GEO_special_operations
+		icon = GFX_goal_generic_army_training
+		cost = 6
+		prerequisite = { focus= GEO_officer_training_scheme }
+		x = 1
+		y = 2
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 4
+				has_war = yes
+			}
+			modifier = {
+				factor = 2
+				date > 1937.1.1
+			}
+			modifier = {
+				factor = 2
+				date > 1938.1.1
+			}
+		}
+		relative_position_id = GEO_army_focus
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_special_operations"
+			add_tech_bonus = {
+				name = GEO_special_operations
+				bonus = 1
+				uses = 1
+				category = mountaineers_tech
+				category = signal_company_tech
+				category = recon_tech
+			}
+		}
+	}
+	focus = {
+		id = GEO_support_equipment_development
+		icon = GFX_goal_generic_support_equipment
+		cost = 6
+		prerequisite = { focus= GEO_special_operations }
+		x = 0
+		y = 3
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 4
+				has_war = yes
+			}
+			modifier = {
+				factor = 2
+				date > 1937.1.1
+			}
+			modifier = {
+				factor = 2
+				date > 1938.1.1
+			}
+		}
+		relative_position_id = GEO_army_focus
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_support_equipment_development"
+			add_tech_bonus = {
+				name = GEO_support_equipment_development
+				bonus = 1
+				uses = 1
+				category = support_tech
+			}
+		}
+	}
+	focus = {
+		id = GEO_mountaineers
+		icon = GFX_goal_generic_mountain_warfare2
+		cost = 6
+		prerequisite = { focus= GEO_special_operations }
+		x = 2
+		y = 3
+		ai_will_do = {
+			factor = 8
+			modifier = {
+				factor = 4
+				has_war = yes
+			}
+			modifier = {
+				factor = 2
+				date > 1937.1.1
+			}
+			modifier = {
+				factor = 2
+				date > 1938.1.1
+			}
+		}
+		relative_position_id = GEO_army_focus
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_mountaineers"
+			custom_effect_tooltip = GEO_new_division
+			hidden_effect = { set_technology = { tech_ski_infantry = 1 popup = no } }
+			custom_effect_tooltip = tech_ski_infantry_effect
+			hidden_effect = { load_oob = GEO_mountain_divisions }
+		}
+	}
+	focus = {
+		id = GEO_unified_training
+		icon = GFX_goal_KEN_officer_corps
+		cost = 10
+		prerequisite = { focus= GEO_support_equipment_development focus= GEO_mountaineers }
+		x = 1
+		y = 4
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 4
+				has_war = yes
+			}
+			modifier = {
+				factor = 2
+				date > 1937.1.1
+			}
+			modifier = {
+				factor = 2
+				date > 1938.1.1
+			}
+		}
+		relative_position_id = GEO_army_focus
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_unified_training"
+			add_research_slot_until_five = yes
+			add_doctrine_cost_reduction = {
+				name = GEO_unified_training
+				cost_reduction = 0.5
+				uses = 1
+				category = land_doctrine
+			}
+		}
+	}
+
+###NAVAL TREE####
+	focus = {
+		id = GEO_navy_focus
+		icon = GFX_goal_georgian_navy
+		cost = 6
+		prerequisite = { focus = GEO_army_focus }
+		x = 4
+		y = 1
+		relative_position_id = GEO_army_focus
+		ai_will_do = {
+			factor = 2
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+			modifier = {
+				factor = 2
+				date > 1937.1.1
+			}
+			modifier = {
+				factor = 2
+				date > 1938.1.1
+			}
+		}
+
+		available_if_capitulated = yes
+
+		available = {
+			has_completed_focus = GEO_pipeline_issue
+		}
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_navy_focus"
+			navy_experience = 50
+		}
+	}
+	focus = {
+		id = GEO_poti_dockyard
+		icon = GFX_goal_generic_naval_base
+		cost = 6
+		prerequisite = { focus = GEO_navy_focus }
+		x = 4
+		y = 2
+		relative_position_id = GEO_army_focus
+		ai_will_do = {
+			factor = 2
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+			modifier = {
+				factor = 2
+				date > 1937.1.1
+			}
+			modifier = {
+				factor = 2
+				date > 1938.1.1
+			}
+		}
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_poti_dockyard"
+			random_owned_controlled_state = {
+				prioritize = { 1188 }
+				limit = {
+					is_core_of = ROOT
+					free_building_slots = { building = dockyard size > 0 include_locked = yes }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = dockyard
+					level = 1
+					instant_build = yes
+				}
+				if = {
+					limit = {
+						any_province_building_level = {
+							province = {
+								all_provinces = yes
+								limit_to_coastal = yes
+							}
+							building = naval_base
+							level > 0
+						}
+					}
+					add_building_construction = {
+						type = naval_base
+						level = 1
+							province = {
+								all_provinces = yes
+								limit_to_naval_base = yes
+							}
+						instant_build = yes
+					}
+				}
+				else = {
+					add_building_construction = {
+						type = naval_base
+						level = 1
+						province = {
+							all_provinces = yes
+							limit_to_victory_point > 1
+						}
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+	focus = {
+		id = GEO_convoy_raiding
+		icon = GFX_goal_ENG_Q_Ships
+
+		cost = 6
+		x = 0
+		y = 1
+		relative_position_id = GEO_poti_dockyard
+		prerequisite = {
+			focus = GEO_poti_dockyard
+		}
+		ai_will_do = {
+			factor = 2
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+			modifier = {
+				factor = 2
+				date > 1937.1.1
+			}
+			modifier = {
+				factor = 2
+				date > 1938.1.1
+			}
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_convoy_raiding"
+			add_ideas = GEO_idea_convoy_raiding
+		}
+	}
+	focus = {
+		id = GEO_submarine_tactics
+		icon = GFX_goal_generic_navy_submarine
+		cost = 6
+		x = -1
+		y = 1
+		relative_position_id = GEO_convoy_raiding
+		prerequisite = {
+			focus = GEO_convoy_raiding
+		}
+		ai_will_do = {
+			factor = 2
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+			modifier = {
+				factor = 2
+				date > 1937.1.1
+			}
+			modifier = {
+				factor = 2
+				date > 1938.1.1
+			}
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_submarine_tactics"
+			add_doctrine_cost_reduction = {
+				name = GEO_submarine_tactics
+				cost_reduction = 0.5
+				uses = 2
+				category = naval_doctrine
+			}
+		}
+	}
+	focus = {
+		id = GEO_submarine_tech
+		icon = GFX_goal_MAG_naval_research_department
+		cost = 6
+		x = 1
+		y = 1
+		relative_position_id = GEO_convoy_raiding
+		prerequisite = {
+			focus = GEO_convoy_raiding
+		}
+		ai_will_do = {
+			factor = 2
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+			modifier = {
+				factor = 2
+				date > 1937.1.1
+			}
+			modifier = {
+				factor = 2
+				date > 1938.1.1
+			}
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_submarine_tech"
+			add_tech_bonus = {
+				name = GEO_submarine_tech
+				bonus = 1
+				uses = 1
+				category = naval_equipment
+			}
+		}
+	}
+	focus = {
+		id = GEO_oil_tankers
+		icon = GFX_USA_navy_top
+		cost = 6
+		x = 2
+		y = 1
+		relative_position_id = GEO_navy_focus
+		prerequisite = {
+			focus = GEO_navy_focus
+		}
+		ai_will_do = {
+			factor = 2
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+			modifier = {
+				factor = 2
+				date > 1937.1.1
+			}
+			modifier = {
+				factor = 2
+				date > 1938.1.1
+			}
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_oil_tankers"
+			add_ideas = GEO_new_oil_tankers
+			add_equipment_to_stockpile = { type = convoy_1 amount = 75 }
+		}
+	}
+	focus = {
+		id = GEO_navy_excercise
+		icon = GFX_MAF_naval_aerial_observation
+		cost = 6
+		x = 0
+		y = 1
+		relative_position_id = GEO_oil_tankers
+		available = { has_war = no }
+		prerequisite = {
+			focus = GEO_oil_tankers
+		}
+		ai_will_do = {
+			factor = 2
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+			modifier = {
+				factor = 2
+				date > 1937.1.1
+			}
+			modifier = {
+				factor = 2
+				date > 1938.1.1
+			}
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_navy_excercise"
+			navy_experience = 65
+		}
+	}
+	###Air Force Tree###
+	focus = {
+		id = GEO_air_focus
+		icon = GFX_goal_georgian_air_force
+		cost = 6
+		x = -5
+		y = 1
+		relative_position_id = GEO_army_focus
+		prerequisite = {
+			focus = GEO_army_focus
+		}
+		ai_will_do = {
+			factor = 3
+			modifier = {
+				factor = 3
+				has_war = yes
+			}
+			modifier = {
+				factor = 2
+				date > 1937.1.1
+			}
+			modifier = {
+				factor = 2
+				date > 1938.1.1
+			}
+		}
+		available = {
+			has_completed_focus = GEO_pipeline_issue
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_air_focus"
+			air_experience = 50
+		}
+	}
+
+	focus = {
+		id = GEO_air_academy
+		icon = GFX_goal_USA_organic_air_support
+		cost = 6
+		x = 1
+		y = 1
+		relative_position_id = GEO_air_focus
+		prerequisite = {
+			focus = GEO_air_focus
+		}
+		ai_will_do = {
+			factor = 3
+			modifier = {
+				factor = 3
+				has_war = yes
+			}
+			modifier = {
+				factor = 2
+				date > 1937.1.1
+			}
+			modifier = {
+				factor = 2
+				date > 1938.1.1
+			}
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_air_academy"
+			add_ideas = GEO_idea_air_academy
+		}
+	}
+	focus = {
+		id = GEO_air_investments
+		icon = GFX_goal_CZE_air_industry
+		cost = 6
+		x = -1
+		y = 1
+		relative_position_id = GEO_air_focus
+		prerequisite = {
+			focus = GEO_air_focus
+		}
+		ai_will_do = {
+			factor = 3
+			modifier = {
+				factor = 3
+				has_war = yes
+			}
+			modifier = {
+				factor = 2
+				date > 1937.1.1
+			}
+			modifier = {
+				factor = 2
+				date > 1938.1.1
+			}
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_air_investments"
+			add_doctrine_cost_reduction = {
+				name = GEO_air_investments
+				cost_reduction = 0.5
+				uses = 1
+				category = air_doctrine
+			}
+		}
+	}
+	focus = {
+		id = GEO_air_tech
+		icon = GFX_HUN_fighters
+		cost = 6
+		x = 1
+		y = 1
+		relative_position_id = GEO_air_investments
+		prerequisite = {
+			focus = GEO_air_investments
+			focus = GEO_air_academy
+		}
+		ai_will_do = {
+			factor = 3
+			modifier = {
+				factor = 3
+				has_war = yes
+			}
+			modifier = {
+				factor = 2
+				date > 1937.1.1
+			}
+			modifier = {
+				factor = 2
+				date > 1938.1.1
+			}
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_air_tech"
+			add_tech_bonus = {
+				name = GEO_air_tech
+				bonus = 1
+				uses = 1
+				category = air_equipment
+			}
+		}
+	}
+	focus = {
+		id = GEO_night_bombing
+		icon = GFX_goal_HOL_night_fighter
+		cost = 6
+		x = 0
+		y = 1
+		relative_position_id = GEO_air_tech
+		prerequisite = {
+			focus = GEO_air_tech
+		}
+		ai_will_do = {
+			factor = 3
+			modifier = {
+				factor = 3
+				has_war = yes
+			}
+			modifier = {
+				factor = 2
+				date > 1937.1.1
+			}
+			modifier = {
+				factor = 2
+				date > 1938.1.1
+			}
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_night_bombing"
+			add_ideas = GEO_night_bombing_idea
+		}
+	}
+
+	# ============================================================
+	# ELECTION 2.0 —— 由《格鲁吉亚.drawio》转换的 7 条党派路线
+	# 转换规则：
+	#   · 7 条路线分成 3 个横排，每条路线的根节点在所在排的第 0 行
+	#   · 根节点 available = { always = no }，需由选举事件
+	#     用 complete_national_focus 解锁（原 election 逻辑）
+	#   · 所有 completion_reward 留空，等待补写
+	#   · 图标按关键词自动匹配，可自行替换
+	# ============================================================
+
+	# ---------------- 东方破晓（DF）----------------
+
+	focus = {
+		id = GEO_DF_dawn_of_the_orient
+		icon = GFX_goal_GEO_dawn_of_orient
+		cost = 0
+		x = 48
+		y = 0
+		# 东方破晓
+		available = {
+			always = no   # TODO: 由该党派胜选事件完成此节点
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_DF_invite_russian_futurists
+		icon = GFX_goal_GEO_dawn_of_orient
+		cost = 4
+		relative_position_id = GEO_DF_dawn_of_the_orient
+		x = -1
+		y = 1
+		# 邀请俄罗斯未来主义者
+		prerequisite = {
+			focus = GEO_DF_dawn_of_the_orient
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_DF_rule_of_the_blue_horns
+		icon = GFX_goal_GEO_Blue_Horns
+		cost = 4
+		relative_position_id = GEO_DF_dawn_of_the_orient
+		x = 1
+		y = 1
+		# 蓝角骑士团之治
+		prerequisite = {
+			focus = GEO_DF_dawn_of_the_orient
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_DF_lord_of_supreme_justice
+		icon = GFX_goal_GEO_dawn_of_orient
+		cost = 4
+		relative_position_id = GEO_DF_dawn_of_the_orient
+		x = -2
+		y = 2
+		# 至高正义之主
+		prerequisite = {
+			focus = GEO_DF_invite_russian_futurists
+		}
+		prerequisite = {
+			focus = GEO_DF_invite_russian_futurists
+		}
+		mutually_exclusive = {
+			focus = GEO_DF_rule_of_the_peoples_committee
+		}
+		mutually_exclusive = {
+			focus = GEO_DF_continue_the_revolutionary_spirit
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_DF_rule_of_the_peoples_committee
+		icon = GFX_goal_GEO_dawn_of_orient
+		cost = 4
+		relative_position_id = GEO_DF_dawn_of_the_orient
+		x = 0
+		y = 2
+		# 人民委员会的统治
+		prerequisite = {
+			focus = GEO_DF_invite_russian_futurists
+		}
+		prerequisite = {
+			focus = GEO_DF_rule_of_the_blue_horns
+		}
+		mutually_exclusive = {
+			focus = GEO_DF_lord_of_supreme_justice
+		}
+		mutually_exclusive = {
+			focus = GEO_DF_continue_the_revolutionary_spirit
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_DF_continue_the_revolutionary_spirit
+		icon = GFX_goal_GEO_Redefine_Georgian_Socialism
+		cost = 4
+		relative_position_id = GEO_DF_dawn_of_the_orient
+		x = 2
+		y = 2
+		# 延续革命精神
+		prerequisite = {
+			focus = GEO_DF_invite_russian_futurists
+		}
+		prerequisite = {
+			focus = GEO_DF_rule_of_the_blue_horns
+		}
+		mutually_exclusive = {
+			focus = GEO_DF_lord_of_supreme_justice
+		}
+		mutually_exclusive = {
+			focus = GEO_DF_rule_of_the_peoples_committee
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_DF_national_syndicalist_artist_aristocracy
+		icon = GFX_goal_GEO_royal_house
+		cost = 4
+		relative_position_id = GEO_DF_dawn_of_the_orient
+		x = -2
+		y = 3
+		# 国家工团主义艺术家贵族制
+		prerequisite = {
+			focus = GEO_DF_lord_of_supreme_justice
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_DF_land_nationalisation
+		icon = GFX_goal_GEO_Colectivize_the_farms
+		cost = 4
+		relative_position_id = GEO_DF_dawn_of_the_orient
+		x = 0
+		y = 3
+		# 土地国有化
+		prerequisite = {
+			focus = GEO_DF_rule_of_the_peoples_committee
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_DF_syndicalism_against_bolshevism
+		icon = GFX_goal_GEO_dawn_of_orient
+		cost = 4
+		relative_position_id = GEO_DF_dawn_of_the_orient
+		x = 2
+		y = 3
+		# 工团主义对抗布尔什维主义
+		prerequisite = {
+			focus = GEO_DF_continue_the_revolutionary_spirit
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_DF_inject_baudelaireism
+		icon = GFX_goal_GEO_bauldelaireism
+		cost = 4
+		relative_position_id = GEO_DF_dawn_of_the_orient
+		x = -3
+		y = 4
+		# 注入波德莱尔主义
+		prerequisite = {
+			focus = GEO_DF_national_syndicalist_artist_aristocracy
+			focus = GEO_DF_land_nationalisation
+			focus = GEO_DF_syndicalism_against_bolshevism
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_DF_hymn_to_pirosmanis_martyrdom
+		icon = GFX_goal_GEO_pirosmani
+		cost = 4
+		relative_position_id = GEO_DF_dawn_of_the_orient
+		x = -1
+		y = 4
+		# 为皮罗斯马尼的殉难高唱颂歌
+		prerequisite = {
+			focus = GEO_DF_national_syndicalist_artist_aristocracy
+			focus = GEO_DF_land_nationalisation
+			focus = GEO_DF_syndicalism_against_bolshevism
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_DF_rest_in_religious_traditionalism
+		icon = GFX_goal_GEO_Georgian_Church
+		cost = 4
+		relative_position_id = GEO_DF_dawn_of_the_orient
+		x = 1
+		y = 4
+		# 在宗教传统主义中寻找安息之地
+		prerequisite = {
+			focus = GEO_DF_national_syndicalist_artist_aristocracy
+			focus = GEO_DF_land_nationalisation
+			focus = GEO_DF_syndicalism_against_bolshevism
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_DF_end_of_imperialist_influence
+		icon = GFX_goal_GEO_dawn_of_orient
+		cost = 4
+		relative_position_id = GEO_DF_dawn_of_the_orient
+		x = 3
+		y = 4
+		# 帝国主义影响的终结
+		prerequisite = {
+			focus = GEO_DF_national_syndicalist_artist_aristocracy
+			focus = GEO_DF_land_nationalisation
+			focus = GEO_DF_syndicalism_against_bolshevism
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_DF_new_georgian_era
+		icon = GFX_goal_GEO_dawn_of_orient
+		cost = 4
+		relative_position_id = GEO_DF_dawn_of_the_orient
+		x = 0
+		y = 5
+		# 格鲁吉亚新时代
+		prerequisite = {
+			focus = GEO_DF_hymn_to_pirosmanis_martyrdom
+		}
+		prerequisite = {
+			focus = GEO_DF_rest_in_religious_traditionalism
+		}
+		prerequisite = {
+			focus = GEO_DF_inject_baudelaireism
+		}
+		prerequisite = {
+			focus = GEO_DF_end_of_imperialist_influence
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	# ---------------- 社会革命党（SR）----------------
+
+	focus = {
+		id = GEO_SR_election_victory
+		icon = GFX_goal_GEO_Redefine_Georgian_Socialism
+		cost = 0
+		x = 66
+		y = 0
+		# 社会革命党胜选
+		available = {
+			always = no   # TODO: 由该党派胜选事件完成此节点
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SR_socialised_land_reform
+		icon = GFX_goal_GEO_Colectivize_the_farms
+		cost = 4
+		relative_position_id = GEO_SR_election_victory
+		x = -1
+		y = 1
+		# 社会化土地改革
+		prerequisite = {
+			focus = GEO_SR_election_victory
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SR_true_democratic_socialism
+		icon = GFX_goal_GEO_National_Coalition
+		cost = 4
+		relative_position_id = GEO_SR_election_victory
+		x = 1
+		y = 1
+		# 真正的民主社会主义
+		prerequisite = {
+			focus = GEO_SR_election_victory
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SR_victory_of_the_peoples_press
+		icon = GFX_goal_GEO_Socialist_Revolutionaries
+		cost = 4
+		relative_position_id = GEO_SR_election_victory
+		x = -2
+		y = 2
+		# 人民报集团的胜利
+		mutually_exclusive = {
+			focus = GEO_SR_uphold_orthodox_populism
+		}
+		mutually_exclusive = {
+			focus = GEO_SR_revolutionary_military_primacy
+		}
+		prerequisite = {
+			focus = GEO_SR_socialised_land_reform
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SR_uphold_orthodox_populism
+		icon = GFX_goal_GEO_Socialist_Revolutionaries
+		cost = 4
+		relative_position_id = GEO_SR_election_victory
+		x = 0
+		y = 2
+		# 维持正统民粹主义
+		mutually_exclusive = {
+			focus = GEO_SR_victory_of_the_peoples_press
+		}
+		mutually_exclusive = {
+			focus = GEO_SR_revolutionary_military_primacy
+		}
+		prerequisite = {
+			focus = GEO_SR_socialised_land_reform
+		}
+		prerequisite = {
+			focus = GEO_SR_true_democratic_socialism
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SR_revolutionary_military_primacy
+		icon = GFX_goal_GEO_Redefine_Georgian_Socialism
+		cost = 4
+		relative_position_id = GEO_SR_election_victory
+		x = 2
+		y = 2
+		# 革命军人至上
+		mutually_exclusive = {
+			focus = GEO_SR_victory_of_the_peoples_press
+		}
+		mutually_exclusive = {
+			focus = GEO_SR_uphold_orthodox_populism
+		}
+		prerequisite = {
+			focus = GEO_SR_socialised_land_reform
+		}
+		prerequisite = {
+			focus = GEO_SR_true_democratic_socialism
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SR_look_to_russian_comrades
+		icon = GFX_goal_GEO_resist_russian_influence
+		cost = 4
+		relative_position_id = GEO_SR_election_victory
+		x = -2
+		y = 3
+		# 看向俄罗斯同志
+		prerequisite = {
+			focus = GEO_SR_victory_of_the_peoples_press
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SR_agrarian_socialism_as_the_goal
+		icon = GFX_goal_GEO_Colectivize_the_farms
+		cost = 4
+		relative_position_id = GEO_SR_election_victory
+		x = 0
+		y = 3
+		# 农业社会主义即最终目标
+		prerequisite = {
+			focus = GEO_SR_uphold_orthodox_populism
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SR_moderate_savinkovs_revolution
+		icon = GFX_goal_GEO_Redefine_Georgian_Socialism
+		cost = 4
+		relative_position_id = GEO_SR_election_victory
+		x = 2
+		y = 3
+		# 温和化萨文科夫革命思想
+		prerequisite = {
+			focus = GEO_SR_revolutionary_military_primacy
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SR_towards_a_socialist_system
+		icon = GFX_goal_GEO_socialism
+		cost = 4
+		relative_position_id = GEO_SR_election_victory
+		x = -3
+		y = 4
+		# 迈向社会主义体制
+		prerequisite = {
+			focus = GEO_SR_look_to_russian_comrades
+			focus = GEO_SR_agrarian_socialism_as_the_goal
+			focus = GEO_SR_moderate_savinkovs_revolution
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SR_ties_with_the_commune
+		icon = GFX_goal_GEO_socialism
+		cost = 4
+		relative_position_id = GEO_SR_election_victory
+		x = -1
+		y = 4
+		# 与公社建立联系
+		prerequisite = {
+			focus = GEO_SR_look_to_russian_comrades
+			focus = GEO_SR_agrarian_socialism_as_the_goal
+			focus = GEO_SR_moderate_savinkovs_revolution
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SR_strengthen_the_unions
+		icon = GFX_goal_GEO_Loyal_Workers_Make_Loyal_Soldiers
+		cost = 4
+		relative_position_id = GEO_SR_election_victory
+		x = 1
+		y = 4
+		# 强化工会角色
+		prerequisite = {
+			focus = GEO_SR_look_to_russian_comrades
+			focus = GEO_SR_agrarian_socialism_as_the_goal
+			focus = GEO_SR_moderate_savinkovs_revolution
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SR_introduce_labour_inspection
+		icon = GFX_goal_GEO_Loyal_Workers_Make_Loyal_Soldiers
+		cost = 4
+		relative_position_id = GEO_SR_election_victory
+		x = 3
+		y = 4
+		# 引入劳动监察
+		prerequisite = {
+			focus = GEO_SR_look_to_russian_comrades
+			focus = GEO_SR_agrarian_socialism_as_the_goal
+			focus = GEO_SR_moderate_savinkovs_revolution
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SR_transition_to_soviet_republic
+		icon = GFX_goal_GEO_socialism
+		cost = 4
+		relative_position_id = GEO_SR_election_victory
+		x = 0
+		y = 5
+		# 向苏维埃共和国转型
+		prerequisite = {
+			focus = GEO_SR_towards_a_socialist_system
+		}
+		prerequisite = {
+			focus = GEO_SR_ties_with_the_commune
+		}
+		prerequisite = {
+			focus = GEO_SR_strengthen_the_unions
+		}
+		prerequisite = {
+			focus = GEO_SR_introduce_labour_inspection
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	# ---------------- 社会民主党（SD）----------------
+
+	focus = {
+		id = GEO_SD_continuation
+		icon = GFX_goal_GEO_National_Coalition
+		cost = 0
+		x = 84
+		y = 0
+		# 社会民主党延续
+		available = {
+			always = no   # TODO: 由该党派胜选事件完成此节点
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SD_restore_public_confidence
+		icon = GFX_goal_GEO_Mensheviks
+		cost = 4
+		relative_position_id = GEO_SD_continuation
+		x = -2
+		y = 1
+		# 恢复人民信心
+		prerequisite = {
+			focus = GEO_SD_continuation
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SD_entrench_the_menshevik_machine
+		icon = GFX_goal_GEO_Mensheviks
+		cost = 4
+		relative_position_id = GEO_SD_continuation
+		x = 2
+		y = 1
+		# 巩固孟什维克政治机器
+		prerequisite = {
+			focus = GEO_SD_continuation
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SD_a_new_light
+		icon = GFX_goal_GEO_Mensheviks
+		cost = 4
+		relative_position_id = GEO_SD_continuation
+		x = -4
+		y = 2
+		# 新的光芒
+		prerequisite = {
+			focus = GEO_SD_restore_public_confidence
+		}
+		prerequisite = {
+			focus = GEO_SD_defend_parliamentary_democracy
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SD_gegechkori_survives
+		icon = GFX_goal_GEO_Mensheviks
+		cost = 4
+		relative_position_id = GEO_SD_continuation
+		x = 0
+		y = 2
+		# 格格奇科里幸存
+		prerequisite = {
+			focus = GEO_SD_restore_public_confidence
+		}
+		prerequisite = {
+			focus = GEO_SD_entrench_the_menshevik_machine
+		}
+		prerequisite = {
+			focus = GEO_SD_a_new_light
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SD_rise_of_the_ex_bolsheviks
+		icon = GFX_goal_GEO_Mensheviks
+		cost = 4
+		relative_position_id = GEO_SD_continuation
+		x = 4
+		y = 2
+		# 前布尔什维克的崛起
+		prerequisite = {
+			focus = GEO_SD_entrench_the_menshevik_machine
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SD_defend_parliamentary_democracy
+		icon = GFX_goal_GEO_National_Coalition
+		cost = 4
+		relative_position_id = GEO_SD_continuation
+		x = -4
+		y = 3
+		# 保卫议会民主
+		prerequisite = {
+			focus = GEO_SD_a_new_light
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SD_maintain_one_party_dominance
+		icon = GFX_goal_GEO_Mensheviks
+		cost = 4
+		relative_position_id = GEO_SD_continuation
+		x = 0
+		y = 3
+		# 维持一党独大现状
+		prerequisite = {
+			focus = GEO_SD_gegechkori_survives
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SD_socialist_market_economy
+		icon = GFX_goal_GEO_Industrialize_the_Countryside
+		cost = 4
+		relative_position_id = GEO_SD_continuation
+		x = 4
+		y = 3
+		# 社会主义市场经济
+		prerequisite = {
+			focus = GEO_SD_rise_of_the_ex_bolsheviks
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SD_reassure_left_wing_allies
+		icon = GFX_goal_GEO_Mensheviks
+		cost = 4
+		relative_position_id = GEO_SD_continuation
+		x = -6
+		y = 4
+		# 安抚左翼盟友
+		prerequisite = {
+			focus = GEO_SD_defend_parliamentary_democracy
+		}
+		prerequisite = {
+			focus = GEO_SD_maintain_one_party_dominance
+		}
+		prerequisite = {
+			focus = GEO_SD_socialist_market_economy
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SD_mass_anti_right_propaganda
+		icon = GFX_goal_GEO_Loyalty_or_Fear
+		cost = 4
+		relative_position_id = GEO_SD_continuation
+		x = -2
+		y = 4
+		# 大规模反右翼宣传
+		prerequisite = {
+			focus = GEO_SD_defend_parliamentary_democracy
+		}
+		prerequisite = {
+			focus = GEO_SD_maintain_one_party_dominance
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SD_deepen_the_welfare_state
+		icon = GFX_goal_GEO_Mensheviks
+		cost = 4
+		relative_position_id = GEO_SD_continuation
+		x = 2
+		y = 4
+		# 深化福利国家
+		prerequisite = {
+			focus = GEO_SD_maintain_one_party_dominance
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SD_fund_georgian_literacy_society
+		icon = GFX_goal_GEO_Industrialize_the_Countryside
+		cost = 4
+		relative_position_id = GEO_SD_continuation
+		x = 6
+		y = 4
+		# 投资格鲁吉亚人识字协会
+		prerequisite = {
+			focus = GEO_SD_socialist_market_economy
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SD_bulwark_of_social_democracy
+		icon = GFX_goal_GEO_National_Coalition
+		cost = 4
+		relative_position_id = GEO_SD_continuation
+		x = 0
+		y = 5
+		# 稳固的社会民主主义堡垒
+		prerequisite = {
+			focus = GEO_SD_mass_anti_right_propaganda
+		}
+		prerequisite = {
+			focus = GEO_SD_deepen_the_welfare_state
+		}
+		prerequisite = {
+			focus = GEO_SD_reassure_left_wing_allies
+		}
+		prerequisite = {
+			focus = GEO_SD_fund_georgian_literacy_society
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	# ---------------- 社会联邦党（SF）----------------
+
+	focus = {
+		id = GEO_SF_election_victory
+		icon = GFX_goal_GEO_Socialist_Federalists
+		cost = 0
+		x = 48
+		y = 9
+		# 社会联邦党胜选
+		available = {
+			always = no   # TODO: 由该党派胜选事件完成此节点
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SF_build_a_federal_state
+		icon = GFX_goal_GEO_Socialist_Federalists
+		cost = 4
+		relative_position_id = GEO_SF_election_victory
+		x = -2
+		y = 1
+		# 建立联邦制国家
+		prerequisite = {
+			focus = GEO_SF_election_victory
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SF_land_to_the_peasants
+		icon = GFX_goal_GEO_Colectivize_the_farms
+		cost = 4
+		relative_position_id = GEO_SF_election_victory
+		x = 2
+		y = 1
+		# 土地归于农民
+		prerequisite = {
+			focus = GEO_SF_election_victory
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SF_social_federalist_revolution
+		icon = GFX_goal_GEO_Redefine_Georgian_Socialism
+		cost = 4
+		relative_position_id = GEO_SF_election_victory
+		x = -4
+		y = 2
+		# 社会联邦主义革命
+		prerequisite = {
+			focus = GEO_SF_build_a_federal_state
+		}
+		prerequisite = {
+			focus = GEO_SF_rebuild_the_georgian_revkom
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SF_baratashvilis_labourism
+		icon = GFX_goal_GEO_Loyal_Workers_Make_Loyal_Soldiers
+		cost = 4
+		relative_position_id = GEO_SF_election_victory
+		x = 0
+		y = 2
+		# 巴拉塔什维利的劳动主义
+		prerequisite = {
+			focus = GEO_SF_build_a_federal_state
+		}
+		prerequisite = {
+			focus = GEO_SF_land_to_the_peasants
+		}
+		prerequisite = {
+			focus = GEO_SF_social_federalist_revolution
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SF_the_right_takes_power
+		icon = GFX_goal_GEO_Socialist_Federalists
+		cost = 4
+		relative_position_id = GEO_SF_election_victory
+		x = 4
+		y = 2
+		# 右翼掌权
+		prerequisite = {
+			focus = GEO_SF_land_to_the_peasants
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SF_rebuild_the_georgian_revkom
+		icon = GFX_goal_GEO_Redefine_Georgian_Socialism
+		cost = 4
+		relative_position_id = GEO_SF_election_victory
+		x = -4
+		y = 3
+		# 重建格鲁吉亚革命委员会
+		prerequisite = {
+			focus = GEO_SF_social_federalist_revolution
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SF_legacy_of_the_vyborg_appeal
+		icon = GFX_goal_GEO_Socialist_Federalists
+		cost = 4
+		relative_position_id = GEO_SF_election_victory
+		x = 0
+		y = 3
+		# 维堡呼吁的遗产
+		prerequisite = {
+			focus = GEO_SF_baratashvilis_labourism
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SF_bourgeoisification_of_the_party
+		icon = GFX_goal_GEO_Socialist_Federalists
+		cost = 4
+		relative_position_id = GEO_SF_election_victory
+		x = 4
+		y = 3
+		# 政党资产阶级化
+		prerequisite = {
+			focus = GEO_SF_the_right_takes_power
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SF_tax_reform
+		icon = GFX_goal_GEO_Enforce_Wealth_Distribution
+		cost = 4
+		relative_position_id = GEO_SF_election_victory
+		x = -6
+		y = 4
+		# 税制改革
+		prerequisite = {
+			focus = GEO_SF_rebuild_the_georgian_revkom
+		}
+		prerequisite = {
+			focus = GEO_SF_legacy_of_the_vyborg_appeal
+		}
+		prerequisite = {
+			focus = GEO_SF_bourgeoisification_of_the_party
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SF_minority_autonomy
+		icon = GFX_goal_GEO_Nationalism
+		cost = 4
+		relative_position_id = GEO_SF_election_victory
+		x = -2
+		y = 4
+		# 赋予少数民族自治权
+		prerequisite = {
+			focus = GEO_SF_rebuild_the_georgian_revkom
+		}
+		prerequisite = {
+			focus = GEO_SF_legacy_of_the_vyborg_appeal
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SF_establish_compulsory_education
+		icon = GFX_goal_GEO_Socialist_Federalists
+		cost = 4
+		relative_position_id = GEO_SF_election_victory
+		x = 2
+		y = 4
+		# 确立义务教育
+		prerequisite = {
+			focus = GEO_SF_legacy_of_the_vyborg_appeal
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SF_end_church_influence
+		icon = GFX_goal_GEO_Georgian_Church
+		cost = 4
+		relative_position_id = GEO_SF_election_victory
+		x = 6
+		y = 4
+		# 终结教会影响
+		prerequisite = {
+			focus = GEO_SF_bourgeoisification_of_the_party
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SF_democratic_federation_dream
+		icon = GFX_goal_GEO_Redefine_Georgian_Socialism
+		cost = 4
+		relative_position_id = GEO_SF_election_victory
+		x = 0
+		y = 5
+		# 民主联邦之梦成真/选票带来革命
+		prerequisite = {
+			focus = GEO_SF_minority_autonomy
+		}
+		prerequisite = {
+			focus = GEO_SF_establish_compulsory_education
+		}
+		prerequisite = {
+			focus = GEO_SF_tax_reform
+		}
+		prerequisite = {
+			focus = GEO_SF_end_church_influence
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	# ---------------- 民族地主党（NL）----------------
+
+	focus = {
+		id = GEO_NL_election_victory
+		icon = GFX_goal_GEO_MMEP
+		cost = 0
+		x = 66
+		y = 9
+		# 民族地主党胜选
+		available = {
+			always = no   # TODO: 由该党派胜选事件完成此节点
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_NL_support_smallholders_and_landowners
+		icon = GFX_goal_GEO_Colectivize_the_farms
+		cost = 4
+		relative_position_id = GEO_NL_election_victory
+		x = -2
+		y = 1
+		# 支持小农与地主
+		prerequisite = {
+			focus = GEO_NL_election_victory
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_NL_denounce_the_national_democrats
+		icon = GFX_goal_GEO_National_Coalition
+		cost = 4
+		relative_position_id = GEO_NL_election_victory
+		x = 2
+		y = 1
+		# 谴责国家民主党
+		prerequisite = {
+			focus = GEO_NL_election_victory
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_NL_rebirth_of_the_radical_peasant_democrats
+		icon = GFX_goal_GEO_Colectivize_the_farms
+		cost = 4
+		relative_position_id = GEO_NL_election_victory
+		x = -4
+		y = 2
+		# 激进农民民主党的重生
+		prerequisite = {
+			focus = GEO_NL_support_smallholders_and_landowners
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_NL_veshapeli_holds_the_centre
+		icon = GFX_goal_GEO_MMEP
+		cost = 4
+		relative_position_id = GEO_NL_election_victory
+		x = 0
+		y = 2
+		# 韦沙佩利维持中道
+		prerequisite = {
+			focus = GEO_NL_support_smallholders_and_landowners
+		}
+		prerequisite = {
+			focus = GEO_NL_denounce_the_national_democrats
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_NL_reign_of_the_perfume_king
+		icon = GFX_goal_GEO_MMEP
+		cost = 4
+		relative_position_id = GEO_NL_election_victory
+		x = 4
+		y = 2
+		# 香水大王的政权
+		prerequisite = {
+			focus = GEO_NL_denounce_the_national_democrats
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_NL_the_republic_is_ours
+		icon = GFX_goal_GEO_MMEP
+		cost = 4
+		relative_position_id = GEO_NL_election_victory
+		x = -4
+		y = 3
+		# 共和国属于我们！
+		prerequisite = {
+			focus = GEO_NL_rebirth_of_the_radical_peasant_democrats
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_NL_reconciliation_with_russia
+		icon = GFX_goal_GEO_resist_russian_influence
+		cost = 4
+		relative_position_id = GEO_NL_election_victory
+		x = 0
+		y = 3
+		# 与俄罗斯和解
+		prerequisite = {
+			focus = GEO_NL_veshapeli_holds_the_centre
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_NL_win_noble_support
+		icon = GFX_goal_GEO_royal_house
+		cost = 4
+		relative_position_id = GEO_NL_election_victory
+		x = 4
+		y = 3
+		# 争取贵族支持
+		prerequisite = {
+			focus = GEO_NL_reign_of_the_perfume_king
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_NL_agrarian_autonomy_bodies
+		icon = GFX_goal_GEO_Colectivize_the_farms
+		cost = 4
+		relative_position_id = GEO_NL_election_victory
+		x = -6
+		y = 4
+		# 农业自治机构
+		prerequisite = {
+			focus = GEO_NL_the_republic_is_ours
+		}
+		prerequisite = {
+			focus = GEO_NL_reconciliation_with_russia
+		}
+		prerequisite = {
+			focus = GEO_NL_win_noble_support
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_NL_science_and_arts_grants
+		icon = GFX_goal_GEO_pirosmani
+		cost = 4
+		relative_position_id = GEO_NL_election_victory
+		x = -2
+		y = 4
+		# 科学与艺术津贴
+		prerequisite = {
+			focus = GEO_NL_the_republic_is_ours
+		}
+		prerequisite = {
+			focus = GEO_NL_reconciliation_with_russia
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_NL_protectionist_economy
+		icon = GFX_goal_GEO_Industrialize_the_Countryside
+		cost = 4
+		relative_position_id = GEO_NL_election_victory
+		x = 2
+		y = 4
+		# 保护主义经济
+		prerequisite = {
+			focus = GEO_NL_reconciliation_with_russia
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_NL_strengthen_local_political_networks
+		icon = GFX_goal_GEO_MMEP
+		cost = 4
+		relative_position_id = GEO_NL_election_victory
+		x = 6
+		y = 4
+		# 强化地方政治网络
+		prerequisite = {
+			focus = GEO_NL_win_noble_support
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_NL_caucasus_economic_hegemony
+		icon = GFX_goal_GEO_Colectivize_the_farms
+		cost = 4
+		relative_position_id = GEO_NL_election_victory
+		x = 0
+		y = 5
+		# 高加索经济霸权/农民之怒
+		prerequisite = {
+			focus = GEO_NL_science_and_arts_grants
+		}
+		prerequisite = {
+			focus = GEO_NL_protectionist_economy
+		}
+		prerequisite = {
+			focus = GEO_NL_agrarian_autonomy_bodies
+		}
+		prerequisite = {
+			focus = GEO_NL_strengthen_local_political_networks
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	# ---------------- 民族民主党（ND）----------------
+
+	focus = {
+		id = GEO_ND_election_victory
+		icon = GFX_goal_GEO_National_Coalition
+		cost = 0
+		x = 84
+		y = 9
+		# 国家民主党胜选
+		available = {
+			always = no   # TODO: 由该党派胜选事件完成此节点
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_ND_strengthen_georgian_nationalism
+		icon = GFX_goal_GEO_Nationalism
+		cost = 4
+		relative_position_id = GEO_ND_election_victory
+		x = -1
+		y = 1
+		# 强化格鲁吉亚民族主义
+		prerequisite = {
+			focus = GEO_ND_election_victory
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_ND_end_land_reform
+		icon = GFX_goal_GEO_Colectivize_the_farms
+		cost = 4
+		relative_position_id = GEO_ND_election_victory
+		x = 1
+		y = 1
+		# 终结土地改革
+		prerequisite = {
+			focus = GEO_ND_election_victory
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_ND_aristocratic_communism
+		icon = GFX_goal_GEO_royal_house
+		cost = 4
+		relative_position_id = GEO_ND_election_victory
+		x = -2
+		y = 2
+		# 贵族共产主义
+		mutually_exclusive = {
+			focus = GEO_ND_continue_national_democratic_ideals
+		}
+		mutually_exclusive = {
+			focus = GEO_ND_restore_church_power
+		}
+		prerequisite = {
+			focus = GEO_ND_strengthen_georgian_nationalism
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_ND_continue_national_democratic_ideals
+		icon = GFX_goal_GEO_National_Coalition
+		cost = 4
+		relative_position_id = GEO_ND_election_victory
+		x = 0
+		y = 2
+		# 延续民族民主理想
+		mutually_exclusive = {
+			focus = GEO_ND_aristocratic_communism
+		}
+		mutually_exclusive = {
+			focus = GEO_ND_restore_church_power
+		}
+		prerequisite = {
+			focus = GEO_ND_strengthen_georgian_nationalism
+		}
+		prerequisite = {
+			focus = GEO_ND_end_land_reform
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_ND_restore_church_power
+		icon = GFX_goal_GEO_Georgian_Church
+		cost = 4
+		relative_position_id = GEO_ND_election_victory
+		x = 2
+		y = 2
+		# 恢复教会权力
+		mutually_exclusive = {
+			focus = GEO_ND_aristocratic_communism
+		}
+		mutually_exclusive = {
+			focus = GEO_ND_continue_national_democratic_ideals
+		}
+		prerequisite = {
+			focus = GEO_ND_strengthen_georgian_nationalism
+		}
+		prerequisite = {
+			focus = GEO_ND_end_land_reform
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_ND_awaken_georgian_national_vitality
+		icon = GFX_goal_GEO_Nationalism
+		cost = 4
+		relative_position_id = GEO_ND_election_victory
+		x = -2
+		y = 3
+		# 唤醒格鲁吉亚民族生机
+		prerequisite = {
+			focus = GEO_ND_aristocratic_communism
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_ND_dominate_the_national_assembly
+		icon = GFX_goal_GEO_National_Coalition
+		cost = 4
+		relative_position_id = GEO_ND_election_victory
+		x = 0
+		y = 3
+		# 主导国民议会
+		prerequisite = {
+			focus = GEO_ND_continue_national_democratic_ideals
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_ND_promote_orthodox_values
+		icon = GFX_goal_GEO_Georgian_Church
+		cost = 4
+		relative_position_id = GEO_ND_election_victory
+		x = 2
+		y = 3
+		# 促进东正教价值观
+		prerequisite = {
+			focus = GEO_ND_restore_church_power
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_ND_leading_role_of_the_church
+		icon = GFX_goal_GEO_Georgian_Church
+		cost = 4
+		relative_position_id = GEO_ND_election_victory
+		x = -3
+		y = 4
+		# 教会的主导作用
+		prerequisite = {
+			focus = GEO_ND_awaken_georgian_national_vitality
+			focus = GEO_ND_dominate_the_national_assembly
+			focus = GEO_ND_promote_orthodox_values
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_ND_embrace_free_trade
+		icon = GFX_goal_GEO_Industrialize_the_Countryside
+		cost = 4
+		relative_position_id = GEO_ND_election_victory
+		x = -1
+		y = 4
+		# 拥抱自由贸易
+		prerequisite = {
+			focus = GEO_ND_awaken_georgian_national_vitality
+			focus = GEO_ND_dominate_the_national_assembly
+			focus = GEO_ND_promote_orthodox_values
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_ND_merge_army_and_peoples_guard
+		icon = GFX_goal_GEO_Defending_the_Motherland
+		cost = 4
+		relative_position_id = GEO_ND_election_victory
+		x = 1
+		y = 4
+		# 合并军队与人民卫队
+		prerequisite = {
+			focus = GEO_ND_awaken_georgian_national_vitality
+			focus = GEO_ND_dominate_the_national_assembly
+			focus = GEO_ND_promote_orthodox_values
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_ND_lower_taxes
+		icon = GFX_goal_GEO_Enforce_Wealth_Distribution
+		cost = 4
+		relative_position_id = GEO_ND_election_victory
+		x = 3
+		y = 4
+		# 降低税收
+		prerequisite = {
+			focus = GEO_ND_awaken_georgian_national_vitality
+			focus = GEO_ND_dominate_the_national_assembly
+			focus = GEO_ND_promote_orthodox_values
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_ND_presidential_republic
+		icon = GFX_goal_GEO_National_Coalition
+		cost = 4
+		relative_position_id = GEO_ND_election_victory
+		x = 0
+		y = 5
+		# 总统制共和国
+		prerequisite = {
+			focus = GEO_ND_leading_role_of_the_church
+		}
+		prerequisite = {
+			focus = GEO_ND_embrace_free_trade
+		}
+		prerequisite = {
+			focus = GEO_ND_merge_army_and_peoples_guard
+		}
+		prerequisite = {
+			focus = GEO_ND_lower_taxes
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	# ---------------- 格鲁吉亚王国（KM）----------------
+
+	focus = {
+		id = GEO_KM_rebirth_of_the_georgian_kingdom
+		icon = GFX_goal_GEO_royal_house
+		cost = 0
+		x = 58
+		y = 18
+		# 格鲁吉亚王国重生
+		available = {
+			always = no   # TODO: 由该党派胜选事件完成此节点
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_KM_traditionalist_league_keeps_german_ties
+		icon = GFX_goal_GEO_royal_house
+		cost = 4
+		relative_position_id = GEO_KM_rebirth_of_the_georgian_kingdom
+		x = -4
+		y = 1
+		# 传统主义联盟延续对德关系
+		prerequisite = {
+			focus = GEO_KM_rebirth_of_the_georgian_kingdom
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_KM_white_george_establishes_nativist_dictatorship
+		icon = GFX_goal_GEO_Nationalism
+		cost = 4
+		relative_position_id = GEO_KM_rebirth_of_the_georgian_kingdom
+		x = 4
+		y = 1
+		# 白乔治建立了本土主义独裁
+		prerequisite = {
+			focus = GEO_KM_rebirth_of_the_georgian_kingdom
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_KM_avalishvilis_constitutionalists_in_power
+		icon = GFX_goal_GEO_royal_house
+		cost = 4
+		relative_position_id = GEO_KM_rebirth_of_the_georgian_kingdom
+		x = -8
+		y = 2
+		# 阿瓦利什维利的立宪派掌权
+		prerequisite = {
+			focus = GEO_KM_traditionalist_league_keeps_german_ties
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_KM_maglakelidzes_authoritarians_prevail
+		icon = GFX_goal_GEO_royal_house
+		cost = 4
+		relative_position_id = GEO_KM_rebirth_of_the_georgian_kingdom
+		x = -4
+		y = 2
+		# 马格拉克利泽的威权派维持
+		prerequisite = {
+			focus = GEO_KM_traditionalist_league_keeps_german_ties
+		}
+		prerequisite = {
+			focus = GEO_KM_avalishvilis_constitutionalists_in_power
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_KM_crush_socialist_agitation
+		icon = GFX_goal_GEO_oppressive_violence
+		cost = 4
+		relative_position_id = GEO_KM_rebirth_of_the_georgian_kingdom
+		x = 0
+		y = 2
+		# 粉碎社会主义煽动
+		prerequisite = {
+			focus = GEO_KM_traditionalist_league_keeps_german_ties
+		}
+		prerequisite = {
+			focus = GEO_KM_white_george_establishes_nativist_dictatorship
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_KM_cholokashvilis_absolutists_continue
+		icon = GFX_goal_GEO_royal_house
+		cost = 4
+		relative_position_id = GEO_KM_rebirth_of_the_georgian_kingdom
+		x = 4
+		y = 2
+		# 乔洛卡什维利的专制派延续
+		prerequisite = {
+			focus = GEO_KM_white_george_establishes_nativist_dictatorship
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_KM_keresselidzes_legionnaires_seize_power
+		icon = GFX_goal_GEO_Defending_the_Motherland
+		cost = 4
+		relative_position_id = GEO_KM_rebirth_of_the_georgian_kingdom
+		x = 8
+		y = 2
+		# 凯雷塞利泽的军团派夺权
+		prerequisite = {
+			focus = GEO_KM_white_george_establishes_nativist_dictatorship
+		}
+		prerequisite = {
+			focus = GEO_KM_cholokashvilis_absolutists_continue
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_KM_secure_national_democrat_support
+		icon = GFX_goal_GEO_National_Coalition
+		cost = 4
+		relative_position_id = GEO_KM_rebirth_of_the_georgian_kingdom
+		x = -10
+		y = 3
+		# 确保国家民主党支持
+		prerequisite = {
+			focus = GEO_KM_avalishvilis_constitutionalists_in_power
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_KM_strengthen_mitteleuropa_ties
+		icon = GFX_goal_GEO_resist_russian_influence
+		cost = 4
+		relative_position_id = GEO_KM_rebirth_of_the_georgian_kingdom
+		x = -6
+		y = 3
+		# 强化中欧同盟纽带
+		prerequisite = {
+			focus = GEO_KM_maglakelidzes_authoritarians_prevail
+		}
+		prerequisite = {
+			focus = GEO_KM_avalishvilis_constitutionalists_in_power
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_KM_form_a_secret_police
+		icon = GFX_goal_GEO_oppressive_violence
+		cost = 4
+		relative_position_id = GEO_KM_rebirth_of_the_georgian_kingdom
+		x = -2
+		y = 3
+		# 组建秘密警察
+		prerequisite = {
+			focus = GEO_KM_maglakelidzes_authoritarians_prevail
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_KM_expand_the_police_force
+		icon = GFX_goal_GEO_oppressive_violence
+		cost = 4
+		relative_position_id = GEO_KM_rebirth_of_the_georgian_kingdom
+		x = 2
+		y = 3
+		# 扩充警察部队
+		prerequisite = {
+			focus = GEO_KM_cholokashvilis_absolutists_continue
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_KM_seize_german_assets
+		icon = GFX_goal_GEO_resist_russian_influence
+		cost = 4
+		relative_position_id = GEO_KM_rebirth_of_the_georgian_kingdom
+		x = 6
+		y = 3
+		# 夺取德国资产
+		prerequisite = {
+			focus = GEO_KM_cholokashvilis_absolutists_continue
+		}
+		prerequisite = {
+			focus = GEO_KM_keresselidzes_legionnaires_seize_power
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_KM_learn_from_the_iron_guard
+		icon = GFX_goal_GEO_Georgian_Knight
+		cost = 4
+		relative_position_id = GEO_KM_rebirth_of_the_georgian_kingdom
+		x = 10
+		y = 3
+		# 学习铁卫团经验
+		prerequisite = {
+			focus = GEO_KM_keresselidzes_legionnaires_seize_power
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_KM_state_media_only
+		icon = GFX_goal_GEO_Loyalty_or_Fear
+		cost = 4
+		relative_position_id = GEO_KM_rebirth_of_the_georgian_kingdom
+		x = -10
+		y = 4
+		# 唯有国家媒体
+		prerequisite = {
+			focus = GEO_KM_secure_national_democrat_support
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_KM_attract_german_investment
+		icon = GFX_goal_GEO_Industrialize_the_Countryside
+		cost = 4
+		relative_position_id = GEO_KM_rebirth_of_the_georgian_kingdom
+		x = -6
+		y = 4
+		# 吸引德国投资
+		prerequisite = {
+			focus = GEO_KM_strengthen_mitteleuropa_ties
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_KM_pursue_autarky
+		icon = GFX_goal_GEO_Industrialize_the_Countryside
+		cost = 4
+		relative_position_id = GEO_KM_rebirth_of_the_georgian_kingdom
+		x = -2
+		y = 4
+		# 追求自给自足
+		prerequisite = {
+			focus = GEO_KM_form_a_secret_police
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_KM_form_the_oathbound_legion
+		icon = GFX_goal_GEO_Georgian_Knight
+		cost = 4
+		relative_position_id = GEO_KM_rebirth_of_the_georgian_kingdom
+		x = 2
+		y = 4
+		# 组建誓士团
+		prerequisite = {
+			focus = GEO_KM_expand_the_police_force
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_KM_impose_the_state_orthodox_church
+		icon = GFX_goal_GEO_Georgian_Church
+		cost = 4
+		relative_position_id = GEO_KM_rebirth_of_the_georgian_kingdom
+		x = 6
+		y = 4
+		# 推行国家正教
+		prerequisite = {
+			focus = GEO_KM_seize_german_assets
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_KM_strip_minority_rights
+		icon = GFX_goal_GEO_Nationalism
+		cost = 4
+		relative_position_id = GEO_KM_rebirth_of_the_georgian_kingdom
+		x = 10
+		y = 4
+		# 剥夺少数民族权利
+		prerequisite = {
+			focus = GEO_KM_learn_from_the_iron_guard
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_KM_adopt_prussian_constitutionalism
+		icon = GFX_goal_GEO_royal_house
+		cost = 4
+		relative_position_id = GEO_KM_rebirth_of_the_georgian_kingdom
+		x = -8
+		y = 5
+		# 采纳普鲁士宪政主义
+		prerequisite = {
+			focus = GEO_KM_state_media_only
+		}
+		prerequisite = {
+			focus = GEO_KM_attract_german_investment
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_KM_my_king_my_father
+		icon = GFX_goal_GEO_Joachim
+		cost = 4
+		relative_position_id = GEO_KM_rebirth_of_the_georgian_kingdom
+		x = -4
+		y = 5
+		# 吾君吾父
+		prerequisite = {
+			focus = GEO_KM_attract_german_investment
+		}
+		prerequisite = {
+			focus = GEO_KM_pursue_autarky
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_KM_militarise_the_state
+		icon = GFX_goal_GEO_Defending_the_Motherland
+		cost = 4
+		relative_position_id = GEO_KM_rebirth_of_the_georgian_kingdom
+		x = 0
+		y = 5
+		# 国家军事化
+		prerequisite = {
+			focus = GEO_KM_crush_socialist_agitation
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_KM_for_god_and_king
+		icon = GFX_goal_GEO_royal_house
+		cost = 4
+		relative_position_id = GEO_KM_rebirth_of_the_georgian_kingdom
+		x = 4
+		y = 5
+		# 为了上帝与国王！
+		prerequisite = {
+			focus = GEO_KM_impose_the_state_orthodox_church
+		}
+		prerequisite = {
+			focus = GEO_KM_form_the_oathbound_legion
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_KM_georgian_ultranationalism
+		icon = GFX_goal_GEO_Nationalism
+		cost = 4
+		relative_position_id = GEO_KM_rebirth_of_the_georgian_kingdom
+		x = 8
+		y = 5
+		# 格鲁吉亚极端民族主义
+		prerequisite = {
+			focus = GEO_KM_impose_the_state_orthodox_church
+		}
+		prerequisite = {
+			focus = GEO_KM_strip_minority_rights
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+
+	# ============================================================
+	# 新增路线（drawio 2026-12-06 更新）
+	#   · 三条独立路线：德国远征/占领合作、人民卫队政变、无政府工团主义
+	#   · 根节点 available = { always = no }，由事件 complete_national_focus 解锁
+	#   · completion_reward 仍留空
+	# ============================================================
+
+	# ---------------- 德国远征与占领合作（OCC）----------------
+
+	focus = {
+		id = GEO_OCC_second_caucasus_expedition
+		icon = GFX_goal_GEO_Caucasian_Strength
+		cost = 0
+		x = 50
+		y = 27
+		# 第二次高加索远征
+		available = {
+			always = no   # TODO: 由对应事件完成此节点
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_OCC_crush_white_georges_resistance
+		icon = GFX_goal_GEO_We_Kneel_To_No_Other_Nation
+		cost = 4
+		relative_position_id = GEO_OCC_second_caucasus_expedition
+		x = -2
+		y = 1
+		# 粉碎白乔治反抗
+		prerequisite = {
+			focus = GEO_OCC_second_caucasus_expedition
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_OCC_request_german_garrison_aid
+		icon = GFX_goal_GEO_We_Kneel_To_No_Other_Nation
+		cost = 4
+		relative_position_id = GEO_OCC_second_caucasus_expedition
+		x = 2
+		y = 1
+		# 请求德国驻军援助
+		prerequisite = {
+			focus = GEO_OCC_second_caucasus_expedition
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_OCC_end_the_socialist_viper
+		icon = GFX_goal_GEO_socialism
+		cost = 4
+		relative_position_id = GEO_OCC_second_caucasus_expedition
+		x = -2
+		y = 2
+		# 终结社会主义毒蛇
+		prerequisite = {
+			focus = GEO_OCC_crush_white_georges_resistance
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_OCC_appoint_collaborationist_bureaucrats
+		icon = GFX_goal_GEO_We_Kneel_To_No_Other_Nation
+		cost = 4
+		relative_position_id = GEO_OCC_second_caucasus_expedition
+		x = 2
+		y = 2
+		# 任命合作官僚
+		prerequisite = {
+			focus = GEO_OCC_request_german_garrison_aid
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_OCC_governor_nikuradse
+		icon = GFX_goal_GEO_Expanding_the_States_Capabilities
+		cost = 4
+		relative_position_id = GEO_OCC_second_caucasus_expedition
+		x = -6
+		y = 3
+		# 尼库拉德塞总督
+		prerequisite = {
+			focus = GEO_OCC_end_the_socialist_viper
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_OCC_governor_assatiani
+		icon = GFX_goal_GEO_Expanding_the_States_Capabilities
+		cost = 4
+		relative_position_id = GEO_OCC_second_caucasus_expedition
+		x = 0
+		y = 3
+		# 阿萨蒂亚尼总督
+		prerequisite = {
+			focus = GEO_OCC_end_the_socialist_viper
+		}
+		prerequisite = {
+			focus = GEO_OCC_appoint_collaborationist_bureaucrats
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_OCC_governor_akhmeteli
+		icon = GFX_goal_GEO_Expanding_the_States_Capabilities
+		cost = 4
+		relative_position_id = GEO_OCC_second_caucasus_expedition
+		x = 6
+		y = 3
+		# 阿赫梅特利总督
+		prerequisite = {
+			focus = GEO_OCC_appoint_collaborationist_bureaucrats
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_OCC_attract_german_technicians
+		icon = GFX_goal_GEO_We_Kneel_To_No_Other_Nation
+		cost = 4
+		relative_position_id = GEO_OCC_second_caucasus_expedition
+		x = -6
+		y = 4
+		# 吸引德国技术人员
+		prerequisite = {
+			focus = GEO_OCC_governor_nikuradse
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_OCC_german_construction_subsidies
+		icon = GFX_goal_GEO_We_Kneel_To_No_Other_Nation
+		cost = 4
+		relative_position_id = GEO_OCC_second_caucasus_expedition
+		x = 0
+		y = 4
+		# 德国建设补贴
+		prerequisite = {
+			focus = GEO_OCC_governor_assatiani
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_OCC_unleash_georgian_agricultural_potential
+		icon = GFX_goal_GEO_Colectivize_the_farms
+		cost = 4
+		relative_position_id = GEO_OCC_second_caucasus_expedition
+		x = 6
+		y = 4
+		# 激发格鲁吉亚农业潜力
+		prerequisite = {
+			focus = GEO_OCC_governor_akhmeteli
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_OCC_german_georgian_lebensraum
+		icon = GFX_goal_GEO_Expanding_the_Motherland
+		cost = 4
+		relative_position_id = GEO_OCC_second_caucasus_expedition
+		x = -6
+		y = 5
+		# 德意志-格鲁吉亚生存空间
+		prerequisite = {
+			focus = GEO_OCC_attract_german_technicians
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_OCC_reinterpret_georgian_socialism
+		icon = GFX_goal_GEO_socialism
+		cost = 4
+		relative_position_id = GEO_OCC_second_caucasus_expedition
+		x = -2
+		y = 5
+		# 重新解读格鲁吉亚社会主义
+		prerequisite = {
+			focus = GEO_OCC_german_construction_subsidies
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_OCC_shed_liberal_democratic_ideology
+		icon = GFX_goal_GEO_We_Kneel_To_No_Other_Nation
+		cost = 4
+		relative_position_id = GEO_OCC_second_caucasus_expedition
+		x = 2
+		y = 5
+		# 摆脱自由民主意识形态危害
+		prerequisite = {
+			focus = GEO_OCC_german_construction_subsidies
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_OCC_eyes_behind_every_wall
+		icon = GFX_goal_GEO_We_Kneel_To_No_Other_Nation
+		cost = 4
+		relative_position_id = GEO_OCC_second_caucasus_expedition
+		x = 6
+		y = 5
+		# 隔墙有眼
+		prerequisite = {
+			focus = GEO_OCC_unleash_georgian_agricultural_potential
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_OCC_dictatorship_of_the_managing_class
+		icon = GFX_goal_GEO_oppressive_violence
+		cost = 4
+		relative_position_id = GEO_OCC_second_caucasus_expedition
+		x = -8
+		y = 6
+		# 管理阶级独裁
+		prerequisite = {
+			focus = GEO_OCC_german_georgian_lebensraum
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_OCC_indo_germanic_national_spirit
+		icon = GFX_goal_GEO_Nationalism
+		cost = 4
+		relative_position_id = GEO_OCC_second_caucasus_expedition
+		x = -4
+		y = 6
+		# 印欧—日耳曼民族魂
+		prerequisite = {
+			focus = GEO_OCC_german_georgian_lebensraum
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_OCC_all_georgian_labour_front
+		icon = GFX_goal_GEO_Loyal_Workers_Make_Loyal_Soldiers
+		cost = 4
+		relative_position_id = GEO_OCC_second_caucasus_expedition
+		x = 0
+		y = 6
+		# 全格鲁吉亚劳工阵线
+		prerequisite = {
+			focus = GEO_OCC_reinterpret_georgian_socialism
+		}
+		prerequisite = {
+			focus = GEO_OCC_shed_liberal_democratic_ideology
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_OCC_anti_bureaucratic_market_economy
+		icon = GFX_goal_GEO_We_Kneel_To_No_Other_Nation
+		cost = 4
+		relative_position_id = GEO_OCC_second_caucasus_expedition
+		x = 4
+		y = 6
+		# 反官僚市场导向经济
+		prerequisite = {
+			focus = GEO_OCC_eyes_behind_every_wall
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_OCC_invest_in_krupp_georgia
+		icon = GFX_goal_GEO_Industrialize_the_Countryside
+		cost = 4
+		relative_position_id = GEO_OCC_second_caucasus_expedition
+		x = 8
+		y = 6
+		# 投资格鲁吉亚克虏伯
+		prerequisite = {
+			focus = GEO_OCC_eyes_behind_every_wall
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_OCC_harness_electromagnetic_power
+		icon = GFX_goal_GEO_We_Kneel_To_No_Other_Nation
+		cost = 4
+		relative_position_id = GEO_OCC_second_caucasus_expedition
+		x = -6
+		y = 7
+		# 掌控电磁之力
+		prerequisite = {
+			focus = GEO_OCC_dictatorship_of_the_managing_class
+		}
+		prerequisite = {
+			focus = GEO_OCC_indo_germanic_national_spirit
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_OCC_georgia_takes_a_new_path
+		icon = GFX_goal_GEO_We_Kneel_To_No_Other_Nation
+		cost = 4
+		relative_position_id = GEO_OCC_second_caucasus_expedition
+		x = 0
+		y = 7
+		# 格鲁吉亚走上新路
+		prerequisite = {
+			focus = GEO_OCC_all_georgian_labour_front
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_OCC_new_breadbasket_of_mitteleuropa
+		icon = GFX_goal_GEO_Colectivize_the_farms
+		cost = 4
+		relative_position_id = GEO_OCC_second_caucasus_expedition
+		x = 6
+		y = 7
+		# 中欧同盟的新粮仓
+		prerequisite = {
+			focus = GEO_OCC_anti_bureaucratic_market_economy
+		}
+		prerequisite = {
+			focus = GEO_OCC_invest_in_krupp_georgia
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	# ---------------- 人民卫队政变（PG）----------------
+
+	focus = {
+		id = GEO_PG_peoples_guard_coup
+		icon = GFX_goal_GEO_Peoples_Guard_Dictatorship
+		cost = 0
+		x = 70
+		y = 27
+		# 人民卫队政变
+		available = {
+			always = no   # TODO: 由对应事件完成此节点
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_PG_rise_of_jugheli
+		icon = GFX_goal_GEO_The_Rise_Of_Jugheli
+		cost = 4
+		relative_position_id = GEO_PG_peoples_guard_coup
+		x = -2
+		y = 1
+		# 朱格利的崛起
+		prerequisite = {
+			focus = GEO_PG_peoples_guard_coup
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_PG_revival_of_the_mezhraiontsy
+		icon = GFX_goal_GEO_Peoples_Guard_Dictatorship
+		cost = 4
+		relative_position_id = GEO_PG_peoples_guard_coup
+		x = 2
+		y = 1
+		# 区联派的复兴
+		prerequisite = {
+			focus = GEO_PG_peoples_guard_coup
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_PG_declare_martial_law
+		icon = GFX_goal_GEO_Defending_the_Motherland
+		cost = 4
+		relative_position_id = GEO_PG_peoples_guard_coup
+		x = -4
+		y = 2
+		# 宣布戒严
+		prerequisite = {
+			focus = GEO_PG_rise_of_jugheli
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_PG_municipal_agricultural_committees
+		icon = GFX_goal_GEO_Colectivize_the_farms
+		cost = 4
+		relative_position_id = GEO_PG_peoples_guard_coup
+		x = 0
+		y = 2
+		# 市政农业委员会
+		prerequisite = {
+			focus = GEO_PG_rise_of_jugheli
+		}
+		prerequisite = {
+			focus = GEO_PG_revival_of_the_mezhraiontsy
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_PG_rehabilitate_moderate_bolsheviks
+		icon = GFX_goal_GEO_Peoples_Guard_Dictatorship
+		cost = 4
+		relative_position_id = GEO_PG_peoples_guard_coup
+		x = 4
+		y = 2
+		# 平反温和布尔什维克
+		prerequisite = {
+			focus = GEO_PG_revival_of_the_mezhraiontsy
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_PG_end_local_self_government
+		icon = GFX_goal_GEO_Peoples_Guard_Dictatorship
+		cost = 4
+		relative_position_id = GEO_PG_peoples_guard_coup
+		x = -4
+		y = 3
+		# 终结地方自治
+		prerequisite = {
+			focus = GEO_PG_declare_martial_law
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_PG_push_state_industrialisation
+		icon = GFX_goal_GEO_Industrialize_the_Countryside
+		cost = 4
+		relative_position_id = GEO_PG_peoples_guard_coup
+		x = 0
+		y = 3
+		# 推进国家工业化
+		prerequisite = {
+			focus = GEO_PG_municipal_agricultural_committees
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_PG_cooperate_with_other_left_parties
+		icon = GFX_goal_GEO_Peoples_Guard_Dictatorship
+		cost = 4
+		relative_position_id = GEO_PG_peoples_guard_coup
+		x = 4
+		y = 3
+		# 与其他左翼政党合作
+		prerequisite = {
+			focus = GEO_PG_rehabilitate_moderate_bolsheviks
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_PG_promote_georgianisation
+		icon = GFX_goal_GEO_Peoples_Guard_Dictatorship
+		cost = 4
+		relative_position_id = GEO_PG_peoples_guard_coup
+		x = -6
+		y = 4
+		# 推进格鲁吉亚化
+		prerequisite = {
+			focus = GEO_PG_end_local_self_government
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_PG_stir_nationalist_sentiment
+		icon = GFX_goal_GEO_Peoples_Guard_Dictatorship
+		cost = 4
+		relative_position_id = GEO_PG_peoples_guard_coup
+		x = -2
+		y = 4
+		# 煽动民族主义情绪
+		prerequisite = {
+			focus = GEO_PG_end_local_self_government
+		}
+		prerequisite = {
+			focus = GEO_PG_push_state_industrialisation
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_PG_pan_caucasus_revolutionary_network
+		icon = GFX_goal_GEO_Peoples_Guard_Dictatorship
+		cost = 4
+		relative_position_id = GEO_PG_peoples_guard_coup
+		x = 2
+		y = 4
+		# 泛高加索革命网络
+		prerequisite = {
+			focus = GEO_PG_push_state_industrialisation
+		}
+		prerequisite = {
+			focus = GEO_PG_cooperate_with_other_left_parties
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_PG_rebuild_marxist_unity
+		icon = GFX_goal_GEO_Peoples_Guard_Dictatorship
+		cost = 4
+		relative_position_id = GEO_PG_peoples_guard_coup
+		x = 6
+		y = 4
+		# 重建马克思主义团结
+		prerequisite = {
+			focus = GEO_PG_cooperate_with_other_left_parties
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_PG_the_revolutionary_dictator
+		icon = GFX_goal_GEO_oppressive_violence
+		cost = 4
+		relative_position_id = GEO_PG_peoples_guard_coup
+		x = -4
+		y = 5
+		# 革命的独裁者
+		prerequisite = {
+			focus = GEO_PG_promote_georgianisation
+		}
+		prerequisite = {
+			focus = GEO_PG_stir_nationalist_sentiment
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_PG_social_militarisation
+		icon = GFX_goal_GEO_Peoples_Guard_Dictatorship
+		cost = 4
+		relative_position_id = GEO_PG_peoples_guard_coup
+		x = 0
+		y = 5
+		# 社会军事化
+		prerequisite = {
+			focus = GEO_PG_stir_nationalist_sentiment
+		}
+		prerequisite = {
+			focus = GEO_PG_pan_caucasus_revolutionary_network
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_PG_trotsky_the_great_social_democrat
+		icon = GFX_goal_GEO_class_warfare
+		cost = 4
+		relative_position_id = GEO_PG_peoples_guard_coup
+		x = 4
+		y = 5
+		# 托洛茨基，伟大的社会民主主义者
+		prerequisite = {
+			focus = GEO_PG_pan_caucasus_revolutionary_network
+		}
+		prerequisite = {
+			focus = GEO_PG_rebuild_marxist_unity
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_PG_unity_is_strength
+		icon = GFX_goal_GEO_Peoples_Guard_Dictatorship
+		cost = 4
+		relative_position_id = GEO_PG_peoples_guard_coup
+		x = 0
+		y = 6
+		# 团结就是力量
+		prerequisite = {
+			focus = GEO_PG_the_revolutionary_dictator
+		}
+		prerequisite = {
+			focus = GEO_PG_social_militarisation
+		}
+		prerequisite = {
+			focus = GEO_PG_social_militarisation
+		}
+		prerequisite = {
+			focus = GEO_PG_trotsky_the_great_social_democrat
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	# ---------------- 无政府工团主义（ANR）----------------
+
+	focus = {
+		id = GEO_ANR_black_flag_rises_in_tbilisi
+		icon = GFX_goal_GEO_Tower_of_Tbilisi
+		cost = 0
+		x = 88
+		y = 27
+		# 第比利斯黑旗升
+		available = {
+			always = no   # TODO: 由对应事件完成此节点
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_ANR_syndicalism_takes_the_lead
+		icon = GFX_goal_GEO_socialism
+		cost = 4
+		relative_position_id = GEO_ANR_black_flag_rises_in_tbilisi
+		x = -2
+		y = 1
+		# 工团主义一马当先
+		prerequisite = {
+			focus = GEO_ANR_black_flag_rises_in_tbilisi
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_ANR_return_of_the_anarchist_prince
+		icon = GFX_goal_GEO_Redefine_Georgian_Socialism
+		cost = 4
+		relative_position_id = GEO_ANR_black_flag_rises_in_tbilisi
+		x = 2
+		y = 1
+		# 无政府主义亲王的回归
+		prerequisite = {
+			focus = GEO_ANR_black_flag_rises_in_tbilisi
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_ANR_learn_from_the_anglo_french_model
+		icon = GFX_goal_GEO_Redefine_Georgian_Socialism
+		cost = 4
+		relative_position_id = GEO_ANR_black_flag_rises_in_tbilisi
+		x = -4
+		y = 2
+		# 学习英法模式
+		prerequisite = {
+			focus = GEO_ANR_syndicalism_takes_the_lead
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_ANR_no_more_social_parasites
+		icon = GFX_goal_GEO_Redefine_Georgian_Socialism
+		cost = 4
+		relative_position_id = GEO_ANR_black_flag_rises_in_tbilisi
+		x = 0
+		y = 2
+		# 社会蛀虫不再
+		prerequisite = {
+			focus = GEO_ANR_syndicalism_takes_the_lead
+		}
+		prerequisite = {
+			focus = GEO_ANR_return_of_the_anarchist_prince
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_ANR_keep_the_anti_statist_stance
+		icon = GFX_goal_GEO_Redefine_Georgian_Socialism
+		cost = 4
+		relative_position_id = GEO_ANR_black_flag_rises_in_tbilisi
+		x = 4
+		y = 2
+		# 维持反国家主义倾向
+		prerequisite = {
+			focus = GEO_ANR_return_of_the_anarchist_prince
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_ANR_integrate_the_social_federalists
+		icon = GFX_goal_GEO_Redefine_Georgian_Socialism
+		cost = 4
+		relative_position_id = GEO_ANR_black_flag_rises_in_tbilisi
+		x = -6
+		y = 3
+		# 整合社会联邦党
+		prerequisite = {
+			focus = GEO_ANR_learn_from_the_anglo_french_model
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_ANR_brethren_in_belarus_and_ukraine
+		icon = GFX_goal_GEO_Redefine_Georgian_Socialism
+		cost = 4
+		relative_position_id = GEO_ANR_black_flag_rises_in_tbilisi
+		x = -2
+		y = 3
+		# 白俄罗斯与乌克兰的同胞
+		prerequisite = {
+			focus = GEO_ANR_learn_from_the_anglo_french_model
+		}
+		prerequisite = {
+			focus = GEO_ANR_no_more_social_parasites
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_ANR_rebuild_the_peoples_university
+		icon = GFX_goal_GEO_Redefine_Georgian_Socialism
+		cost = 4
+		relative_position_id = GEO_ANR_black_flag_rises_in_tbilisi
+		x = 2
+		y = 3
+		# 重建人民大学
+		prerequisite = {
+			focus = GEO_ANR_no_more_social_parasites
+		}
+		prerequisite = {
+			focus = GEO_ANR_keep_the_anti_statist_stance
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_ANR_anarchism_in_service_of_the_georgian_nation
+		icon = GFX_goal_GEO_Redefine_Georgian_Socialism
+		cost = 4
+		relative_position_id = GEO_ANR_black_flag_rises_in_tbilisi
+		x = 6
+		y = 3
+		# 无政府主义为格鲁吉亚民族服务
+		prerequisite = {
+			focus = GEO_ANR_keep_the_anti_statist_stance
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_ANR_establish_workers_local_autonomy
+		icon = GFX_goal_GEO_Redefine_Georgian_Socialism
+		cost = 4
+		relative_position_id = GEO_ANR_black_flag_rises_in_tbilisi
+		x = -4
+		y = 4
+		# 建立工人地方自治
+		prerequisite = {
+			focus = GEO_ANR_integrate_the_social_federalists
+		}
+		prerequisite = {
+			focus = GEO_ANR_brethren_in_belarus_and_ukraine
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_ANR_anarchist_black_cross
+		icon = GFX_goal_GEO_Redefine_Georgian_Socialism
+		cost = 4
+		relative_position_id = GEO_ANR_black_flag_rises_in_tbilisi
+		x = 0
+		y = 4
+		# 无政府主义黑十字
+		prerequisite = {
+			focus = GEO_ANR_brethren_in_belarus_and_ukraine
+		}
+		prerequisite = {
+			focus = GEO_ANR_rebuild_the_peoples_university
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_ANR_fate_of_the_nationalists
+		icon = GFX_goal_GEO_Redefine_Georgian_Socialism
+		cost = 4
+		relative_position_id = GEO_ANR_black_flag_rises_in_tbilisi
+		x = 4
+		y = 4
+		# 民族主义者的命运
+		prerequisite = {
+			focus = GEO_ANR_rebuild_the_peoples_university
+		}
+		prerequisite = {
+			focus = GEO_ANR_anarchism_in_service_of_the_georgian_nation
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_ANR_cherkezishvilis_legacy_endures
+		icon = GFX_goal_GEO_Redefine_Georgian_Socialism
+		cost = 4
+		relative_position_id = GEO_ANR_black_flag_rises_in_tbilisi
+		x = 0
+		y = 5
+		# 切尔克济什维利的遗产仍存于世
+		prerequisite = {
+			focus = GEO_ANR_establish_workers_local_autonomy
+		}
+		prerequisite = {
+			focus = GEO_ANR_anarchist_black_cross
+		}
+		prerequisite = {
+			focus = GEO_ANR_fate_of_the_nationalists
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+
+	# ============================================================
+	# 格鲁吉亚的斯拉夫主义者（SLA）
+	#   · 按 Excel 层级：上一层全部国策为下一层的前置
+	#   · 国家无神论 / 恢复原始信仰 互斥；下一层以“二者之一”为前置
+	#   · 根节点 available = { always = no }，由事件解锁
+	#   · completion_reward 留空
+	# ============================================================
+
+	focus = {
+		id = GEO_SLA_slavists_of_georgia
+		icon = GFX_goal_GEO_Nationalism
+		cost = 0
+		x = 103
+		y = 0
+		# 格鲁吉亚的斯拉夫主义者
+		available = {
+			always = no   # TODO: 由对应事件完成此节点
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SLA_social_patriotism
+		icon = GFX_goal_GEO_Nationalism
+		cost = 4
+		relative_position_id = GEO_SLA_slavists_of_georgia
+		x = -3
+		y = 1
+		# 社会爱国主义
+		prerequisite = {
+			focus = GEO_SLA_slavists_of_georgia
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SLA_study_our_history
+		icon = GFX_goal_GEO_Promoting_Georgian_Culture
+		cost = 4
+		relative_position_id = GEO_SLA_slavists_of_georgia
+		x = -1
+		y = 1
+		# 研究我们的历史
+		prerequisite = {
+			focus = GEO_SLA_slavists_of_georgia
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SLA_our_cossacks
+		icon = GFX_goal_GEO_Caucasian_Strength
+		cost = 4
+		relative_position_id = GEO_SLA_slavists_of_georgia
+		x = 1
+		y = 1
+		# 我们的哥萨克
+		prerequisite = {
+			focus = GEO_SLA_slavists_of_georgia
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SLA_liberate_the_transcaucasus
+		icon = GFX_goal_GEO_Transcaucasian_Union
+		cost = 4
+		relative_position_id = GEO_SLA_slavists_of_georgia
+		x = 3
+		y = 1
+		# 解放外高加索
+		prerequisite = {
+			focus = GEO_SLA_slavists_of_georgia
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SLA_purge_the_universities
+		icon = GFX_goal_GEO_oppressive_violence
+		cost = 4
+		relative_position_id = GEO_SLA_slavists_of_georgia
+		x = -2
+		y = 2
+		# 清洗大学
+		prerequisite = {
+			focus = GEO_SLA_social_patriotism
+			focus = GEO_SLA_study_our_history
+			focus = GEO_SLA_our_cossacks
+			focus = GEO_SLA_liberate_the_transcaucasus
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SLA_mass_industrialisation
+		icon = GFX_goal_GEO_Industrialize_the_Countryside
+		cost = 4
+		relative_position_id = GEO_SLA_slavists_of_georgia
+		x = 0
+		y = 2
+		# 大规模工业化
+		prerequisite = {
+			focus = GEO_SLA_social_patriotism
+			focus = GEO_SLA_study_our_history
+			focus = GEO_SLA_our_cossacks
+			focus = GEO_SLA_liberate_the_transcaucasus
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SLA_new_language_of_communism
+		icon = GFX_goal_GEO_Redefine_Georgian_Socialism
+		cost = 4
+		relative_position_id = GEO_SLA_slavists_of_georgia
+		x = 2
+		y = 2
+		# 共产主义新语言
+		prerequisite = {
+			focus = GEO_SLA_social_patriotism
+			focus = GEO_SLA_study_our_history
+			focus = GEO_SLA_our_cossacks
+			focus = GEO_SLA_liberate_the_transcaucasus
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SLA_struggle_against_cosmopolitanism
+		icon = GFX_goal_GEO_oppressive_violence
+		cost = 4
+		relative_position_id = GEO_SLA_slavists_of_georgia
+		x = -1
+		y = 3
+		# 反世界主义斗争
+		prerequisite = {
+			focus = GEO_SLA_purge_the_universities
+			focus = GEO_SLA_mass_industrialisation
+			focus = GEO_SLA_new_language_of_communism
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SLA_legacy_of_georgian_socialism
+		icon = GFX_goal_GEO_socialism
+		cost = 4
+		relative_position_id = GEO_SLA_slavists_of_georgia
+		x = 1
+		y = 3
+		# 格鲁吉亚社会主义的遗产
+		prerequisite = {
+			focus = GEO_SLA_purge_the_universities
+			focus = GEO_SLA_mass_industrialisation
+			focus = GEO_SLA_new_language_of_communism
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SLA_promote_vernalisation
+		icon = GFX_goal_GEO_Colectivize_the_farms
+		cost = 4
+		relative_position_id = GEO_SLA_slavists_of_georgia
+		x = -2
+		y = 4
+		# 推广春化种子
+		prerequisite = {
+			focus = GEO_SLA_struggle_against_cosmopolitanism
+			focus = GEO_SLA_legacy_of_georgian_socialism
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SLA_total_collectivisation
+		icon = GFX_goal_GEO_Colectivize_the_farms
+		cost = 4
+		relative_position_id = GEO_SLA_slavists_of_georgia
+		x = 0
+		y = 4
+		# 全面集体化
+		prerequisite = {
+			focus = GEO_SLA_struggle_against_cosmopolitanism
+			focus = GEO_SLA_legacy_of_georgian_socialism
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SLA_punishment_battalions
+		icon = GFX_goal_GEO_oppressive_violence
+		cost = 4
+		relative_position_id = GEO_SLA_slavists_of_georgia
+		x = 2
+		y = 4
+		# 惩戒营
+		prerequisite = {
+			focus = GEO_SLA_struggle_against_cosmopolitanism
+			focus = GEO_SLA_legacy_of_georgian_socialism
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SLA_state_atheism
+		icon = GFX_goal_GEO_communists
+		cost = 4
+		relative_position_id = GEO_SLA_slavists_of_georgia
+		x = -1
+		y = 5
+		# 国家无神论
+		mutually_exclusive = {
+			focus = GEO_SLA_restore_the_ancient_faith
+		}
+		prerequisite = {
+			focus = GEO_SLA_promote_vernalisation
+			focus = GEO_SLA_total_collectivisation
+			focus = GEO_SLA_punishment_battalions
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SLA_restore_the_ancient_faith
+		icon = GFX_goal_GEO_Saint_Nino
+		cost = 4
+		relative_position_id = GEO_SLA_slavists_of_georgia
+		x = 1
+		y = 5
+		# 恢复原始信仰
+		mutually_exclusive = {
+			focus = GEO_SLA_state_atheism
+		}
+		prerequisite = {
+			focus = GEO_SLA_promote_vernalisation
+			focus = GEO_SLA_total_collectivisation
+			focus = GEO_SLA_punishment_battalions
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SLA_modern_rus_warriors
+		icon = GFX_goal_GEO_Georgian_Knight
+		cost = 4
+		relative_position_id = GEO_SLA_slavists_of_georgia
+		x = -2
+		y = 6
+		# 现代罗斯勇士
+		prerequisite = {
+			focus = GEO_SLA_state_atheism
+		}
+		prerequisite = {
+			focus = GEO_SLA_restore_the_ancient_faith
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SLA_strike_the_turks
+		icon = GFX_goal_GEO_Seize_Azerbaijani_Resources
+		cost = 4
+		relative_position_id = GEO_SLA_slavists_of_georgia
+		x = 0
+		y = 6
+		# 痛击土耳其人
+		prerequisite = {
+			focus = GEO_SLA_state_atheism
+		}
+		prerequisite = {
+			focus = GEO_SLA_restore_the_ancient_faith
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SLA_destroy_the_don_kuban
+		icon = GFX_goal_GEO_Strike_the_Don_Kuban_Union
+		cost = 4
+		relative_position_id = GEO_SLA_slavists_of_georgia
+		x = 2
+		y = 6
+		# 摧毁顿河库班
+		prerequisite = {
+			focus = GEO_SLA_state_atheism
+		}
+		prerequisite = {
+			focus = GEO_SLA_restore_the_ancient_faith
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SLA_reslavicise_germany
+		icon = GFX_goal_GEO_Expanding_the_Motherland
+		cost = 4
+		relative_position_id = GEO_SLA_slavists_of_georgia
+		x = -2
+		y = 7
+		# 再斯拉夫化德意志
+		prerequisite = {
+			focus = GEO_SLA_modern_rus_warriors
+			focus = GEO_SLA_strike_the_turks
+			focus = GEO_SLA_destroy_the_don_kuban
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SLA_liberate_russia
+		icon = GFX_goal_GEO_Expanding_the_Motherland
+		cost = 4
+		relative_position_id = GEO_SLA_slavists_of_georgia
+		x = 0
+		y = 7
+		# 解放俄罗斯
+		prerequisite = {
+			focus = GEO_SLA_modern_rus_warriors
+			focus = GEO_SLA_strike_the_turks
+			focus = GEO_SLA_destroy_the_don_kuban
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SLA_liberate_eastern_european_brethren
+		icon = GFX_goal_GEO_Uniting_the_People
+		cost = 4
+		relative_position_id = GEO_SLA_slavists_of_georgia
+		x = 2
+		y = 7
+		# 解放东欧同胞
+		prerequisite = {
+			focus = GEO_SLA_modern_rus_warriors
+			focus = GEO_SLA_strike_the_turks
+			focus = GEO_SLA_destroy_the_don_kuban
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+	focus = {
+		id = GEO_SLA_return_to_etruria
+		icon = GFX_goal_GEO_Tower_of_Tbilisi
+		cost = 4
+		relative_position_id = GEO_SLA_slavists_of_georgia
+		x = 0
+		y = 8
+		# 重归伊特鲁里亚
+		prerequisite = {
+			focus = GEO_SLA_reslavicise_germany
+			focus = GEO_SLA_liberate_russia
+			focus = GEO_SLA_liberate_eastern_european_brethren
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		# TODO: completion_reward 待补充
+	}
+
+#############BATUMI
+	focus = {
+		id = GEO_batumi_returned
+		icon = GFX_goal_generic_black_sea
+		cost = 0
+		x = 8
+		y = 1
+		available = {
+			hidden_trigger = { always = no }
+		}
+		bypass = {
+			owns_state = 1213
+		}
+		relative_position_id = GEO_army_focus
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_batumi_returned"
+			custom_effect_tooltip = unlock_focuses
+		}
+	}
+	focus = {
+		id = GEO_rebuilding_batumi
+		icon = GFX_goal_generic_destruction_civil_war
+		available = {
+			controls_state = 1213
+		}
+		cost = 4
+		x = 0
+		y = 1
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = GEO_batumi_returned
+		prerequisite = {
+			focus = GEO_batumi_returned
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_rebuilding_batumi"
+			1213 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			hidden_effect = {
+				country_event = geo.143
+			}
+		}
+	}
+
+	focus = {
+		id = GEO_expand_the_tanker_fleet
+		icon = GFX_goal_generic_buy_ships
+		available = {
+			controls_state = 1213
+		}
+		cost = 6
+		x = -1
+		y = 2
+		ai_will_do = {
+			factor = 2
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+			modifier = {
+				factor = 2
+				date > 1937.1.1
+			}
+			modifier = {
+				factor = 2
+				date > 1938.1.1
+			}
+		}
+		relative_position_id = GEO_rebuilding_batumi
+		prerequisite = {
+			focus = GEO_rebuilding_batumi
+		}
+		prerequisite = {
+			focus = GEO_oil_tankers
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_expand_the_tanker_fleet"
+			swap_ideas = {
+				remove_idea = GEO_new_oil_tankers
+				add_idea = GEO_expanded_oil_tankers
+			}
+		}
+	}
+	focus = {
+		id = GEO_protect_batumi
+		icon = GFX_goal_nested_fortifications
+		cost = 6
+		x = 0
+		y = 1
+		ai_will_do = {
+			factor = 2
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+			modifier = {
+				factor = 2
+				date > 1937.1.1
+			}
+			modifier = {
+				factor = 2
+				date > 1938.1.1
+			}
+		}
+		relative_position_id = GEO_rebuilding_batumi
+		prerequisite = {
+			focus = GEO_rebuilding_batumi
+		}
+		available = {
+			controls_state = 1213
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_protect_batumi"
+			1213 = {
+				add_building_construction = {
+					type = coastal_bunker
+					level = 2
+					province = 3653
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = naval_base
+					level = 2
+					province = 3653
+					instant_build = yes
+				}
+			}
+		}
+	}
+	## Based KX Stuff ##
+	focus = {
+		id = GEO_georgian_socialism_focus
+		icon = GFX_goal_GEO_socialism
+		cost = 2
+		x = 29
+		y = 8
+		available = {
+			has_country_leader = {
+				ruling_only = yes
+				name = "约瑟夫·“柯巴”·朱加什维利" 	# Ioseb 'Koba' Jughashvili
+			}
+		}
+		ai_will_do = {
+			factor = 1000
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus georgian_socialism_focus"
+			custom_effect_tooltip = GEO_socialism_tooltip
+			add_ideas = GEO_georgian_socialism_idea
+		}
+	}
+	
+	focus = {
+		id = GEO_peoples_guard_focus
+		icon = GFX_goal_GEO_power_to_the_guard
+		cost = 4.7
+		prerequisite = {
+			focus = GEO_georgian_socialism_focus
+		}
+		ai_will_do = {
+			factor = 12
+		}
+		relative_position_id = GEO_georgian_socialism_focus
+		x = -1
+		y = 1
+		available = {
+			has_country_leader = {
+				ruling_only = yes
+				name = "约瑟夫·“柯巴”·朱加什维利" 	# Ioseb 'Koba' Jughashvili
+			}
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus peoples_guard_focus"
+			country_event = kx_geo.4
+			add_ideas = GEO_guard_idea
+		}
+	}
+	focus = {
+		id = GEO_new_army_focus
+		icon = GFX_goal_GEO_Root_Out_Resistance_Military
+		cost = 4
+		prerequisite = {
+			focus = GEO_peoples_guard_focus
+		}
+		ai_will_do = {
+			factor = 12
+		}
+		relative_position_id = GEO_georgian_socialism_focus
+		x = -2
+		y = 2
+		available = {
+			has_country_leader = {
+				ruling_only = yes
+				name = "约瑟夫·“柯巴”·朱加什维利" 	# Ioseb 'Koba' Jughashvili
+			}
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus beria_focus"
+			country_event = kx_geo.3
+			add_political_power = 100
+		}
+	}
+	focus = {
+		id = GEO_mountain_gulags_focus
+		icon = GFX_goal_GEO_Mountain_gulags
+		cost = 4
+		prerequisite = {
+			focus = GEO_new_army_focus
+		}
+		ai_will_do = {
+			factor = 12
+		}
+		relative_position_id = GEO_georgian_socialism_focus
+		x = -3
+		y = 3
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mountain_gulags_focus"
+			random_owned_state = {
+				limit = {
+					free_building_slots = {
+							building = arms_factory
+							size > 1
+							include_locked = yes
+						}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_owned_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+	focus = {
+		id = GEO_loyal_workers_focus
+		icon = GFX_goal_GEO_Loyal_Workers_Make_Loyal_Soldiers
+		cost = 4
+		prerequisite = {
+			focus = GEO_mountain_gulags_focus
+		}
+		ai_will_do = {
+			factor = 12
+		}
+		relative_position_id = GEO_georgian_socialism_focus
+		x = -3
+		y = 4
+		available = {
+			has_country_leader = {
+				ruling_only = yes
+				name = "约瑟夫·“柯巴”·朱加什维利" 	# Ioseb 'Koba' Jughashvili
+			}
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus loyal_workers_focus"
+			add_popularity = {
+				ideology = totalist
+				popularity = 0.15
+			}
+			add_stability = 0.05
+			swap_ideas = {
+				remove_idea = GEO_guard_idea
+				add_idea = GEO_guard_idea2
+			}
+		}
+	}
+	focus = {
+		id = GEO_tower_focus
+		icon = GFX_goal_GEO_Tower_of_Tbilisi
+		cost = 4.7
+		prerequisite = {
+			focus = GEO_georgian_socialism_focus
+		}
+		ai_will_do = {
+			factor = 12
+		}
+		relative_position_id = GEO_georgian_socialism_focus
+		x = 0
+		y = 2
+		available = {
+			has_country_leader = {
+				ruling_only = yes
+				name = "约瑟夫·“柯巴”·朱加什维利" 	# Ioseb 'Koba' Jughashvili
+			}
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus tower_focus"
+			add_ideas = GEO_three_year_plan
+		}
+	}
+	focus = {
+		id = GEO_class_conflict
+		icon = GFX_goal_GEO_class_warfare
+		cost = 4
+		prerequisite = {
+			focus = GEO_tower_focus
+		}
+		ai_will_do = {
+			factor = 12
+		}
+		relative_position_id = GEO_georgian_socialism_focus
+		x = -1
+		y = 3
+		available = {
+			has_country_leader = {
+				ruling_only = yes
+				name = "约瑟夫·“柯巴”·朱加什维利" 	# Ioseb 'Koba' Jughashvili
+			}
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus class_conflict"
+			add_ideas = GEO_class_warfare
+			add_political_power = 50
+		}
+	}
+	focus = {
+		id = GEO_enforce_wealth_focus
+		icon = GFX_goal_GEO_Enforce_Wealth_Distribution
+		cost = 4
+		prerequisite = {
+			focus = GEO_class_conflict
+		}
+		ai_will_do = {
+			factor = 12
+		}
+		relative_position_id = GEO_georgian_socialism_focus
+		x = -1
+		y = 4
+		available = {
+			has_country_leader = {
+				ruling_only = yes
+				name = "约瑟夫·“柯巴”·朱加什维利" 	# Ioseb 'Koba' Jughashvili
+			}
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus enforce_wealth_focus"
+			country_event = kx_geo.154
+			add_ideas = GEO_distribute_wealth_idea
+		}
+	}
+	focus = {
+		id = GEO_loyalty_focus
+		icon = GFX_goal_GEO_Loyalty_or_Fear
+		cost = 4
+		prerequisite = {
+			focus = GEO_enforce_wealth_focus
+		}
+		prerequisite = {
+			focus = GEO_loyal_workers_focus
+		}
+		ai_will_do = {
+			factor = 12
+		}
+		relative_position_id = GEO_georgian_socialism_focus
+		x = -2
+		y = 5
+		available = {
+			has_country_leader = {
+				ruling_only = yes
+				name = "约瑟夫·“柯巴”·朱加什维利" 	# Ioseb 'Koba' Jughashvili
+			}
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus loyalty_focus"
+			add_popularity = {
+				ideology = totalist
+				popularity = 0.15
+			}
+			add_manpower = 5000
+		}
+	}
+	focus = {
+		id = GEO_end_mensheviks_focus
+		icon = GFX_goal_GEO_End_Menshevicks
+		cost = 4
+		prerequisite = {
+			focus = GEO_tower_focus
+		}
+		ai_will_do = {
+			factor = 12
+		}
+		relative_position_id = GEO_georgian_socialism_focus
+		x = 0
+		y = 5
+		available = {
+			has_country_leader = {
+				ruling_only = yes
+				name = "约瑟夫·“柯巴”·朱加什维利" 	# Ioseb 'Koba' Jughashvili
+			}
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus end_mensheviks_focus"
+			country_event = kx_geo.11
+			add_political_power = 50
+		}
+
+	}
+	focus = {
+		id = GEO_collectivise_farms_focus
+		icon = GFX_goal_GEO_Colectivize_the_farms
+		cost = 4
+		prerequisite = {
+			focus = GEO_tower_focus
+		}
+		ai_will_do = {
+			factor = 12
+		}
+		relative_position_id = GEO_georgian_socialism_focus
+		x = 1
+		y = 3
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus collectivise_farms_focus"
+			add_ideas = GEO_collectivised_agriculture_idea
+		}
+	}
+	focus = {
+		id = GEO_industry_focus
+		icon = GFX_goal_GEO_Industrialize_the_Countryside
+		cost = 4
+		prerequisite = {
+			focus = GEO_collectivise_farms_focus
+		}
+		ai_will_do = {
+					factor = 100
+				}
+		relative_position_id = GEO_georgian_socialism_focus
+		x = 1
+		y = 4
+		available = {
+			has_country_leader = {
+				ruling_only = yes
+				name = "约瑟夫·“柯巴”·朱加什维利" 	# Ioseb 'Koba' Jughashvili
+			}
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus industry_focus"
+			add_tech_bonus = {
+				bonus = 0.5
+				uses = 1
+				category = construction_tech
+			}
+			random_owned_controlled_state = {
+				prioritize = { 231 }
+				limit = {
+					is_core_of = ROOT
+					free_building_slots = { building = industrial_complex size > 0 include_locked = yes }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				prioritize = { 231 }
+				limit = {
+					is_core_of = ROOT
+					free_building_slots = { building = arms_factory size > 0 include_locked = yes }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+
+	}
+	focus = {
+		id = GEO_resist_russia_focus
+		icon = GFX_goal_GEO_resist_russian_influence
+		cost = 4.7
+		prerequisite = {
+			focus = GEO_georgian_socialism_focus
+		}
+		ai_will_do = {
+			factor = 12
+		}
+		relative_position_id = GEO_georgian_socialism_focus
+		x = 1
+		y = 1
+		available = {
+			has_country_leader = {
+				ruling_only = yes
+				name = "约瑟夫·“柯巴”·朱加什维利" 	# Ioseb 'Koba' Jughashvili
+			}
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus resist_russia_focus"
+			country_event = kx_geo.14
+			reverse_add_opinion_modifier = {
+				target = RUS
+				modifier = GEO_greater_georgia
+			}
+			RUS = { embargo_ROOT = yes }
+		}
+
+	}
+	focus = {
+		id = GEO_expand_state_focus
+		icon = GFX_goal_GEO_Expanding_the_States_Capabilities
+		cost = 4
+		prerequisite = {
+			focus = GEO_industry_focus
+		}
+		prerequisite = {
+			focus = GEO_no_nation_focus
+		}
+		ai_will_do = {
+			factor = 12
+		}
+		relative_position_id = GEO_georgian_socialism_focus
+		x = 2
+		y = 5
+		available = {
+			has_country_leader = {
+				ruling_only = yes
+				name = "约瑟夫·“柯巴”·朱加什维利" 	# Ioseb 'Koba' Jughashvili
+			}
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus expand_state_focus"
+			add_tech_bonus = {
+				bonus = 1
+				uses = 2
+				category = dispersed_industry_category
+				category = electronics
+			}
+			add_research_slot_until_five = yes
+		}
+	}
+	focus = {
+		id = GEO_chairman_focus
+		icon = GFX_goal_GEO_Jugashvili_is_Georgia
+		cost = 4.5
+		prerequisite = {
+			focus = GEO_expand_state_focus
+		}
+		prerequisite = {
+			focus = GEO_loyalty_focus
+		}
+		prerequisite = {
+			focus = GEO_end_mensheviks_focus
+		}
+		ai_will_do = {
+			factor = 12
+		}
+		relative_position_id = GEO_georgian_socialism_focus
+		x = 0
+		y = 6
+		available = {
+			has_country_leader = {
+				ruling_only = yes
+				name = "约瑟夫·“柯巴”·朱加什维利" 	# Ioseb 'Koba' Jughashvili
+			}
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus chairman_focus"
+			custom_effect_tooltip = GEO_supreme_tooltip
+			country_event = kx_geo.155
+		}
+	}
+	focus = {
+		id = GEO_georgian_culture_focus
+		icon = GFX_goal_GEO_Promoting_Georgian_Culture
+		cost = 4
+		prerequisite = {
+			focus = GEO_resist_russia_focus
+		}
+		ai_will_do = {
+			factor = 12
+		}
+		relative_position_id = GEO_georgian_socialism_focus
+		x = 2
+		y = 2
+		available = {
+			has_country_leader = {
+				ruling_only = yes
+				name = "约瑟夫·“柯巴”·朱加什维利" 	# Ioseb 'Koba' Jughashvili
+			}
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus georgian_culture_focus"
+			country_event = kx_geo.9
+			add_ideas = GEO_nationalism_idea
+		}
+	}
+	focus = {
+		id = GEO_georgian_strength_focus
+		icon = GFX_goal_GEO_Caucasian_Strength
+		cost = 4
+		prerequisite = {
+			focus = GEO_georgian_culture_focus
+		}
+		ai_will_do = {
+			factor = 12
+		}
+		relative_position_id = GEO_georgian_socialism_focus
+		x = 3
+		y = 3
+		available = {
+			has_country_leader = {
+				ruling_only = yes
+				name = "约瑟夫·“柯巴”·朱加什维利" 	# Ioseb 'Koba' Jughashvili
+			}
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus georgian_strength_focus"
+			add_war_support = 0.05
+			swap_ideas = {
+				remove_idea = GEO_nationalism_idea
+				add_idea = GEO_nationalism_idea2
+			}
+		}
+
+	}
+	focus = {
+		id = GEO_no_nation_focus
+		icon = GFX_goal_GEO_We_Kneel_To_No_Other_Nation
+		cost = 4
+		prerequisite = {
+			focus = GEO_georgian_strength_focus
+		}
+		ai_will_do = {
+			factor = 12
+		}
+		relative_position_id = GEO_georgian_socialism_focus
+		x = 3
+		y = 4
+		available = {
+			has_country_leader = {
+				ruling_only = yes
+				name = "约瑟夫·“柯巴”·朱加什维利" 	# Ioseb 'Koba' Jughashvili
+			}
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus no_nation_focus"
+			custom_effect_tooltip = GEO_strength_tooltip
+			activate_targeted_decision = { target = AZE decision = GEO_attack_country }
+			activate_targeted_decision = { target = ARM decision = GEO_attack_country }
+		}
+	}	
+	
+
+	focus = {
+		id = GEO_The_Rise_Of_Jugheli
+		icon = GFX_goal_GEO_The_Rise_Of_Jugheli
+		cost = 0
+		ai_will_do = {
+			factor = 12
+		}
+		x = 22
+		y = 8
+		available = {
+			hidden_trigger = { always = no }
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_The_Rise_Of_Jugheli"
+			custom_effect_tooltip = unlock_focuses
+		}
+	}
+	focus = {
+		id = GEO_Dictatorship_Peoples_Guard
+		icon = GFX_goal_GEO_Peoples_Guard_Dictatorship
+		cost = 4
+		ai_will_do = {
+			factor = 12
+		}
+		relative_position_id = GEO_The_Rise_Of_Jugheli
+		x = 0
+		y = 1
+		available = {
+			has_country_leader = {
+				name = "瓦利科·朱格利" 	# Valiko Jugheli
+				ruling_only = yes
+			}
+		}
+		prerequisite = { focus = GEO_The_Rise_Of_Jugheli }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_Dictatorship_Peoples_Guard"
+			add_ideas = GEO_peoples_guard_dictatorship_idea
+		}
+	}
+	focus = {
+		id = GEO_Cancel_All_Autonomies
+		icon = GFX_goal_ABK_Pressure_Separatism
+		cost = 4
+		ai_will_do = {
+			factor = 12
+		}
+		relative_position_id = GEO_The_Rise_Of_Jugheli
+		x = -2
+		y = 2
+		available = {
+			has_country_leader = {
+				name = "瓦利科·朱格利" 	# Valiko Jugheli
+				ruling_only = yes
+			}
+		}
+		prerequisite = { focus = GEO_Dictatorship_Peoples_Guard }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_Cancel_All_Autonomies"
+			add_ideas = GEO_nationalism_idea
+		}
+	}
+	focus = {
+		id = GEO_Georgization
+		icon = GFX_goal_GEO_Nationalism
+		cost = 4
+		ai_will_do = {
+			factor = 12
+		}
+		relative_position_id = GEO_The_Rise_Of_Jugheli
+		x = -2
+		y = 3
+		available = {
+			has_country_leader = {
+				name = "瓦利科·朱格利" 	# Valiko Jugheli
+				ruling_only = yes
+			}
+		}
+		prerequisite = { focus = GEO_Cancel_All_Autonomies }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_Georgization"
+			add_ideas = GEO_ultranationalist_program_idea
+			swap_ideas = {
+				remove_idea = GEO_nationalism_idea
+				add_idea = GEO_nationalism_idea2
+			}
+			activate_targeted_decision = { target = THIS decision = GEO_rouse_nationalists_decision }
+		}
+	}
+	focus = {
+		id = GEO_Jugheli_State_Orthodoxy
+		icon = GFX_goal_GEO_Saint_Nino
+		cost = 4
+		ai_will_do = {
+			factor = 12
+		}
+		relative_position_id = GEO_The_Rise_Of_Jugheli
+		x = -1
+		y = 4
+		available = {
+			has_country_leader = {
+				name = "瓦利科·朱格利" 	# Valiko Jugheli
+				ruling_only = yes
+			}
+		}
+		prerequisite = { focus = GEO_Georgization }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_Jugheli_State_Orthodoxy"
+			add_political_power = 100
+			add_popularity = {
+				ideology = totalist
+				popularity = 0.05
+			}
+			swap_ideas = {
+				remove_idea = GEO_nationalism_idea2
+				add_idea = GEO_nationalism_idea3
+			}
+		}
+	}
+	focus = {
+		id = GEO_Redefine_Georgian_Socialism
+		icon = GFX_goal_GEO_Redefine_Georgian_Socialism
+		cost = 4
+		ai_will_do = {
+			factor = 12
+		}
+		relative_position_id = GEO_The_Rise_Of_Jugheli
+		x = 0
+		y = 2
+		available = {
+			has_country_leader = {
+				name = "瓦利科·朱格利" 	# Valiko Jugheli
+				ruling_only = yes
+			}
+		}
+		prerequisite = { focus = GEO_Dictatorship_Peoples_Guard }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_Redefine_Georgian_Socialism"
+			add_popularity = {
+				ideology = social_democrat
+				popularity = 0.1
+			}
+		}
+	}
+	focus = {
+		id = GEO_Political_Commissars
+		icon = GFX_goal_MEX_Political_Commissars
+		cost = 4
+		ai_will_do = {
+			factor = 12
+		}
+		relative_position_id = GEO_The_Rise_Of_Jugheli
+		x = 0
+		y = 3
+		available = {
+			has_country_leader = {
+				name = "瓦利科·朱格利" 	# Valiko Jugheli
+				ruling_only = yes
+			}
+		}
+		prerequisite = { focus = GEO_Redefine_Georgian_Socialism }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_Political_Commissars"
+			swap_ideas = {
+				remove_idea = GEO_peoples_guard_dictatorship_idea
+				add_idea = GEO_peoples_guard_dictatorship_idea2
+			}
+		}
+	}
+	focus = {
+		id = GEO_Agricultural_Municipal
+		icon = GFX_RUS_Municipalization_Of_Land
+		cost = 4
+		ai_will_do = {
+			factor = 12
+		}
+		relative_position_id = GEO_The_Rise_Of_Jugheli
+		x = 2
+		y = 2
+		available = {
+			has_country_leader = {
+				name = "瓦利科·朱格利" 	# Valiko Jugheli
+				ruling_only = yes
+			}
+		}
+		prerequisite = { focus = GEO_Dictatorship_Peoples_Guard }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_Agricultural_Municipal"
+			add_ideas = GEO_socialism_idea
+		}
+	}
+	focus = {
+		id = GEO_Ensure_Industrial_Growth
+		icon = GFX_goal_CSA_industrial_unionism
+		cost = 4
+		ai_will_do = {
+			factor = 12
+		}
+		relative_position_id = GEO_The_Rise_Of_Jugheli
+		x = 2
+		y = 3
+		available = {
+			has_country_leader = {
+				name = "瓦利科·朱格利" 	# Valiko Jugheli
+				ruling_only = yes
+			}
+		}
+		prerequisite = { focus = GEO_Agricultural_Municipal }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_Ensure_Industrial_Growth"
+			random_owned_controlled_state = {
+				prioritize = { 231 }
+				limit = {
+					is_core_of = ROOT
+					free_building_slots = { building = industrial_complex size > 0 include_locked = yes }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	focus = {
+		id = GEO_Jugheli_militerise_the_state
+		icon = GFX_goal_ALB_Collective_Militarization
+		cost = 4
+		ai_will_do = {
+			factor = 12
+		}
+		relative_position_id = GEO_The_Rise_Of_Jugheli
+		x = 1
+		y = 4
+		available = {
+			has_country_leader = {
+				name = "瓦利科·朱格利" 	# Valiko Jugheli
+				ruling_only = yes
+			}
+		}
+		prerequisite = { focus = GEO_Ensure_Industrial_Growth }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_Jugheli_militerise_the_state"
+			add_political_power = 50
+			activate_targeted_decision = { target = THIS decision = GEO_troop_training_decision }
+			activate_targeted_decision = { target = 1188 decision = GEO_milfac_kutais_decision }
+			activate_targeted_decision = { target = 1080 decision = GEO_milfac_sukhum_decision }
+		}
+	}
+	focus = {
+		id = GEO_A_Patriotic_Fever
+		icon = GFX_Georgia_Flag_icon
+		cost = 4
+		ai_will_do = {
+			factor = 12
+		}
+		relative_position_id = GEO_The_Rise_Of_Jugheli
+		x = 0
+		y = 5
+		available = {
+			has_country_leader = {
+				name = "瓦利科·朱格利" 	# Valiko Jugheli
+				ruling_only = yes
+			}
+		}
+		prerequisite = { focus = GEO_Jugheli_militerise_the_state }
+		prerequisite = { focus = GEO_Jugheli_State_Orthodoxy }
+		prerequisite = { focus = GEO_Political_Commissars }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_A_Patriotic_Fever"
+			swap_ideas = {
+				remove_idea = GEO_peoples_guard_dictatorship_idea2
+				add_idea = GEO_peoples_guard_dictatorship_idea3
+			}
+		}
+	}
+	focus = {
+		id = GEO_mkhedrioni_coup
+		icon = GFX_goal_GEO_Mkhedrioni
+		cost = 0
+		ai_will_do = {
+			factor = 100
+		}
+		x = 37
+		y = 8
+		available = {
+			hidden_trigger = { always = no }
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_mkhedrioni_coup"
+			custom_effect_tooltip = unlock_focuses
+		}
+	}
+	focus = {
+		id = GEO_rule_of_blue_horns
+		icon = GFX_goal_GEO_Blue_Horns
+		cost = 4
+		ai_will_do = {
+			factor = 12
+		}
+		relative_position_id = GEO_mkhedrioni_coup
+		x = -1
+		y = 1
+		prerequisite = { focus = GEO_mkhedrioni_coup }
+		available = {
+			has_country_leader = {
+				name = "雅各布·尼古拉泽" 	# Iakob Nikoladze
+				ruling_only = yes
+			}
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_rule_of_blue_horns"
+			increase_ruling_party_popularity_by_10 = yes
+			add_stability = 0.1
+			add_political_power = 75
+		}
+	}
+	focus = {
+		id = GEO_the_new_georgian_age
+		icon = GFX_goal_NIC_Socialist_Revolution
+		cost = 4
+		ai_will_do = {
+			factor = 12
+		}
+		relative_position_id = GEO_mkhedrioni_coup
+		x = 1
+		y = 1
+		prerequisite = { focus = GEO_mkhedrioni_coup }
+		available = {
+			has_country_leader = {
+				name = "雅各布·尼古拉泽" 	# Iakob Nikoladze
+				ruling_only = yes
+			}
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_the_new_georgian_age"
+			add_ideas = GEO_new_age
+		}
+	}
+	focus = {
+		id = GEO_komisarta_sabcho
+		icon = GFX_focus_SOV_the_supreme_soviet
+		cost = 4
+		ai_will_do = {
+			factor = 12
+		}
+		relative_position_id = GEO_mkhedrioni_coup
+		x = 0
+		y = 2
+		prerequisite = { focus = GEO_rule_of_blue_horns }
+		prerequisite = { focus = GEO_the_new_georgian_age }
+		available = {
+			has_country_leader = {
+				name = "雅各布·尼古拉泽" 	# Iakob Nikoladze
+				ruling_only = yes
+			}
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_komisarta_sabcho"
+			swap_ideas = {
+				remove_idea = GEO_new_age
+				add_idea = GEO_new_age_1
+			}
+		}
+	}
+	focus = {
+		id = GEO_nationalization
+		icon = GFX_landtax
+		cost = 4
+		ai_will_do = {
+			factor = 12
+		}
+		relative_position_id = GEO_mkhedrioni_coup
+		x = -2
+		y = 2
+		prerequisite = { focus = GEO_rule_of_blue_horns }
+		prerequisite = { focus = GEO_the_new_georgian_age }
+		available = {
+			has_country_leader = {
+				name = "雅各布·尼古拉泽" 	# Iakob Nikoladze
+				ruling_only = yes
+			}
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_nationalization"
+			random_owned_controlled_state = {
+				prioritize = { 231 }
+				limit = {
+					is_core_of = ROOT
+					free_building_slots = { building = industrial_complex size > 0 include_locked = yes }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_ideas = GEO_nationalisation_of_land
+		}
+	}
+	focus = {
+		id = GEO_eliminate_foreign_rule
+		icon = GFX_goal_WHR_Assert_Independence_Germany
+		cost = 4
+		ai_will_do = {
+			factor = 12
+		}
+		relative_position_id = GEO_mkhedrioni_coup
+		x = -3
+		y = 3
+		prerequisite = { focus = GEO_nationalization }
+		available = {
+			has_country_leader = {
+				name = "雅各布·尼古拉泽" 	# Iakob Nikoladze
+				ruling_only = yes
+			}
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_eliminate_foreign_rule"
+			if = {
+				limit = { 
+					is_in_faction = yes 
+					NOT = { is_in_faction_with = INT }
+				}
+				clear_all_relations = yes
+			}
+			add_political_power = 25
+			if = {
+				limit = { has_country_flag = GEO_keep_treaty }
+				clr_country_flag = GEO_keep_treaty
+				set_country_flag = GEO_end_treaty
+				TUR = {
+					country_event = {
+						id = geo.56
+						days = 1
+					}
+				}
+				remove_ideas = GEO_treaty_of_poti_idea2
+				add_timed_idea = {
+					idea = GEO_economic_fallout_of_treaty_of_poti_idea
+					days = 120
+				}
+				remove_targeted_decision = { target = GER decision = GEO_join_reichspakt_decision }
+				remove_targeted_decision = { target = AZE decision = GEO_renounce_claim_to_zaqatala_decision }
+				remove_targeted_decision = { target = 1188 decision = GEO_krupp_kutais }
+				remove_targeted_decision = { target = 231 decision = GEO_extra_railroad }
+			}
+			random_owned_controlled_state = {
+				prioritize = { 231 }
+				limit = {
+					is_core_of = ROOT
+					free_building_slots = { building = arms_factory size > 0 include_locked = yes }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			custom_effect_tooltip = tooltip_white_line
+			add_ideas = GEO_isolation_idea
+		}
+	}
+	focus = {
+		id = GEO_supreme_justice
+		icon = GFX_BBR_red_militia_justice
+		cost = 4
+		ai_will_do = {
+			factor = 12
+		}
+		relative_position_id = GEO_mkhedrioni_coup
+		x = -1
+		y = 3
+		prerequisite = { focus = GEO_komisarta_sabcho }
+		available = {
+			has_country_leader = {
+				name = "雅各布·尼古拉泽" 	# Iakob Nikoladze
+				ruling_only = yes
+			}
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_supreme_justice"
+			add_ideas = GEO_revolutionary_mkhedrioni
+		}
+	}
+	focus = {
+		id = GEO_infusion_of_Baudelaireism
+		icon = GFX_goal_GEO_bauldelaireism
+		cost = 4
+		ai_will_do = {
+			factor = 12
+		}
+		relative_position_id = GEO_mkhedrioni_coup
+		x = 2
+		y = 2
+		prerequisite = { focus = GEO_the_new_georgian_age }
+		available = {
+			has_country_leader = {
+				name = "雅各布·尼古拉泽" 	# Iakob Nikoladze
+				ruling_only = yes
+			}
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_infusion_of_Baudelaireism"
+			country_event = geo.144
+		}
+	}
+	focus = {
+		id = GEO_martyrdom_of_pirosmani
+		icon = GFX_goal_GEO_pirosmani
+		cost = 4
+		ai_will_do = {
+			factor = 12
+		}
+		relative_position_id = GEO_mkhedrioni_coup
+		x = 3
+		y = 3
+		prerequisite = { focus = GEO_infusion_of_Baudelaireism }
+		available = {
+			has_country_leader = {
+				name = "雅各布·尼古拉泽" 	# Iakob Nikoladze
+				ruling_only = yes
+			}
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_martyrdom_of_pirosmani"
+			country_event = geo.145
+		}
+	}
+	focus = {
+		id = GEO_confer_new_knighthoods
+		icon = GFX_goal_NFA_knightly_rituals
+		cost = 4
+		ai_will_do = {
+			factor = 12
+		}
+		relative_position_id = GEO_mkhedrioni_coup
+		x = 1
+		y = 3
+		prerequisite = { focus = GEO_komisarta_sabcho }
+		available = {
+			has_country_leader = {
+				name = "雅各布·尼古拉泽" 	# Iakob Nikoladze
+				ruling_only = yes
+			}
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_confer_new_knighthoods"
+			add_ideas = GEO_peoples_knights
+		}
+	}
+	focus = {
+		id = GEO_revolutionary_spirit
+		icon = GFX_HUN_revolutionary_catharsis
+		cost = 4
+		ai_will_do = {
+			factor = 12
+		}
+		relative_position_id = GEO_mkhedrioni_coup
+		x = 0
+		y = 4
+		prerequisite = { focus = GEO_supreme_justice }
+		prerequisite = { focus = GEO_confer_new_knighthoods }
+		available = {
+			has_country_leader = {
+				name = "雅各布·尼古拉泽" 	# Iakob Nikoladze
+				ruling_only = yes
+			}
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_revolutionary_spirit"
+			random_owned_controlled_state = {
+				prioritize = { 231 }
+				limit = {
+					is_core_of = ROOT
+					free_building_slots = { building = industrial_complex size > 0 include_locked = yes }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			swap_ideas = {
+				remove_idea = GEO_new_age_1
+				add_idea = GEO_new_age_2
+			}
+		}
+	}
+	focus = {
+		id = GEO_find_repose_in_traditionalism
+		icon = GFX_TRM_Orthodox_Integralism
+		cost = 4
+		ai_will_do = {
+			factor = 12
+		}
+		relative_position_id = GEO_mkhedrioni_coup
+		x = -2
+		y = 4
+		prerequisite = { focus = GEO_eliminate_foreign_rule }
+		available = {
+			has_country_leader = {
+				name = "雅各布·尼古拉泽" 	# Iakob Nikoladze
+				ruling_only = yes
+			}
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_find_repose_in_traditionalism"
+			increase_ruling_party_popularity_by_5 = yes
+			add_stability = 0.1
+			if = {
+				limit = {
+					NOT = { has_idea = GEO_church_support_idea }
+				}
+				add_ideas = GEO_church_support_idea
+			}
+		}
+	}
+	focus = {
+		id = GEO_anarchist_art_forms
+		icon = GFX_UKR_Modern_Art
+		cost = 4
+		ai_will_do = {
+			factor = 12
+		}
+		relative_position_id = GEO_mkhedrioni_coup
+		x = 2
+		y = 4
+		prerequisite = { focus = GEO_martyrdom_of_pirosmani }
+		available = {
+			has_country_leader = {
+				name = "雅各布·尼古拉泽" 	# Iakob Nikoladze
+				ruling_only = yes
+			}
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_anarchist_art_forms"
+			add_political_power = 80
+			add_research_slot_until_five = yes
+		}
+	}
+	focus = {
+		id = GEO_dawn_of_orient
+		icon = GFX_goal_GEO_dawn_of_orient
+		cost = 4
+		ai_will_do = {
+			factor = 12
+		}
+		relative_position_id = GEO_mkhedrioni_coup
+		x = 0
+		y = 5
+		prerequisite = { focus = GEO_find_repose_in_traditionalism }
+		prerequisite = { focus = GEO_revolutionary_spirit }
+		prerequisite = { focus = GEO_anarchist_art_forms }
+		available = {
+			has_country_leader = {
+				name = "雅各布·尼古拉泽" 	# Iakob Nikoladze
+				ruling_only = yes
+			}
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_dawn_of_orient"
+			add_stability = 0.15
+			add_war_support = 0.15
+			add_political_power = 200
+		}
+	}
+
+	#与太阳同行
+	focus = {
+		id = GEO_poetry_with_the_sun
+		icon = GFX_GEO_poetry_with_the_sun
+		x = 0
+		y = 15
+		cost = 3
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_poetry_with_the_sun"
+			add_political_power = 50
+			add_stability = -0.05
+			set_country_flag = GEO_poetry_path
+		}
+	}
+
+	#头脑发热，诗情高涨！
+	focus = {
+		id = GEO_poetry_fever
+		icon = GFX_GEO_poetry_fever
+		relative_position_id = GEO_poetry_with_the_sun
+		x = 0
+		y = 1
+		cost = 3
+		prerequisite = { focus = GEO_poetry_with_the_sun }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_poetry_fever"
+			add_war_support = 0.05
+			add_political_power = 25
+		}
+	}
+
+	#布尔什维的指引
+	focus = {
+		id = GEO_poetry_lenin_guide
+		icon = GFX_GEO_poetry_lenin_guide
+		relative_position_id = GEO_poetry_with_the_sun
+		x = -2
+		y = 2
+		cost = 3
+		prerequisite = { focus = GEO_poetry_fever }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_poetry_lenin_guide"
+			add_stability = 0.05
+			add_political_power = 25
+		}
+	}
+
+	#没有无意义的创作
+	focus = {
+		id = GEO_poetry_meaningless
+		icon = GFX_GEO_poetry_meaningless
+		relative_position_id = GEO_poetry_with_the_sun
+		x = 0
+		y = 2
+		cost = 3
+		prerequisite = { focus = GEO_poetry_fever }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_poetry_meaningless"
+			add_political_power = 25
+			add_stability = -0.05
+		}
+	}
+
+	#国家的血液
+	focus = {
+		id = GEO_poetry_blood_of_state
+		icon = GFX_GEO_poetry_blood_of_state
+		relative_position_id = GEO_poetry_with_the_sun
+		x = 2
+		y = 2
+		cost = 3
+		prerequisite = { focus = GEO_poetry_fever }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_poetry_blood_of_state"
+			army_experience = 25
+			add_war_support = 0.05
+		}
+	}
+
+	#回望过去之始
+	focus = {
+		id = GEO_poetry_twin_brothers
+		icon = GFX_GEO_poetry_twin_brothers
+		relative_position_id = GEO_poetry_with_the_sun
+		x = -5
+		y = 3
+		cost = 3
+		prerequisite = { focus = GEO_poetry_lenin_guide }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_poetry_twin_brothers"
+			add_political_power = 50
+			add_stability = 0.05
+		}
+	}
+
+	#唯物主义的世界观
+	focus = {
+		id = GEO_poetry_materialist
+		icon = GFX_GEO_poetry_materialist
+		relative_position_id = GEO_poetry_with_the_sun
+		x = -3
+		y = 3
+		cost = 3
+		prerequisite = { focus = GEO_poetry_lenin_guide }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_poetry_materialist"
+			add_tech_bonus = { name = GEO_poetry_materialism bonus = 0.5 uses = 1 category = industry }
+		}
+	}
+
+	#褪去名为“未来主义”的孩童稚气
+	focus = {
+		id = GEO_poetry_drop_futurism
+		icon = GFX_GEO_poetry_drop_futurism
+		relative_position_id = GEO_poetry_with_the_sun
+		x = 0
+		y = 3
+		cost = 3
+		prerequisite = { focus = GEO_poetry_meaningless }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_poetry_drop_futurism"
+			add_tech_bonus = { name = GEO_poetry_discipline bonus = 0.5 uses = 1 category = industry }
+			add_political_power = 25
+		}
+	}
+
+	#这里将出现花园之城
+	focus = {
+		id = GEO_poetry_garden_city
+		icon = GFX_GEO_poetry_garden_city
+		relative_position_id = GEO_poetry_with_the_sun
+		x = 2
+		y = 3
+		cost = 3
+		prerequisite = { focus = GEO_poetry_blood_of_state }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_poetry_garden_city"
+			add_one_random_civilian_factory = yes
+		}
+	}
+
+	#推动先锋文化发展
+	focus = {
+		id = GEO_poetry_avantgarde
+		icon = GFX_GEO_poetry_avantgarde
+		relative_position_id = GEO_poetry_with_the_sun
+		x = -4
+		y = 4
+		cost = 3
+		prerequisite = { focus = GEO_poetry_materialist }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_poetry_avantgarde"
+			add_political_power = 50
+			add_tech_bonus = { name = GEO_poetry_avantgarde bonus = 0.5 uses = 1 category = industry }
+		}
+	}
+
+	#接触现实的天空
+	focus = {
+		id = GEO_poetry_touch_sky
+		icon = GFX_GEO_poetry_touch_sky
+		relative_position_id = GEO_poetry_with_the_sun
+		x = -1
+		y = 4
+		cost = 3
+		prerequisite = { focus = GEO_poetry_materialist }
+		prerequisite = { focus = GEO_poetry_drop_futurism }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_poetry_touch_sky"
+			army_experience = 25
+			add_stability = 0.05
+		}
+	}
+
+	#触摸能源的极限
+	focus = {
+		id = GEO_poetry_energy
+		icon = GFX_GEO_poetry_energy
+		relative_position_id = GEO_poetry_with_the_sun
+		x = 4
+		y = 4
+		cost = 3
+		prerequisite = { focus = GEO_poetry_garden_city }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_poetry_energy"
+			add_research_slot = 1
+		}
+	}
+
+	#更多元化的表达
+	focus = {
+		id = GEO_poetry_diversity
+		icon = GFX_GEO_poetry_diversity
+		relative_position_id = GEO_poetry_with_the_sun
+		x = 1
+		y = 4
+		cost = 3
+		prerequisite = { focus = GEO_poetry_garden_city }
+		prerequisite = { focus = GEO_poetry_drop_futurism }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_poetry_diversity"
+			add_political_power = 25
+			add_stability = 0.05
+		}
+	}
+
+	#向未来迈步
+	focus = {
+		id = GEO_poetry_youth
+		icon = GFX_GEO_poetry_youth
+		relative_position_id = GEO_poetry_with_the_sun
+		x = -5
+		y = 6
+		cost = 3
+		prerequisite = { focus = GEO_poetry_twin_brothers }
+		prerequisite = { focus = GEO_poetry_avantgarde }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_poetry_youth"
+			add_manpower = 5000
+			add_war_support = 0.05
+		}
+	}
+
+	#以诗铸剑，以诗铸魂
+	focus = {
+		id = GEO_poetry_sword_and_soul
+		icon = GFX_GEO_poetry_sword_and_soul
+		relative_position_id = GEO_poetry_with_the_sun
+		x = -2
+		y = 5
+		cost = 3
+		prerequisite = { focus = GEO_poetry_avantgarde }
+		prerequisite = { focus = GEO_poetry_touch_sky }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_poetry_sword_and_soul"
+			add_war_support = 0.10
+			army_experience = 25
+		}
+	}
+
+	#而怒号压过愚见
+	focus = {
+		id = GEO_poetry_roar
+		icon = GFX_GEO_poetry_roar
+		relative_position_id = GEO_poetry_with_the_sun
+		x = 1
+		y = 5
+		cost = 3
+		prerequisite = { focus = GEO_poetry_diversity }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_poetry_roar"
+			add_stability = -0.05
+			add_political_power = 25
+		}
+	}
+
+	#有序的魅力
+	focus = {
+		id = GEO_poetry_order_charm
+		icon = GFX_GEO_poetry_order_charm
+		relative_position_id = GEO_poetry_with_the_sun
+		x = 3
+		y = 6
+		cost = 3
+		prerequisite = { focus = GEO_poetry_energy }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_poetry_order_charm"
+			add_stability = 0.10
+		}
+	}
+
+	#先锋文学的真正精神
+	focus = {
+		id = GEO_poetry_report
+		icon = GFX_GEO_poetry_report
+		relative_position_id = GEO_poetry_with_the_sun
+		x = -3
+		y = 7
+		cost = 3
+		prerequisite = { focus = GEO_poetry_youth }
+		prerequisite = { focus = GEO_poetry_sword_and_soul }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_poetry_report"
+			add_political_power = 50
+			set_country_flag = GEO_poetry_report
+		}
+	}
+
+	#来吧！诗人！
+	focus = {
+		id = GEO_poetry_come_poets
+		icon = GFX_GEO_poetry_come_poets
+		relative_position_id = GEO_poetry_with_the_sun
+		x = -1
+		y = 6
+		cost = 3
+		prerequisite = { focus = GEO_poetry_sword_and_soul }
+		prerequisite = { focus = GEO_poetry_roar }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_poetry_come_poets"
+			add_political_power = 25
+			add_stability = 0.05
+		}
+	}
+
+	#永恒的时间
+	focus = {
+		id = GEO_poetry_eternal_time
+		icon = GFX_GEO_poetry_eternal_time
+		relative_position_id = GEO_poetry_with_the_sun
+		x = 1
+		y = 7
+		cost = 3
+		prerequisite = { focus = GEO_poetry_roar }
+		prerequisite = { focus = GEO_poetry_order_charm }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_poetry_eternal_time"
+			add_tech_bonus = { name = GEO_poetry_eternity bonus = 1.0 uses = 1 category = industry }
+		}
+	}
+
+	#迈向天国
+	focus = {
+		id = GEO_poetry_heaven
+		icon = GFX_GEO_poetry_heaven
+		relative_position_id = GEO_poetry_with_the_sun
+		x = -1
+		y = 8
+		cost = 3
+		prerequisite = { focus = GEO_poetry_come_poets }
+		prerequisite = { focus = GEO_poetry_report }
+		prerequisite = { focus = GEO_poetry_eternal_time }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_poetry_heaven"
+			add_stability = 0.10
+			add_war_support = 0.05
+			add_political_power = 50
+		}
+	}
+
+
+	#横跨大陆的回响
+	focus = {
+		id = GEO_eurasia_echoes
+		icon = GFX_KAV_eurasia
+		x = 0
+		y = 26
+		cost = 3
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_eurasia_echoes"
+			add_political_power = 50
+			add_stability = -0.05
+			set_country_flag = GEO_eurasia_path
+		}
+	}
+
+	#我们的祖先是谁？
+	focus = {
+		id = GEO_eurasia_ancestors
+		icon = GFX_goal_BRM_praise_ancestors
+		relative_position_id = GEO_eurasia_echoes
+		x = 0
+		y = 1
+		cost = 3
+		prerequisite = { focus = GEO_eurasia_echoes }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_eurasia_ancestors"
+			add_political_power = 25
+			add_stability = 0.05
+		}
+	}
+
+	#拥抱曾经的遗产
+	focus = {
+		id = GEO_eurasia_heritage
+		icon = GFX_focus_ASY_our_ancient_heritage
+		relative_position_id = GEO_eurasia_echoes
+		x = 0
+		y = 2
+		cost = 3
+		prerequisite = { focus = GEO_eurasia_ancestors }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_eurasia_heritage"
+			add_stability = 0.05
+			add_war_support = 0.05
+		}
+	}
+
+	#政治集权
+	focus = {
+		id = GEO_eurasia_centralism
+		icon = GFX_BBR_centralists
+		relative_position_id = GEO_eurasia_echoes
+		x = -2
+		y = 3
+		cost = 3
+		prerequisite = { focus = GEO_eurasia_heritage }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_eurasia_centralism"
+			add_political_power = 50
+			add_stability = 0.05
+		}
+	}
+
+	#让愚蠢的剥削者闭嘴
+	focus = {
+		id = GEO_eurasia_silence_exploiters
+		icon = GFX_Focus_USA_end_exploitation
+		relative_position_id = GEO_eurasia_echoes
+		x = 2
+		y = 3
+		cost = 3
+		prerequisite = { focus = GEO_eurasia_heritage }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_eurasia_silence_exploiters"
+			add_stability = -0.05
+			add_war_support = 0.05
+		}
+	}
+
+	#汲取激进观点
+	focus = {
+		id = GEO_eurasia_radical_ideas
+		icon = GFX_BBR_radical_anti_imperialism
+		relative_position_id = GEO_eurasia_echoes
+		x = -1
+		y = 4
+		cost = 3
+		prerequisite = { focus = GEO_eurasia_centralism }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_eurasia_radical_ideas"
+			add_political_power = 25
+			army_experience = 25
+		}
+	}
+
+	#跟随着远古的呼唤
+	focus = {
+		id = GEO_eurasia_ancient_call
+		icon = GFX_BBR_reclaim_ancient_world
+		relative_position_id = GEO_eurasia_echoes
+		x = 4
+		y = 4
+		cost = 3
+		prerequisite = { focus = GEO_eurasia_silence_exploiters }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_eurasia_ancient_call"
+			add_stability = 0.05
+			add_political_power = 25
+		}
+	}
+
+	#祖先土地上被剥削的同胞们
+	focus = {
+		id = GEO_eurasia_exploited_brothers
+		icon = GFX_BUL_red_blood_dear_brothers
+		relative_position_id = GEO_eurasia_echoes
+		x = -3
+		y = 5
+		cost = 3
+		prerequisite = { focus = GEO_eurasia_radical_ideas }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_eurasia_exploited_brothers"
+			add_manpower = 5000
+			add_war_support = 0.05
+		}
+	}
+
+	#打倒共产主义
+	focus = {
+		id = GEO_eurasia_against_communism
+		icon = GFX_Bansoviets
+		relative_position_id = GEO_eurasia_echoes
+		x = 0
+		y = 5
+		cost = 3
+		prerequisite = { focus = GEO_eurasia_radical_ideas }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_eurasia_against_communism"
+			add_popularity = { ideology = totalist popularity = -0.05 }
+			add_political_power = 25
+		}
+	}
+
+	#斯拉夫种族的团结
+	focus = {
+		id = GEO_eurasia_slavic_unity
+		icon = GFX_BUL_slavic_giant
+		relative_position_id = GEO_eurasia_echoes
+		x = 2
+		y = 5
+		cost = 3
+		prerequisite = { focus = GEO_eurasia_silence_exploiters }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_eurasia_slavic_unity"
+			add_manpower = 5000
+			add_stability = 0.05
+		}
+	}
+
+	#为自己挂上新的身份印记
+	focus = {
+		id = GEO_eurasia_new_identity
+		icon = GFX_RUS_new_identity
+		relative_position_id = GEO_eurasia_echoes
+		x = 5
+		y = 6
+		cost = 3
+		prerequisite = { focus = GEO_eurasia_ancient_call }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_eurasia_new_identity"
+			add_political_power = 25
+			add_stability = 0.05
+		}
+	}
+
+	#前卫文化实验
+	focus = {
+		id = GEO_eurasia_avantgarde
+		icon = GFX_CNH_an_avant_guard_society-248360
+		relative_position_id = GEO_eurasia_echoes
+		x = -1
+		y = 6
+		cost = 3
+		prerequisite = { focus = GEO_eurasia_exploited_brothers }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_eurasia_avantgarde"
+			add_tech_bonus = { name = GEO_eurasia_avantgarde bonus = 0.5 uses = 1 category = industry }
+		}
+	}
+
+	#打倒贵族王权
+	focus = {
+		id = GEO_eurasia_against_nobility
+		icon = GFX_JAPANA_purge_the_nobility-248360
+		relative_position_id = GEO_eurasia_echoes
+		x = 3
+		y = 7
+		cost = 3
+		prerequisite = { focus = GEO_eurasia_slavic_unity }
+		prerequisite = { focus = GEO_eurasia_new_identity }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_eurasia_against_nobility"
+			add_stability = -0.05
+			add_political_power = 50
+		}
+	}
+
+	#跨越两个大陆的共同身份
+	focus = {
+		id = GEO_eurasia_dual_identity
+		icon = GFX_goal_SPR_Towards_a_New_Identity
+		relative_position_id = GEO_eurasia_echoes
+		x = 0
+		y = 8
+		cost = 3
+		prerequisite = { focus = GEO_eurasia_against_communism }
+		prerequisite = { focus = GEO_eurasia_slavic_unity }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_eurasia_dual_identity"
+			add_stability = 0.10
+		}
+	}
+
+	#吸收布尔什维克的教训
+	focus = {
+		id = GEO_eurasia_bolshevik_lessons
+		icon = GFX_KAV_away_with_bolshevik_bores
+		relative_position_id = GEO_eurasia_echoes
+		x = -2
+		y = 8
+		cost = 3
+		prerequisite = { focus = GEO_eurasia_avantgarde }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_eurasia_bolshevik_lessons"
+			add_tech_bonus = { name = GEO_eurasia_lessons bonus = 0.5 uses = 1 category = industry }
+			army_experience = 25
+		}
+	}
+
+	#绞杀敌人
+	focus = {
+		id = GEO_eurasia_strangle_enemy
+		icon = GFX_BBR_purge_radicals
+		relative_position_id = GEO_eurasia_echoes
+		x = 2
+		y = 8
+		cost = 3
+		prerequisite = { focus = GEO_eurasia_against_nobility }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_eurasia_strangle_enemy"
+			add_war_support = 0.10
+			army_experience = 25
+		}
+	}
+
+	#欧亚心脏
+	focus = {
+		id = GEO_eurasia_heart
+		icon = GFX_KAV_eurasian_hegenony
+		relative_position_id = GEO_eurasia_echoes
+		x = 0
+		y = 9
+		cost = 3
+		prerequisite = { focus = GEO_eurasia_dual_identity }
+		prerequisite = { focus = GEO_eurasia_bolshevik_lessons }
+		prerequisite = { focus = GEO_eurasia_strangle_enemy }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_eurasia_heart"
+			add_stability = 0.10
+			add_war_support = 0.10
+			add_political_power = 50
+		}
+	}
+
+
+	#保卫文学遗产
+	focus = {
+		id = GEO_silver_defend_heritage
+		icon = GFX_RUS_Rumyantsev_Library
+		x = 14
+		y = 25
+		cost = 3
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_silver_defend_heritage"
+			add_political_power = 50
+			add_stability = -0.05
+			set_country_flag = GEO_silver_path
+		}
+	}
+
+	#守护现代价值观
+	focus = {
+		id = GEO_silver_modern_values
+		icon = GFX_FCR_modern_methamorphosis
+		relative_position_id = GEO_silver_defend_heritage
+		x = 0
+		y = 1
+		cost = 3
+		prerequisite = { focus = GEO_silver_defend_heritage }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_silver_modern_values"
+			add_stability = 0.05
+			add_political_power = 25
+		}
+	}
+
+	#加快经济自由化
+	focus = {
+		id = GEO_silver_free_market
+		icon = GFX_AUS_liberalismus
+		relative_position_id = GEO_silver_defend_heritage
+		x = -2
+		y = 2
+		cost = 3
+		prerequisite = { focus = GEO_silver_modern_values }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_silver_free_market"
+			add_political_power = 25
+			add_stability = 0.05
+		}
+	}
+
+	#封锁社会主义政党
+	focus = {
+		id = GEO_silver_ban_socialists
+		icon = GFX_BAY_BAN_ELECTIONS
+		relative_position_id = GEO_silver_defend_heritage
+		x = 2
+		y = 2
+		cost = 3
+		prerequisite = { focus = GEO_silver_modern_values }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_silver_ban_socialists"
+			add_stability = -0.05
+			add_political_power = 50
+		}
+	}
+
+	#稳固艺术家地位
+	focus = {
+		id = GEO_silver_artists_status
+		icon = GFX_focus_FRA_artistic_state
+		relative_position_id = GEO_silver_defend_heritage
+		x = -3
+		y = 3
+		cost = 3
+		prerequisite = { focus = GEO_silver_free_market }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_silver_artists_status"
+			add_political_power = 25
+			add_stability = 0.05
+		}
+	}
+
+	#继续敛财
+	focus = {
+		id = GEO_silver_accumulate_wealth
+		icon = GFX_BBR_seize_wealth
+		relative_position_id = GEO_silver_defend_heritage
+		x = 0
+		y = 3
+		cost = 3
+		prerequisite = { focus = GEO_silver_free_market }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_silver_accumulate_wealth"
+			add_political_power = 50
+			add_stability = -0.05
+		}
+	}
+
+	#物质世界的花花草草
+	focus = {
+		id = GEO_silver_material_world
+		icon = GFX_GXC_a_peach_garden_outside_the_world-248360
+		relative_position_id = GEO_silver_defend_heritage
+		x = 2
+		y = 3
+		cost = 3
+		prerequisite = { focus = GEO_silver_ban_socialists }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_silver_material_world"
+			add_stability = 0.05
+			add_political_power = 25
+		}
+	}
+
+	#回到白银时代
+	focus = {
+		id = GEO_silver_return
+		icon = GFX_KAV_poetic_architecture
+		relative_position_id = GEO_silver_defend_heritage
+		x = 4
+		y = 3
+		cost = 3
+		prerequisite = { focus = GEO_silver_ban_socialists }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_silver_return"
+			add_stability = 0.10
+		}
+	}
+
+	#经济刺激创作
+	focus = {
+		id = GEO_silver_fund_creation
+		icon = GFX_BBR_art_centers
+		relative_position_id = GEO_silver_defend_heritage
+		x = -1
+		y = 4
+		cost = 3
+		prerequisite = { focus = GEO_silver_artists_status }
+		prerequisite = { focus = GEO_silver_accumulate_wealth }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_silver_fund_creation"
+			add_tech_bonus = { name = GEO_silver_funding bonus = 0.5 uses = 1 category = industry }
+			add_political_power = 25
+		}
+	}
+
+	#勾勒壁画上的葡萄酒
+	focus = {
+		id = GEO_silver_mural_wine
+		icon = GFX_goal_BAS_Muralist_Avant_Gardism
+		relative_position_id = GEO_silver_defend_heritage
+		x = 1
+		y = 4
+		cost = 3
+		prerequisite = { focus = GEO_silver_material_world }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_silver_mural_wine"
+			add_stability = 0.05
+			add_political_power = 25
+		}
+	}
+
+	#绘画宫廷的富丽堂皇
+	focus = {
+		id = GEO_silver_court_splendor
+		icon = GFX_AUS_court_of_golden_kaiser
+		relative_position_id = GEO_silver_defend_heritage
+		x = 3
+		y = 5
+		cost = 3
+		prerequisite = { focus = GEO_silver_return }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_silver_court_splendor"
+			add_political_power = 50
+			add_stability = 0.05
+		}
+	}
+
+	#粉装山脉
+	focus = {
+		id = GEO_silver_pink_mountains
+		icon = GFX_GEA_Deep_into_the_mountains
+		relative_position_id = GEO_silver_defend_heritage
+		x = -2
+		y = 5
+		cost = 3
+		prerequisite = { focus = GEO_silver_fund_creation }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_silver_pink_mountains"
+			add_stability = 0.05
+			add_war_support = 0.05
+		}
+	}
+
+	#独属于艺术家的黄金时代
+	focus = {
+		id = GEO_silver_golden_age
+		icon = GFX_goal_ARZ_artistry
+		relative_position_id = GEO_silver_defend_heritage
+		x = 0
+		y = 6
+		cost = 3
+		prerequisite = { focus = GEO_silver_pink_mountains }
+		prerequisite = { focus = GEO_silver_mural_wine }
+		prerequisite = { focus = GEO_silver_court_splendor }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_silver_golden_age"
+			add_stability = 0.10
+			add_political_power = 50
+			add_war_support = 0.05
+		}
+	}
+
+
+	#群山的呼啸
+	focus = {
+		id = GEO_time_mountains_roar
+		icon = GFX_DKB_annex_mountain
+		x = 29
+		y = 26
+		cost = 3
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_time_mountains_roar"
+			add_political_power = 50
+			add_stability = -0.05
+			set_country_flag = GEO_time_path
+		}
+	}
+
+	#如同秒针一般迅捷
+	focus = {
+		id = GEO_time_swift_second
+		icon = GFX_ZHR_setting_up_the_clockwork
+		relative_position_id = GEO_time_mountains_roar
+		x = 0
+		y = 1
+		cost = 3
+		prerequisite = { focus = GEO_time_mountains_roar }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_time_swift_second"
+			add_political_power = 25
+			add_stability = 0.05
+		}
+	}
+
+	#跳出历史周期律
+	focus = {
+		id = GEO_time_break_cycle
+		icon = GFX_NEE_new_vision_of_history
+		relative_position_id = GEO_time_mountains_roar
+		x = -3
+		y = 2
+		cost = 3
+		prerequisite = { focus = GEO_time_swift_second }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_time_break_cycle"
+			add_tech_bonus = { name = GEO_time_history bonus = 0.5 uses = 1 category = industry }
+		}
+	}
+
+	#呼风唤雨，召唤闪电
+	focus = {
+		id = GEO_time_summon_lightning
+		icon = GFX_goal_COR_Like_Bolt_Lightning
+		relative_position_id = GEO_time_mountains_roar
+		x = -1
+		y = 2
+		cost = 3
+		prerequisite = { focus = GEO_time_swift_second }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_time_summon_lightning"
+			add_war_support = 0.05
+			army_experience = 25
+		}
+	}
+
+	#数字的生命终结
+	focus = {
+		id = GEO_time_end_of_digital
+		icon = GFX_BBR_neobookerite_machine
+		relative_position_id = GEO_time_mountains_roar
+		x = 2
+		y = 2
+		cost = 3
+		prerequisite = { focus = GEO_time_swift_second }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_time_end_of_digital"
+			add_tech_bonus = { name = GEO_time_numbers bonus = 0.5 uses = 1 category = industry }
+			add_political_power = 25
+		}
+	}
+
+	#建立“时间之国”
+	focus = {
+		id = GEO_time_kingdom
+		icon = GFX_FCR_time_mastery
+		relative_position_id = GEO_time_mountains_roar
+		x = -2
+		y = 3
+		cost = 3
+		prerequisite = { focus = GEO_time_break_cycle }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_time_kingdom"
+			add_stability = 0.10
+		}
+	}
+
+	#撕碎资产阶级的神话
+	focus = {
+		id = GEO_time_shatter_myth
+		icon = GFX_BBR_bourgeoisie_to_knees
+		relative_position_id = GEO_time_mountains_roar
+		x = 1
+		y = 3
+		cost = 3
+		prerequisite = { focus = GEO_time_summon_lightning }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_time_shatter_myth"
+			add_political_power = 50
+			add_stability = -0.05
+		}
+	}
+
+	#架构新人类语言
+	focus = {
+		id = GEO_time_new_language
+		icon = GFX_KAV_the_star_language
+		relative_position_id = GEO_time_mountains_roar
+		x = 3
+		y = 3
+		cost = 3
+		prerequisite = { focus = GEO_time_end_of_digital }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_time_new_language"
+			add_tech_bonus = { name = GEO_time_language bonus = 0.5 uses = 1 category = industry }
+			add_political_power = 25
+		}
+	}
+
+	#担任“地球主席”
+	focus = {
+		id = GEO_time_earth_chairman
+		icon = GFX_GER_all_power_unto_chairman
+		relative_position_id = GEO_time_mountains_roar
+		x = -3
+		y = 4
+		cost = 3
+		prerequisite = { focus = GEO_time_kingdom }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_time_earth_chairman"
+			add_political_power = 50
+			add_stability = 0.05
+		}
+	}
+
+	#无私的乌托邦
+	focus = {
+		id = GEO_time_selfless_utopia
+		icon = GFX_GXC_reach_unto_utopia-248360
+		relative_position_id = GEO_time_mountains_roar
+		x = -1
+		y = 4
+		cost = 3
+		prerequisite = { focus = GEO_time_kingdom }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_time_selfless_utopia"
+			add_stability = 0.10
+			add_political_power = 25
+		}
+	}
+
+	#词汇铸成巴比塔
+	focus = {
+		id = GEO_time_babel
+		icon = GFX_JAPANA_the_towers_surpass_the_clouds_again-248360
+		relative_position_id = GEO_time_mountains_roar
+		x = 2
+		y = 4
+		cost = 3
+		prerequisite = { focus = GEO_time_shatter_myth }
+		prerequisite = { focus = GEO_time_new_language }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_time_babel"
+			add_tech_bonus = { name = GEO_time_babel bonus = 1.0 uses = 1 category = industry }
+		}
+	}
+
+	#平易近人的史诗
+	focus = {
+		id = GEO_time_popular_epic
+		icon = GFX_GEA_Play_the_song_of_the_blast_furnace
+		relative_position_id = GEO_time_mountains_roar
+		x = -1
+		y = 5
+		cost = 3
+		prerequisite = { focus = GEO_time_earth_chairman }
+		prerequisite = { focus = GEO_time_selfless_utopia }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_time_popular_epic"
+			add_stability = 0.05
+			add_political_power = 25
+		}
+	}
+
+	#嘀嗒,嘀嗒,时钟指向十三
+	focus = {
+		id = GEO_time_thirteen
+		icon = GFX_goal_GER_Army_Clockwork
+		relative_position_id = GEO_time_mountains_roar
+		x = 1
+		y = 6
+		cost = 3
+		prerequisite = { focus = GEO_time_popular_epic }
+		prerequisite = { focus = GEO_time_babel }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_time_thirteen"
+			add_stability = 0.10
+			add_political_power = 50
+			add_war_support = 0.05
+		}
+	}
+
+
+	#“索索”重塑格鲁吉亚精神
+	focus = {
+		id = GEO_steel_tempered
+		icon = GFX_GEO_steel_tempered
+		x = 29
+		y = 16
+		cost = 3
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_steel_tempered"
+			add_political_power = 50
+			add_stability = -0.05
+			set_country_flag = GEO_steel_path
+		}
+	}
+
+	#根除军队中的抵抗势力
+	focus = {
+		id = GEO_steel_after_lenin
+		icon = GFX_GEO_steel_after_lenin
+		relative_position_id = GEO_steel_tempered
+		x = -1
+		y = 1
+		cost = 3
+		prerequisite = { focus = GEO_steel_tempered }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_steel_after_lenin"
+			country_event = kx_geo.3
+			add_political_power = 100
+		}
+	}
+
+	#将孟什维克扫入垃圾堆
+	focus = {
+		id = GEO_steel_remake_self
+		icon = GFX_goal_GEO_End_Menshevicks
+		relative_position_id = GEO_steel_tempered
+		x = 1
+		y = 1
+		cost = 3
+		prerequisite = { focus = GEO_steel_tempered }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_steel_remake_self"
+			country_event = kx_geo.11
+			add_political_power = 50
+		}
+	}
+
+	#权力归于人民卫队
+	focus = {
+		id = GEO_steel_democratic_vote
+		icon = GFX_GEO_steel_democratic_vote
+		relative_position_id = GEO_steel_tempered
+		x = -3
+		y = 2
+		cost = 3
+		prerequisite = { focus = GEO_steel_after_lenin }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_steel_democratic_vote"
+			country_event = kx_geo.4
+			add_ideas = GEO_guard_idea
+		}
+	}
+
+	#勿忘阶级斗争
+	focus = {
+		id = GEO_steel_wise_minds
+		icon = GFX_GEO_steel_wise_minds
+		relative_position_id = GEO_steel_tempered
+		x = 0
+		y = 2
+		cost = 3
+		prerequisite = { focus = GEO_steel_after_lenin }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_steel_wise_minds"
+			add_ideas = GEO_class_warfare
+			add_political_power = 50
+		}
+	}
+
+	#让真正的布尔什维克放声歌唱
+	focus = {
+		id = GEO_steel_bolshevik_song
+		icon = GFX_GEO_steel_bolshevik_song
+		relative_position_id = GEO_steel_tempered
+		x = 3
+		y = 2
+		cost = 3
+		prerequisite = { focus = GEO_steel_remake_self }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_steel_bolshevik_song"
+			add_war_support = 0.05
+			add_political_power = 25
+		}
+	}
+
+	#让利剑劈开恶魔的嘴脸
+	focus = {
+		id = GEO_steel_sword_demon
+		icon = GFX_GEO_steel_sword_demon
+		relative_position_id = GEO_steel_tempered
+		x = -2
+		y = 3
+		cost = 3
+		prerequisite = { focus = GEO_steel_wise_minds }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_steel_sword_demon"
+			add_war_support = 0.05
+			army_experience = 25
+		}
+	}
+
+	#再阐述布尔什维思想
+	focus = {
+		id = GEO_steel_party_arms
+		icon = GFX_GEO_steel_party_arms
+		relative_position_id = GEO_steel_tempered
+		x = 1
+		y = 3
+		cost = 3
+		prerequisite = { focus = GEO_steel_bolshevik_song }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_steel_party_arms"
+			add_political_power = 50
+			add_stability = 0.05
+		}
+	}
+
+	#抵制俄罗斯的影响
+	focus = {
+		id = GEO_steel_purge_decadent
+		icon = GFX_GEO_steel_purge_decadent
+		relative_position_id = GEO_steel_tempered
+		x = 3
+		y = 4
+		cost = 3
+		prerequisite = { focus = GEO_steel_bolshevik_song }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_steel_purge_decadent"
+			country_event = kx_geo.14
+			reverse_add_opinion_modifier = {
+				target = RUS
+				modifier = GEO_greater_georgia
+			}
+			RUS = { embargo_ROOT = yes }
+		}
+	}
+
+	#复兴格鲁吉亚文学
+	focus = {
+		id = GEO_steel_materialism
+		icon = GFX_GEO_steel_materialism
+		relative_position_id = GEO_steel_tempered
+		x = -4
+		y = 4
+		cost = 3
+		prerequisite = { focus = GEO_steel_democratic_vote }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_steel_materialism"
+			country_event = kx_geo.9
+			add_ideas = GEO_nationalism_idea
+		}
+	}
+
+	#给山脉装上机械的心脏
+	focus = {
+		id = GEO_steel_mechanical_heart
+		icon = GFX_GEO_steel_mechanical_heart
+		relative_position_id = GEO_steel_tempered
+		x = -2
+		y = 5
+		cost = 3
+		prerequisite = { focus = GEO_steel_sword_demon }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_steel_mechanical_heart"
+			add_one_random_civilian_factory = yes
+		}
+	}
+
+	#休想染指金色的麦田
+	focus = {
+		id = GEO_steel_golden_fields
+		icon = GFX_GEO_steel_golden_fields
+		relative_position_id = GEO_steel_tempered
+		x = 0
+		y = 5
+		cost = 3
+		prerequisite = { focus = GEO_steel_sword_demon }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_steel_golden_fields"
+			add_stability = 0.05
+			add_manpower = 5000
+		}
+	}
+
+	#用我们的语言丈量世界
+	focus = {
+		id = GEO_steel_language_world
+		icon = GFX_GEO_steel_language_world
+		relative_position_id = GEO_steel_tempered
+		x = -5
+		y = 5
+		cost = 3
+		prerequisite = { focus = GEO_steel_materialism }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_steel_language_world"
+			add_tech_bonus = { name = GEO_steel_language bonus = 0.5 uses = 1 category = industry }
+			add_political_power = 25
+		}
+	}
+
+	#绝不向外国屈膝
+	focus = {
+		id = GEO_steel_bullets
+		icon = GFX_GEO_steel_bullets
+		relative_position_id = GEO_steel_tempered
+		x = 2
+		y = 5
+		cost = 3
+		prerequisite = { focus = GEO_steel_purge_decadent }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_steel_bullets"
+			custom_effect_tooltip = GEO_strength_tooltip
+			activate_targeted_decision = { target = AZE decision = GEO_attack_country }
+			activate_targeted_decision = { target = ARM decision = GEO_attack_country }
+		}
+	}
+
+	#将群山染上我们的颜色
+	focus = {
+		id = GEO_steel_wine
+		icon = GFX_GEO_steel_wine
+		relative_position_id = GEO_steel_tempered
+		x = 4
+		y = 5
+		cost = 3
+		prerequisite = { focus = GEO_steel_purge_decadent }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_steel_wine"
+			add_stability = 0.05
+			add_political_power = 25
+		}
+	}
+
+	#让我们引吭高歌
+	focus = {
+		id = GEO_steel_sing
+		icon = GFX_GEO_steel_sing
+		relative_position_id = GEO_steel_tempered
+		x = -1
+		y = 6
+		cost = 3
+		prerequisite = { focus = GEO_steel_mechanical_heart }
+		prerequisite = { focus = GEO_steel_golden_fields }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_steel_sing"
+			add_stability = 0.05
+			add_war_support = 0.05
+		}
+	}
+
+	#年轻的人们改造年轻的世界
+	focus = {
+		id = GEO_steel_young_world
+		icon = GFX_GEO_steel_young_world
+		relative_position_id = GEO_steel_tempered
+		x = 1
+		y = 6
+		cost = 3
+		prerequisite = { focus = GEO_steel_party_arms }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_steel_young_world"
+			add_manpower = 5000
+			add_political_power = 25
+		}
+	}
+
+	#高加索人之力
+	focus = {
+		id = GEO_steel_red_mountains
+		icon = GFX_GEO_steel_red_mountains
+		relative_position_id = GEO_steel_tempered
+		x = -4
+		y = 6
+		cost = 3
+		prerequisite = { focus = GEO_steel_language_world }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_steel_red_mountains"
+			add_war_support = 0.05
+			swap_ideas = {
+				remove_idea = GEO_nationalism_idea
+				add_idea = GEO_nationalism_idea2
+			}
+		}
+	}
+
+	#为了后世的人们
+	focus = {
+		id = GEO_steel_for_posterity
+		icon = GFX_GEO_steel_for_posterity
+		relative_position_id = GEO_steel_tempered
+		x = -2
+		y = 7
+		cost = 3
+		prerequisite = { focus = GEO_steel_sing }
+		prerequisite = { focus = GEO_steel_red_mountains }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_steel_for_posterity"
+			add_stability = 0.10
+			add_political_power = 25
+		}
+	}
+
+	#架起帆船，逆风而行
+	focus = {
+		id = GEO_steel_sail
+		icon = GFX_GEO_steel_sail
+		relative_position_id = GEO_steel_tempered
+		x = 2
+		y = 7
+		cost = 3
+		prerequisite = { focus = GEO_steel_young_world }
+		prerequisite = { focus = GEO_steel_bullets }
+		prerequisite = { focus = GEO_steel_wine }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_steel_sail"
+			add_stability = 0.05
+			add_war_support = 0.05
+		}
+	}
+
+	#钢铁之人屹立于第比利斯之上
+	focus = {
+		id = GEO_steel_carry_on
+		icon = GFX_GEO_steel_carry_on
+		relative_position_id = GEO_steel_tempered
+		x = 0
+		y = 8
+		cost = 3
+		prerequisite = { focus = GEO_steel_for_posterity }
+		prerequisite = { focus = GEO_steel_sail }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_steel_carry_on"
+			custom_effect_tooltip = GEO_supreme_tooltip
+			country_event = kx_geo.155
+		}
+	}
+
+
+	#从帷幕后走来
+	focus = {
+		id = GEO_veil_from_behind
+		icon = GFX_GEO_veil_from_behind
+		x = 14
+		y = 15
+		cost = 3
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_veil_from_behind"
+			add_political_power = 50
+			add_stability = -0.05
+			set_country_flag = GEO_veil_path
+		}
+	}
+
+	#建立情报密党
+	focus = {
+		id = GEO_veil_secret_party
+		icon = GFX_GEO_veil_secret_party
+		relative_position_id = GEO_veil_from_behind
+		x = -2
+		y = 1
+		cost = 3
+		prerequisite = { focus = GEO_veil_from_behind }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_veil_secret_party"
+			add_tech_bonus = { name = GEO_veil_intel bonus = 0.5 uses = 1 category = industry }
+			add_political_power = 25
+		}
+	}
+
+	#翻新基础设施
+	focus = {
+		id = GEO_veil_buildings
+		icon = GFX_GEO_veil_buildings
+		relative_position_id = GEO_veil_from_behind
+		x = 2
+		y = 1
+		cost = 3
+		prerequisite = { focus = GEO_veil_from_behind }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_veil_buildings"
+			add_one_random_civilian_factory = yes
+		}
+	}
+
+	#忠诚自有奖赏
+	focus = {
+		id = GEO_veil_loyal_dogs
+		icon = GFX_GEO_veil_loyal_dogs
+		relative_position_id = GEO_veil_from_behind
+		x = -3
+		y = 2
+		cost = 3
+		prerequisite = { focus = GEO_veil_secret_party }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_veil_loyal_dogs"
+			add_stability = 0.05
+			add_political_power = 25
+		}
+	}
+
+	#严格管控物价
+	focus = {
+		id = GEO_veil_identities
+		icon = GFX_GEO_veil_identities
+		relative_position_id = GEO_veil_from_behind
+		x = -1
+		y = 2
+		cost = 3
+		prerequisite = { focus = GEO_veil_secret_party }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_veil_identities"
+			add_stability = 0.05
+			add_popularity = { ideology = social_conservative popularity = 0.05 }
+		}
+	}
+
+	#提取大地的财富
+	focus = {
+		id = GEO_veil_extract_wealth
+		icon = GFX_GEO_veil_extract_wealth
+		relative_position_id = GEO_veil_from_behind
+		x = 1
+		y = 2
+		cost = 3
+		prerequisite = { focus = GEO_veil_buildings }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_veil_extract_wealth"
+			add_one_random_civilian_factory = yes
+			add_political_power = 25
+		}
+	}
+
+	#弹性工作制
+	focus = {
+		id = GEO_veil_flexible_hours
+		icon = GFX_GEO_veil_flexible_hours
+		relative_position_id = GEO_veil_from_behind
+		x = 3
+		y = 2
+		cost = 3
+		prerequisite = { focus = GEO_veil_buildings }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_veil_flexible_hours"
+			add_stability = 0.05
+			add_war_support = 0.05
+		}
+	}
+
+	#我们无所不知
+	focus = {
+		id = GEO_veil_omniscient
+		icon = GFX_GEO_veil_omniscient
+		relative_position_id = GEO_veil_from_behind
+		x = -4
+		y = 3
+		cost = 3
+		prerequisite = { focus = GEO_veil_loyal_dogs }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_veil_omniscient"
+			add_tech_bonus = { name = GEO_veil_eyes bonus = 0.5 uses = 1 category = industry }
+			add_political_power = 25
+		}
+	}
+
+	#葡萄酒的享有者并不多……
+	focus = {
+		id = GEO_veil_wine_owners
+		icon = GFX_GEO_veil_wine_owners
+		relative_position_id = GEO_veil_from_behind
+		x = 0
+		y = 3
+		cost = 3
+		prerequisite = { focus = GEO_veil_identities }
+		prerequisite = { focus = GEO_veil_extract_wealth }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_veil_wine_owners"
+			add_stability = -0.05
+			add_political_power = 25
+		}
+	}
+
+	#开组马力，开垦农田
+	focus = {
+		id = GEO_veil_horse_farm
+		icon = GFX_GEO_veil_horse_farm
+		relative_position_id = GEO_veil_from_behind
+		x = 4
+		y = 3
+		cost = 3
+		prerequisite = { focus = GEO_veil_flexible_hours }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_veil_horse_farm"
+			add_manpower = 5000
+			add_stability = 0.05
+		}
+	}
+
+	#名为“经济”的魔术
+	focus = {
+		id = GEO_veil_economy_magic
+		icon = GFX_GEO_veil_economy_magic
+		relative_position_id = GEO_veil_from_behind
+		x = -2
+		y = 4
+		cost = 3
+		prerequisite = { focus = GEO_veil_omniscient }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_veil_economy_magic"
+			add_tech_bonus = { name = GEO_veil_economy bonus = 0.5 uses = 1 category = industry }
+			add_political_power = 50
+		}
+	}
+
+	#但确保他们仍在掌握中...
+	focus = {
+		id = GEO_veil_world_contact
+		icon = GFX_GEO_veil_world_contact
+		relative_position_id = GEO_veil_from_behind
+		x = 0
+		y = 4
+		cost = 3
+		prerequisite = { focus = GEO_veil_wine_owners }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_veil_world_contact"
+			add_stability = 0.05
+			add_political_power = 25
+		}
+	}
+
+	#让不满闭嘴
+	focus = {
+		id = GEO_veil_silence
+		icon = GFX_GEO_veil_silence
+		relative_position_id = GEO_veil_from_behind
+		x = 2
+		y = 4
+		cost = 3
+		prerequisite = { focus = GEO_veil_horse_farm }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_veil_silence"
+			add_stability = -0.05
+			add_war_support = 0.05
+		}
+	}
+
+	#山峦中的奇迹
+	focus = {
+		id = GEO_veil_mountain_miracle
+		icon = GFX_GEO_veil_mountain_miracle
+		relative_position_id = GEO_veil_from_behind
+		x = 0
+		y = 5
+		cost = 3
+		prerequisite = { focus = GEO_veil_world_contact }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_veil_mountain_miracle"
+			add_stability = 0.10
+		}
+	}
+
+	#核能:最终的答案
+	focus = {
+		id = GEO_veil_forbidden_energy
+		icon = GFX_GEO_veil_forbidden_energy
+		relative_position_id = GEO_veil_from_behind
+		x = -1
+		y = 6
+		cost = 3
+		prerequisite = { focus = GEO_veil_economy_magic }
+		prerequisite = { focus = GEO_veil_mountain_miracle }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_veil_forbidden_energy"
+			add_research_slot = 1
+		}
+	}
+
+	#外高加索上冉冉升起的明珠
+	focus = {
+		id = GEO_veil_emerge
+		icon = GFX_GEO_veil_emerge
+		relative_position_id = GEO_veil_from_behind
+		x = 1
+		y = 6
+		cost = 3
+		prerequisite = { focus = GEO_veil_mountain_miracle }
+		prerequisite = { focus = GEO_veil_silence }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_veil_emerge"
+			add_stability = 0.10
+			add_political_power = 25
+			add_war_support = 0.05
+		}
+	}
+
+
+	#格鲁吉亚的第二次机会
+	focus = {
+		id = GEO_chance_second_chance
+		icon = GFX_CSA_technocrat_logo
+		x = 39
+		y = 17
+		cost = 3
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_chance_second_chance"
+			add_political_power = 50
+			add_stability = -0.05
+			set_country_flag = GEO_chance_path
+		}
+	}
+
+	#提拔技术集团
+	focus = {
+		id = GEO_chance_technocrats
+		icon = GFX_CSA_focus_techno
+		relative_position_id = GEO_chance_second_chance
+		x = 0
+		y = 1
+		cost = 3
+		prerequisite = { focus = GEO_chance_second_chance }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_chance_technocrats"
+			add_tech_bonus = { name = GEO_chance_tech bonus = 0.5 uses = 1 category = industry }
+			add_political_power = 25
+		}
+	}
+
+	#加急工业建设
+	focus = {
+		id = GEO_chance_industrial_drive
+		icon = GFX_BBR_industrializing_land
+		relative_position_id = GEO_chance_second_chance
+		x = 3
+		y = 1
+		cost = 3
+		prerequisite = { focus = GEO_chance_second_chance }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_chance_industrial_drive"
+			add_one_random_civilian_factory = yes
+		}
+	}
+
+	#吞虎驱狼之策
+	focus = {
+		id = GEO_chance_tiger_wolf
+		icon = GFX_ALA_grey_wolf
+		relative_position_id = GEO_chance_second_chance
+		x = -2
+		y = 2
+		cost = 3
+		prerequisite = { focus = GEO_chance_technocrats }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_chance_tiger_wolf"
+			add_stability = -0.05
+			add_war_support = 0.05
+		}
+	}
+
+	#政治优先
+	focus = {
+		id = GEO_chance_politics_first
+		icon = GFX_BRM_political_crackdown-59
+		relative_position_id = GEO_chance_second_chance
+		x = 0
+		y = 2
+		cost = 3
+		prerequisite = { focus = GEO_chance_technocrats }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_chance_politics_first"
+			add_political_power = 25
+			add_stability = 0.05
+		}
+	}
+
+	#不停歇的机器
+	focus = {
+		id = GEO_chance_relentless_machine
+		icon = GFX_HUN_bethlen_machine
+		relative_position_id = GEO_chance_second_chance
+		x = 5
+		y = 2
+		cost = 3
+		prerequisite = { focus = GEO_chance_industrial_drive }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_chance_relentless_machine"
+			add_one_random_civilian_factory = yes
+			add_stability = 0.05
+		}
+	}
+
+	#鼓励工人的自我改进
+	focus = {
+		id = GEO_chance_worker_reform
+		icon = GFX_AUS_the_workers_path
+		relative_position_id = GEO_chance_second_chance
+		x = 3
+		y = 3
+		cost = 3
+		prerequisite = { focus = GEO_chance_industrial_drive }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_chance_worker_reform"
+			add_stability = 0.05
+			add_manpower = 5000
+		}
+	}
+
+	#政治旗帜在前，经济紧随其后
+	focus = {
+		id = GEO_chance_flag_before
+		icon = GFX_CRM_Flag
+		relative_position_id = GEO_chance_second_chance
+		x = 1
+		y = 3
+		cost = 3
+		prerequisite = { focus = GEO_chance_politics_first }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_chance_flag_before"
+			add_stability = 0.05
+			add_political_power = 25
+		}
+	}
+
+	#效率便是服从
+	focus = {
+		id = GEO_chance_efficiency
+		icon = GFX_GEA_Obedience_brings_rewards
+		relative_position_id = GEO_chance_second_chance
+		x = -1
+		y = 4
+		cost = 3
+		prerequisite = { focus = GEO_chance_tiger_wolf }
+		prerequisite = { focus = GEO_chance_flag_before }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_chance_efficiency"
+			add_stability = 0.05
+			add_war_support = 0.05
+		}
+	}
+
+	#改造山脉之国
+	focus = {
+		id = GEO_chance_transform_mountains
+		icon = GFX_GEA_Deep_into_the_mountains
+		relative_position_id = GEO_chance_second_chance
+		x = 4
+		y = 4
+		cost = 3
+		prerequisite = { focus = GEO_chance_worker_reform }
+		prerequisite = { focus = GEO_chance_relentless_machine }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_chance_transform_mountains"
+			add_stability = 0.10
+		}
+	}
+
+	#让齿轮动起来
+	focus = {
+		id = GEO_chance_gears
+		icon = GFX_ZHR_the_gears_in_motion
+		relative_position_id = GEO_chance_second_chance
+		x = 3
+		y = 5
+		cost = 3
+		prerequisite = { focus = GEO_chance_transform_mountains }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_chance_gears"
+			add_tech_bonus = { name = GEO_chance_gears bonus = 0.5 uses = 1 category = industry }
+		}
+	}
+
+	#技术治国
+	focus = {
+		id = GEO_chance_technocracy
+		icon = GFX_CYU_alliance_with_the_technocrats-248360
+		relative_position_id = GEO_chance_second_chance
+		x = 0
+		y = 6
+		cost = 3
+		prerequisite = { focus = GEO_chance_efficiency }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_chance_technocracy"
+			add_tech_bonus = { name = GEO_chance_technocracy bonus = 0.5 uses = 1 category = industry }
+			add_political_power = 25
+		}
+	}
+
+	#垂直管理
+	focus = {
+		id = GEO_chance_vertical_control
+		icon = GFX_BBR_collective_management
+		relative_position_id = GEO_chance_second_chance
+		x = 5
+		y = 6
+		cost = 3
+		prerequisite = { focus = GEO_chance_gears }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_chance_vertical_control"
+			add_stability = 0.05
+			add_political_power = 25
+		}
+	}
+
+	#燃烧心脏的群山
+	focus = {
+		id = GEO_chance_burning_heart
+		icon = GFX_GER_kickstart_our_heart
+		relative_position_id = GEO_chance_second_chance
+		x = 3
+		y = 7
+		cost = 3
+		prerequisite = { focus = GEO_chance_technocracy }
+		prerequisite = { focus = GEO_chance_vertical_control }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_chance_burning_heart"
+			add_stability = 0.10
+			add_war_support = 0.05
+			add_political_power = 50
+		}
+	}
+
+
+	#新国际革命根源
+	focus = {
+		id = GEO_intl_new_root
+		icon = GFX_BBR_hub_of_revolution
+		x = 0
+		y = 37
+		cost = 3
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_intl_new_root"
+			add_political_power = 50
+			add_stability = -0.05
+			set_country_flag = GEO_intl_path
+		}
+	}
+
+	#世界革命司令部
+	focus = {
+		id = GEO_intl_world_hq
+		icon = GFX_focus_assist_the_world_revolution
+		relative_position_id = GEO_intl_new_root
+		x = 0
+		y = 1
+		cost = 3
+		prerequisite = { focus = GEO_intl_new_root }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_intl_world_hq"
+			add_political_power = 25
+			add_war_support = 0.05
+		}
+	}
+
+	#继承托洛茨基遗志
+	focus = {
+		id = GEO_intl_trotsky_legacy
+		icon = GFX_RUS_Resurrect_Memory_Trotsky
+		relative_position_id = GEO_intl_new_root
+		x = -2
+		y = 2
+		cost = 3
+		prerequisite = { focus = GEO_intl_world_hq }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_intl_trotsky_legacy"
+			add_political_power = 50
+			add_stability = -0.05
+		}
+	}
+
+	#时间经济
+	focus = {
+		id = GEO_intl_time_economy
+		icon = GFX_FCR_time_mastery
+		relative_position_id = GEO_intl_new_root
+		x = 2
+		y = 2
+		cost = 3
+		prerequisite = { focus = GEO_intl_world_hq }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_intl_time_economy"
+			add_tech_bonus = { name = GEO_intl_time bonus = 0.5 uses = 1 category = industry }
+		}
+	}
+
+	#稳固先锋队体制
+	focus = {
+		id = GEO_intl_vanguard
+		icon = GFX_BBR_socialist_vanguard
+		relative_position_id = GEO_intl_new_root
+		x = -1
+		y = 3
+		cost = 3
+		prerequisite = { focus = GEO_intl_trotsky_legacy }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_intl_vanguard"
+			add_political_power = 50
+			add_stability = 0.05
+		}
+	}
+
+	#工人管理工厂
+	focus = {
+		id = GEO_intl_workers_control
+		icon = GFX_AUS_realm_of_workers
+		relative_position_id = GEO_intl_new_root
+		x = -3
+		y = 4
+		cost = 3
+		prerequisite = { focus = GEO_intl_trotsky_legacy }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_intl_workers_control"
+			add_stability = 0.05
+			add_manpower = 5000
+		}
+	}
+
+	#农业工业化
+	focus = {
+		id = GEO_intl_agri_industry
+		icon = GFX_BBR_acricultural_revolution
+		relative_position_id = GEO_intl_new_root
+		x = 1
+		y = 3
+		cost = 3
+		prerequisite = { focus = GEO_intl_time_economy }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_intl_agri_industry"
+			add_one_random_civilian_factory = yes
+		}
+	}
+
+	#打击官僚主义
+	focus = {
+		id = GEO_intl_anti_bureaucracy
+		icon = GFX_HUN_reform_bureaucracy
+		relative_position_id = GEO_intl_new_root
+		x = 3
+		y = 4
+		cost = 3
+		prerequisite = { focus = GEO_intl_time_economy }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_intl_anti_bureaucracy"
+			add_stability = -0.05
+			add_political_power = 25
+		}
+	}
+
+	#颁布无产阶级专政宪法
+	focus = {
+		id = GEO_intl_constitution
+		icon = GFX_GER_draft_new_constitution
+		relative_position_id = GEO_intl_new_root
+		x = -1
+		y = 5
+		cost = 3
+		prerequisite = { focus = GEO_intl_workers_control }
+		prerequisite = { focus = GEO_intl_vanguard }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_intl_constitution"
+			add_stability = 0.10
+			add_political_power = 50
+		}
+	}
+
+	#全国苏维埃化
+	focus = {
+		id = GEO_intl_sovietization
+		icon = GFX_CNHBOL_centralise_the_soviets-248360
+		relative_position_id = GEO_intl_new_root
+		x = 1
+		y = 5
+		cost = 3
+		prerequisite = { focus = GEO_intl_agri_industry }
+		prerequisite = { focus = GEO_intl_anti_bureaucracy }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_intl_sovietization"
+			add_political_power = 25
+			add_stability = 0.05
+		}
+	}
+
+	#鼓励自由创作
+	focus = {
+		id = GEO_intl_free_creation
+		icon = GFX_FCR_faith_creativity
+		relative_position_id = GEO_intl_new_root
+		x = -3
+		y = 6
+		cost = 3
+		prerequisite = { focus = GEO_intl_constitution }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_intl_free_creation"
+			add_stability = 0.05
+			add_political_power = 25
+		}
+	}
+
+	#生产战线上的革命
+	focus = {
+		id = GEO_intl_production_front
+		icon = GFX_BUL_smell_of_factory_fumes
+		relative_position_id = GEO_intl_new_root
+		x = 0
+		y = 6
+		cost = 3
+		prerequisite = { focus = GEO_intl_constitution }
+		prerequisite = { focus = GEO_intl_sovietization }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_intl_production_front"
+			add_war_support = 0.05
+			add_one_random_civilian_factory = yes
+		}
+	}
+
+	#永恒革命论
+	focus = {
+		id = GEO_intl_permanent_rev
+		icon = GFX_Permanentrevolution
+		relative_position_id = GEO_intl_new_root
+		x = 3
+		y = 6
+		cost = 3
+		prerequisite = { focus = GEO_intl_sovietization }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_intl_permanent_rev"
+			add_war_support = 0.05
+			add_political_power = 25
+		}
+	}
+
+	#强化工农联盟
+	focus = {
+		id = GEO_intl_worker_peasant
+		icon = GFX_AUS_the_peasants_road
+		relative_position_id = GEO_intl_new_root
+		x = -1
+		y = 7
+		cost = 3
+		prerequisite = { focus = GEO_intl_free_creation }
+		prerequisite = { focus = GEO_intl_production_front }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_intl_worker_peasant"
+			add_manpower = 5000
+			add_stability = 0.05
+		}
+	}
+
+	#世界无产阶级革命
+	focus = {
+		id = GEO_intl_world_revolution
+		icon = GFX_BRM_world_revolution-73601
+		relative_position_id = GEO_intl_new_root
+		x = 2
+		y = 7
+		cost = 3
+		prerequisite = { focus = GEO_intl_production_front }
+		prerequisite = { focus = GEO_intl_permanent_rev }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GEO_intl_world_revolution"
+			add_war_support = 0.10
+			add_political_power = 50
+		}
+	}
+}
