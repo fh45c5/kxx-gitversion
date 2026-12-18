@@ -1,0 +1,1232 @@
+focus_tree = {
+	id = SCB_JAP_Kita_Okawa_Nationalists
+	continuous_focus_position = { x = -40 y = 6000 } 
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = JAPSEI
+		}
+	}
+	shared_focus = JAPFOR_japansplaceintheworld
+	shared_focus = JAPFOR_tokyo_conference
+	shared_focus = JAP_To_Sunder_the_Sunset
+	shared_focus = JAP_land_reform_focus
+	shared_focus = JAP_revise_imperial_defence_policy
+
+# ==================== 开局国策：第六天魔王之登场 ====================
+	# 第六天魔王之登场（北一辉以看守内阁总理大臣身份登场）
+	focus = {
+		id = JAP_kitaokawa_sixth_demon_king_arrives
+		icon = GFX_goal_generic_investigation
+		x = 0
+		y = 0
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 100
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_kitaokawa_sixth_demon_king_arrives"
+			set_country_flag = SCB_JAP_kitaokawa_started
+			set_politics = {
+				ruling_party = authoritarian_democrat
+				elections_allowed = no
+			}
+			remove_all_ministers = yes
+			set_party_name = {
+				ideology = authoritarian_democrat
+				long_name = "大日本帝国看守内阁"
+				name = "看守内阁"
+			}
+			create_country_leader = {
+				name = "北一辉"
+				picture = "gfx/leaders/JAP/Portrait_JAP_Kita_Ikki.png"
+				expire = "1965.1.1"
+				ideology = transitional_government_subtype
+			}
+			add_ideas = JAP_koidea_manifesto
+			set_power_balance = {
+				id = JAP_Kodo_Faction_balance
+				left_side = JAP_Kodo_national_socialist_side
+				right_side = JAP_Kodo_extreme_royalist_side
+			}
+			add_political_power = 75
+			country_event = {
+				id = SCBJAP.300
+				days = 3
+			}
+		}
+	}
+
+# ==================== 纯粹社与尊皇的分歧 ====================
+	# 本非保皇派（纯粹社）
+	focus = {
+		id = JAP_kitaokawa_not_a_royalist
+		icon = GFX_goal_generic_workers_democracy
+		prerequisite = {
+			focus = JAP_kitaokawa_sixth_demon_king_arrives
+		}
+		mutually_exclusive = {
+			focus = JAP_kitaokawa_righteous_officers
+		}
+		relative_position_id = JAP_kitaokawa_sixth_demon_king_arrives
+		x = -4
+		y = 1
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_kitaokawa_not_a_royalist"
+			add_political_power = 50
+			add_power_balance_value = {
+				id = JAP_Kodo_Faction_balance
+				value = -0.3
+			}
+			country_event = {
+				id = SCBJAP.301
+				days = 5
+			}
+		}
+	}
+
+	# 义勇之将校（尊皇）
+	focus = {
+		id = JAP_kitaokawa_righteous_officers
+		icon = GFX_goal_JAP_Imperial_Army
+		prerequisite = {
+			focus = JAP_kitaokawa_sixth_demon_king_arrives
+		}
+		mutually_exclusive = {
+			focus = JAP_kitaokawa_not_a_royalist
+		}
+		relative_position_id = JAP_kitaokawa_sixth_demon_king_arrives
+		x = 4
+		y = 1
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_kitaokawa_righteous_officers"
+			add_political_power = 50
+			army_experience = 25
+			add_power_balance_value = {
+				id = JAP_Kodo_Faction_balance
+				value = 0.3
+			}
+			country_event = {
+				id = SCBJAP.302
+				days = 5
+			}
+		}
+	}
+
+# ==================== 纯粹社：非保皇派的改造 ====================
+	# 反对天皇迷信
+	focus = {
+		id = JAP_kitaokawa_oppose_emperor_superstition
+		icon = GFX_goal_generic_investigation
+		prerequisite = {
+			focus = JAP_kitaokawa_not_a_royalist
+		}
+		relative_position_id = JAP_kitaokawa_sixth_demon_king_arrives
+		x = -5
+		y = 2
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_kitaokawa_oppose_emperor_superstition"
+			add_ideas = JAP_koidea_anti_emperor_superstition
+			add_political_power = 50
+			add_power_balance_value = {
+				id = JAP_Kodo_Faction_balance
+				value = -0.1
+			}
+		}
+	}
+
+	# 废止华族特权
+	focus = {
+		id = JAP_kitaokawa_abolish_kazoku_privilege
+		icon = GFX_goal_generic_ban_right_wing
+		prerequisite = {
+			focus = JAP_kitaokawa_not_a_royalist
+		}
+		relative_position_id = JAP_kitaokawa_sixth_demon_king_arrives
+		x = -3
+		y = 2
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_kitaokawa_abolish_kazoku_privilege"
+			add_ideas = JAP_koidea_abolish_kazoku_privileges
+			add_political_power = 50
+			add_power_balance_value = {
+				id = JAP_Kodo_Faction_balance
+				value = -0.1
+			}
+		}
+	}
+
+	# 约束戒严期限
+	focus = {
+		id = JAP_kitaokawa_limit_martial_law_period
+		icon = GFX_goal_JAP_constitution
+		prerequisite = {
+			focus = JAP_kitaokawa_oppose_emperor_superstition
+		}
+		prerequisite = {
+			focus = JAP_kitaokawa_abolish_kazoku_privilege
+		}
+		relative_position_id = JAP_kitaokawa_sixth_demon_king_arrives
+		x = -4
+		y = 3
+		cost = 4
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_kitaokawa_limit_martial_law_period"
+			add_ideas = JAP_koidea_limit_martial_law
+			add_political_power = 50
+			add_stability = 0.03
+			add_power_balance_value = {
+				id = JAP_Kodo_Faction_balance
+				value = -0.05
+			}
+		}
+	}
+
+	# 自由国家改造之路
+	focus = {
+		id = JAP_kitaokawa_free_state_reform_road
+		icon = GFX_goal_generic_council
+		prerequisite = {
+			focus = JAP_kitaokawa_limit_martial_law_period
+		}
+		relative_position_id = JAP_kitaokawa_sixth_demon_king_arrives
+		x = -4
+		y = 4
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_kitaokawa_free_state_reform_road"
+			swap_ideas = {
+				remove_idea = JAP_koidea_abolish_kazoku_privileges
+				add_idea = JAP_koidea_free_state_reform
+			}
+			add_political_power = 75
+			add_stability = 0.03
+		}
+	}
+
+	# 设立普通选举制度
+	focus = {
+		id = JAP_kitaokawa_establish_universal_suffrage
+		icon = GFX_goal_generic_elections
+		prerequisite = {
+			focus = JAP_kitaokawa_free_state_reform_road
+		}
+		relative_position_id = JAP_kitaokawa_sixth_demon_king_arrives
+		x = -5
+		y = 5
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_kitaokawa_establish_universal_suffrage"
+			add_ideas = JAP_koidea_universal_suffrage_system
+			add_political_power = 75
+			add_power_balance_value = {
+				id = JAP_Kodo_Faction_balance
+				value = -0.05
+			}
+		}
+	}
+
+	# 消灭束缚国民之恶法
+	focus = {
+		id = JAP_kitaokawa_abolish_evil_laws
+		icon = GFX_goal_generic_enforce_labor_regulation
+		prerequisite = {
+			focus = JAP_kitaokawa_free_state_reform_road
+		}
+		relative_position_id = JAP_kitaokawa_sixth_demon_king_arrives
+		x = -3
+		y = 5
+		cost = 4
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_kitaokawa_abolish_evil_laws"
+			add_ideas = JAP_koidea_abolish_evil_laws
+			add_political_power = 50
+			add_stability = 0.03
+		}
+	}
+
+	# “二十年来一点一画无订正”（完成此国策后转为社民并开始选举）
+	focus = {
+		id = JAP_kitaokawa_twenty_years_no_correction
+		icon = GFX_goal_generic_bastion_of_democracy
+		prerequisite = {
+			focus = JAP_kitaokawa_establish_universal_suffrage
+		}
+		prerequisite = {
+			focus = JAP_kitaokawa_abolish_evil_laws
+		}
+		relative_position_id = JAP_kitaokawa_sixth_demon_king_arrives
+		x = -4
+		y = 6
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_kitaokawa_twenty_years_no_correction"
+			swap_ideas = {
+				remove_idea = JAP_koidea_limit_martial_law
+				add_idea = JAP_koidea_twenty_years_no_correction
+			}
+			remove_idea = JAP_koidea_anti_emperor_superstition
+			remove_idea = JAP_koidea_free_state_reform
+			add_political_power = 100
+			add_stability = 0.05
+			unlock_decision_tooltip = JAP_ko_open_elections
+			set_country_flag = SCB_JAP_kitaokawa_branch_resolved
+			set_country_flag = SCB_JAP_kitaokawa_democratized
+			set_politics = {
+				ruling_party = social_democrat
+				elections_allowed = yes
+			}
+			remove_all_ministers = yes
+			create_country_leader = {
+				name = "北一辉"
+				picture = "gfx/leaders/JAP/Portrait_JAP_Kita_Ikki.png"
+				expire = "1965.1.1"
+				ideology = junsei_socialism_subtype
+			}
+			add_popularity = { ideology = social_democrat popularity = 0.35 }
+			add_popularity = { ideology = social_liberal popularity = 0.2 }
+			add_popularity = { ideology = market_liberal popularity = 0.2 }
+			add_popularity = { ideology = social_conservative popularity = 0.25 }
+			set_party_name = {
+				ideology = social_democrat
+				long_name = "日本纯粹社会主义者同盟"
+				name = "纯粹社同盟"
+			}
+			set_party_name = {
+				ideology = social_liberal
+				long_name = "日本激进进步党"
+				name = "激进进步党"
+			}
+			set_party_name = {
+				ideology = market_liberal
+				long_name = "日本自由国际主义同盟"
+				name = "自由国际同盟"
+			}
+			set_party_name = {
+				ideology = social_conservative
+				long_name = "勤劳博爱人民党"
+				name = "人民党"
+			}
+			country_event = {
+				id = SCBJAP.305
+				days = 3
+			}
+		}
+	}
+
+# ==================== 尊皇：义勇之将校的维新 ====================
+	# 斩杀君侧之奸
+	focus = {
+		id = JAP_kitaokawa_slay_traitors_about_throne
+		icon = GFX_goal_generic_investigate_corruption
+		prerequisite = {
+			focus = JAP_kitaokawa_righteous_officers
+		}
+		relative_position_id = JAP_kitaokawa_sixth_demon_king_arrives
+		x = 3
+		y = 2
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_kitaokawa_slay_traitors_about_throne"
+			add_ideas = JAP_koidea_slay_traitors
+			add_political_power = 50
+			army_experience = 15
+			add_power_balance_value = {
+				id = JAP_Kodo_Faction_balance
+				value = 0.1
+			}
+		}
+	}
+
+	# 消灭“天保钱组”之专制
+	focus = {
+		id = JAP_kitaokawa_destroy_tenpo_clique
+		icon = GFX_goal_generic_army_high_command
+		prerequisite = {
+			focus = JAP_kitaokawa_righteous_officers
+		}
+		relative_position_id = JAP_kitaokawa_sixth_demon_king_arrives
+		x = 5
+		y = 2
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_kitaokawa_destroy_tenpo_clique"
+			add_ideas = JAP_koidea_destroy_tenpo_clique
+			add_political_power = 75
+			add_power_balance_value = {
+				id = JAP_Kodo_Faction_balance
+				value = 0.1
+			}
+		}
+	}
+
+	# 赋权在乡军人会议
+	focus = {
+		id = JAP_kitaokawa_empower_veterans_councils
+		icon = GFX_goal_generic_paramilitary
+		prerequisite = {
+			focus = JAP_kitaokawa_slay_traitors_about_throne
+		}
+		prerequisite = {
+			focus = JAP_kitaokawa_destroy_tenpo_clique
+		}
+		relative_position_id = JAP_kitaokawa_sixth_demon_king_arrives
+		x = 4
+		y = 3
+		cost = 4
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_kitaokawa_empower_veterans_councils"
+			add_ideas = JAP_koidea_veterans_councils
+			add_political_power = 50
+			add_manpower = 10000
+			add_power_balance_value = {
+				id = JAP_Kodo_Faction_balance
+				value = 0.05
+			}
+		}
+	}
+
+	# 军民一心，国家改造
+	focus = {
+		id = JAP_kitaokawa_army_people_one_heart
+		icon = GFX_goal_generic_army_cooperation
+		prerequisite = {
+			focus = JAP_kitaokawa_empower_veterans_councils
+		}
+		relative_position_id = JAP_kitaokawa_sixth_demon_king_arrives
+		x = 4
+		y = 4
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_kitaokawa_army_people_one_heart"
+			add_ideas = JAP_koidea_army_people_one_heart
+			add_political_power = 50
+			army_experience = 25
+			add_power_balance_value = {
+				id = JAP_Kodo_Faction_balance
+				value = 0.05
+			}
+		}
+	}
+
+	# 接纳立正安国之士
+	focus = {
+		id = JAP_kitaokawa_embrace_rikko_anjo
+		icon = GFX_goal_JAP_rising_of_sun
+		prerequisite = {
+			focus = JAP_kitaokawa_army_people_one_heart
+		}
+		relative_position_id = JAP_kitaokawa_sixth_demon_king_arrives
+		x = 3
+		y = 5
+		cost = 4
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_kitaokawa_embrace_rikko_anjo"
+			add_ideas = JAP_koidea_rikko_anjo_adherents
+			add_political_power = 50
+			add_stability = 0.02
+			add_power_balance_value = {
+				id = JAP_Kodo_Faction_balance
+				value = 0.1
+			}
+		}
+	}
+
+	# 高度国防之建设
+	focus = {
+		id = JAP_kitaokawa_high_defense_construction
+		icon = GFX_goal_JAP_industry
+		prerequisite = {
+			focus = JAP_kitaokawa_army_people_one_heart
+		}
+		relative_position_id = JAP_kitaokawa_sixth_demon_king_arrives
+		x = 5
+		y = 5
+		cost = 4
+		search_filters = { FOCUS_FILTER_ARMY_BONUS }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_kitaokawa_high_defense_construction"
+			add_ideas = JAP_koidea_high_defense_construction
+			add_offsite_building = { type = arms_factory level = 3 }
+			army_experience = 25
+			add_power_balance_value = {
+				id = JAP_Kodo_Faction_balance
+				value = 0.05
+			}
+		}
+	}
+
+	# 一君万民之维新（完成后在极权-北一辉思想与民粹-昭和国家主义中任选其一）
+	focus = {
+		id = JAP_kitaokawa_one_monarch_myriad_people_restoration
+		icon = GFX_goal_JAP_imperial_power_question
+		prerequisite = {
+			focus = JAP_kitaokawa_embrace_rikko_anjo
+		}
+		prerequisite = {
+			focus = JAP_kitaokawa_high_defense_construction
+		}
+		relative_position_id = JAP_kitaokawa_sixth_demon_king_arrives
+		x = 4
+		y = 6
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_kitaokawa_one_monarch_myriad_people_restoration"
+			swap_ideas = {
+				remove_idea = JAP_koidea_high_defense_construction
+				add_idea = JAP_koidea_one_monarch_myriad_people
+			}
+			remove_idea = JAP_koidea_army_people_one_heart
+			remove_idea = JAP_koidea_slay_traitors
+			add_political_power = 100
+			add_stability = 0.05
+			set_country_flag = SCB_JAP_kitaokawa_branch_resolved
+			country_event = {
+				id = SCBJAP.306
+				days = 3
+			}
+		}
+	}
+
+# ==================== 国家社会主义经济与对外路线（两派共有） ====================
+	# 奉还超额私有财产
+	focus = {
+		id = JAP_kitaokawa_return_excess_private_property
+		icon = GFX_goal_generic_wealth_ceiling
+		prerequisite = {
+			focus = JAP_kitaokawa_sixth_demon_king_arrives
+		}
+		relative_position_id = JAP_kitaokawa_sixth_demon_king_arrives
+		x = 0
+		y = 3
+		cost = 4
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_kitaokawa_return_excess_private_property"
+			add_ideas = JAP_koidea_return_excess_property
+			add_political_power = 75
+			add_stability = -0.02
+		}
+	}
+
+	# 建立国家生产组织
+	focus = {
+		id = JAP_kitaokawa_establish_state_production_organs
+		icon = GFX_goal_generic_takeover_industries
+		prerequisite = {
+			focus = JAP_kitaokawa_return_excess_private_property
+		}
+		relative_position_id = JAP_kitaokawa_sixth_demon_king_arrives
+		x = -1
+		y = 4
+		cost = 4
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_kitaokawa_establish_state_production_organs"
+			add_ideas = JAP_koidea_state_production_organs
+			add_political_power = 50
+			add_offsite_building = { type = industrial_complex level = 3 }
+			add_tech_bonus = {
+				name = JAP_kitaokawa_production_organs_industry
+				bonus = 1
+				uses = 1
+				category = industry
+			}
+		}
+	}
+
+	# 拥护劳动者与佃农
+	focus = {
+		id = JAP_kitaokawa_support_workers_tenants
+		icon = GFX_goal_generic_land_reform
+		prerequisite = {
+			focus = JAP_kitaokawa_return_excess_private_property
+		}
+		relative_position_id = JAP_kitaokawa_sixth_demon_king_arrives
+		x = 1
+		y = 4
+		cost = 4
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_kitaokawa_support_workers_tenants"
+			add_ideas = JAP_koidea_support_workers_tenants
+			add_manpower = 7000
+			add_stability = 0.02
+		}
+	}
+
+	# 国民权利与国家权利并重
+	focus = {
+		id = JAP_kitaokawa_equal_national_civil_rights
+		icon = GFX_goal_generic_workers_rights
+		prerequisite = {
+			focus = JAP_kitaokawa_establish_state_production_organs
+		}
+		prerequisite = {
+			focus = JAP_kitaokawa_support_workers_tenants
+		}
+		relative_position_id = JAP_kitaokawa_sixth_demon_king_arrives
+		x = 0
+		y = 5
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_kitaokawa_equal_national_civil_rights"
+			swap_ideas = {
+				remove_idea = JAP_koidea_state_production_organs
+				add_idea = JAP_koidea_equal_national_civil_rights
+			}
+			add_political_power = 75
+			add_stability = 0.03
+		}
+	}
+
+	# 遵从反抗西方帝国之天意
+	focus = {
+		id = JAP_kitaokawa_obey_heaven_against_western_empires
+		icon = GFX_goal_JAP_co_prosperity_sphere
+		prerequisite = {
+			focus = JAP_kitaokawa_equal_national_civil_rights
+		}
+		relative_position_id = JAP_kitaokawa_sixth_demon_king_arrives
+		x = 0
+		y = 6
+		cost = 4
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_kitaokawa_obey_heaven_against_western_empires"
+			swap_ideas = {
+				remove_idea = JAP_koidea_equal_national_civil_rights
+				add_idea = JAP_koidea_heaven_against_western_empires
+			}
+			add_political_power = 100
+			army_experience = 25
+			add_stability = 0.03
+			country_event = {
+				id = SCBJAP.314
+				days = 3
+			}
+		}
+	}
+
+# ==================== 民主化：梦幻泡影 ====================
+	# 梦幻泡影（社民政权开始选举后开启，由四位民主派领袖各自施展抱负）
+	focus = {
+		id = JAP_kitaokawa_dream_bubble_shadow
+		icon = GFX_goal_generic_elections
+		prerequisite = {
+			focus = JAP_kitaokawa_twenty_years_no_correction
+		}
+		available = {
+			has_country_flag = SCB_JAP_kitaokawa_democratized
+			has_idea = JAP_koidea_twenty_years_no_correction
+		}
+		relative_position_id = JAP_kitaokawa_sixth_demon_king_arrives
+		x = 0
+		y = 8
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_kitaokawa_dream_bubble_shadow"
+			add_ideas = JAP_koidea_dream_bubble_shadow
+			add_political_power = 75
+			country_event = {
+				id = SCBJAP.307
+				days = 3
+			}
+		}
+	}
+
+# ---- 小川友三（社保-保守民粹主义）：与勤劳博爱之人民 ----
+	# 小川友三与勤劳博爱之人民
+	focus = {
+		id = JAP_kitaokawa_ogawa_party_of_labor_and_benevolence
+		icon = GFX_goal_generic_food
+		prerequisite = {
+			focus = JAP_kitaokawa_dream_bubble_shadow
+		}
+		available = {
+			has_country_flag = SCB_JAP_ko_elected_ogawa
+		}
+		relative_position_id = JAP_kitaokawa_dream_bubble_shadow
+		x = -9
+		y = 1
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_kitaokawa_ogawa_party_of_labor_and_benevolence"
+			add_ideas = JAP_koidea_ogawa_labor_benevolence
+			add_political_power = 50
+			add_stability = 0.02
+			add_popularity = { ideology = social_conservative popularity = 0.03 }
+		}
+	}
+
+	# 减轻民众的财政压迫！
+	focus = {
+		id = JAP_kitaokawa_ogawa_relieve_fiscal_oppression
+		icon = GFX_goal_generic_landowner_tax_cuts
+		prerequisite = {
+			focus = JAP_kitaokawa_ogawa_party_of_labor_and_benevolence
+		}
+		relative_position_id = JAP_kitaokawa_dream_bubble_shadow
+		x = -10
+		y = 2
+		cost = 4
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_kitaokawa_ogawa_relieve_fiscal_oppression"
+			add_ideas = JAP_koidea_ogawa_fiscal_relief
+			add_political_power = 25
+			add_popularity = { ideology = social_conservative popularity = 0.02 }
+		}
+	}
+
+	# 关心民众的日常生活！
+	focus = {
+		id = JAP_kitaokawa_ogawa_care_daily_life
+		icon = GFX_goal_generic_build_housing
+		prerequisite = {
+			focus = JAP_kitaokawa_ogawa_party_of_labor_and_benevolence
+		}
+		relative_position_id = JAP_kitaokawa_dream_bubble_shadow
+		x = -8
+		y = 2
+		cost = 4
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_kitaokawa_ogawa_care_daily_life"
+			add_ideas = JAP_koidea_ogawa_daily_care
+			add_stability = 0.02
+			add_popularity = { ideology = social_conservative popularity = 0.02 }
+		}
+	}
+
+	# 国家强起来了！
+	focus = {
+		id = JAP_kitaokawa_ogawa_nation_strong
+		icon = GFX_goal_JAP_fukoku_kyohei
+		prerequisite = {
+			focus = JAP_kitaokawa_ogawa_relieve_fiscal_oppression
+		}
+		relative_position_id = JAP_kitaokawa_dream_bubble_shadow
+		x = -10
+		y = 3
+		cost = 4
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_kitaokawa_ogawa_nation_strong"
+			swap_ideas = {
+				remove_idea = JAP_koidea_ogawa_fiscal_relief
+				add_idea = JAP_koidea_ogawa_strong_nation
+			}
+			add_political_power = 50
+			add_manpower = 5000
+		}
+	}
+
+	# 我们富起来了！
+	focus = {
+		id = JAP_kitaokawa_ogawa_people_rich
+		icon = GFX_goal_generic_cash_stimulus_plan
+		prerequisite = {
+			focus = JAP_kitaokawa_ogawa_care_daily_life
+		}
+		relative_position_id = JAP_kitaokawa_dream_bubble_shadow
+		x = -8
+		y = 3
+		cost = 4
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_kitaokawa_ogawa_people_rich"
+			swap_ideas = {
+				remove_idea = JAP_koidea_ogawa_daily_care
+				add_idea = JAP_koidea_ogawa_rich_people
+			}
+			add_stability = 0.02
+			add_offsite_building = { type = industrial_complex level = 2 }
+		}
+	}
+
+	# 让日本再次伟大！
+	focus = {
+		id = JAP_kitaokawa_ogawa_make_japan_great_again
+		icon = GFX_goal_generic_focus_japan
+		prerequisite = {
+			focus = JAP_kitaokawa_ogawa_nation_strong
+		}
+		prerequisite = {
+			focus = JAP_kitaokawa_ogawa_people_rich
+		}
+		relative_position_id = JAP_kitaokawa_dream_bubble_shadow
+		x = -9
+		y = 4
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_kitaokawa_ogawa_make_japan_great_again"
+			swap_ideas = {
+				remove_idea = JAP_koidea_ogawa_strong_nation
+				add_idea = JAP_koidea_ogawa_make_japan_great_again
+			}
+			remove_idea = JAP_koidea_ogawa_rich_people
+			remove_idea = JAP_koidea_dream_bubble_shadow
+			add_political_power = 75
+			add_popularity = { ideology = social_conservative popularity = 0.05 }
+			country_event = {
+				id = SCBJAP.310
+				days = 3
+			}
+		}
+	}
+
+# ---- 南俊夫（市自-自由国际主义）：引领世界联邦运动 ----
+	# 南俊夫引领世界联邦运动
+	focus = {
+		id = JAP_kitaokawa_minami_lead_world_federation
+		icon = GFX_goal_generic_world_diplomacy
+		prerequisite = {
+			focus = JAP_kitaokawa_dream_bubble_shadow
+		}
+		available = {
+			has_country_flag = SCB_JAP_ko_elected_minami
+		}
+		relative_position_id = JAP_kitaokawa_dream_bubble_shadow
+		x = -3
+		y = 1
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_kitaokawa_minami_lead_world_federation"
+			add_ideas = JAP_koidea_minami_world_federation_lead
+			add_political_power = 50
+			add_stability = 0.02
+			add_popularity = { ideology = market_liberal popularity = 0.03 }
+		}
+	}
+
+	# 安定国民之生活
+	focus = {
+		id = JAP_kitaokawa_minami_stabilize_livelihood
+		icon = GFX_goal_generic_positive_trade_relations_gold
+		prerequisite = {
+			focus = JAP_kitaokawa_minami_lead_world_federation
+		}
+		relative_position_id = JAP_kitaokawa_dream_bubble_shadow
+		x = -4
+		y = 2
+		cost = 4
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_kitaokawa_minami_stabilize_livelihood"
+			add_ideas = JAP_koidea_minami_stabilize_livelihood
+			add_stability = 0.02
+			add_political_power = 25
+		}
+	}
+
+	# 清浊并吞，兼容并蓄
+	focus = {
+		id = JAP_kitaokawa_minami_inclusiveness
+		icon = GFX_goal_generic_deals
+		prerequisite = {
+			focus = JAP_kitaokawa_minami_lead_world_federation
+		}
+		relative_position_id = JAP_kitaokawa_dream_bubble_shadow
+		x = -2
+		y = 2
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_kitaokawa_minami_inclusiveness"
+			add_ideas = JAP_koidea_minami_inclusiveness
+			add_political_power = 25
+			add_stability = 0.02
+		}
+	}
+
+	# 大地涌起了和平的呼声
+	focus = {
+		id = JAP_kitaokawa_minami_peace_voice
+		icon = GFX_goal_generic_non_violence
+		prerequisite = {
+			focus = JAP_kitaokawa_minami_stabilize_livelihood
+		}
+		relative_position_id = JAP_kitaokawa_dream_bubble_shadow
+		x = -4
+		y = 3
+		cost = 4
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_kitaokawa_minami_peace_voice"
+			swap_ideas = {
+				remove_idea = JAP_koidea_minami_stabilize_livelihood
+				add_idea = JAP_koidea_minami_peace_voice
+			}
+			add_political_power = 50
+			add_popularity = { ideology = market_liberal popularity = 0.02 }
+		}
+	}
+
+	# 消弭了党派的大争端
+	focus = {
+		id = JAP_kitaokawa_minami_end_party_strife
+		icon = GFX_goal_generic_council
+		prerequisite = {
+			focus = JAP_kitaokawa_minami_inclusiveness
+		}
+		relative_position_id = JAP_kitaokawa_dream_bubble_shadow
+		x = -2
+		y = 3
+		cost = 4
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_kitaokawa_minami_end_party_strife"
+			swap_ideas = {
+				remove_idea = JAP_koidea_minami_inclusiveness
+				add_idea = JAP_koidea_minami_end_party_strife
+			}
+			add_stability = 0.03
+			add_popularity = { ideology = market_liberal popularity = 0.02 }
+		}
+	}
+
+	# 站在通往世界联邦的十字路口
+	focus = {
+		id = JAP_kitaokawa_minami_world_federation_crossroads
+		icon = GFX_goal_generic_join_faction
+		prerequisite = {
+			focus = JAP_kitaokawa_minami_peace_voice
+		}
+		prerequisite = {
+			focus = JAP_kitaokawa_minami_end_party_strife
+		}
+		relative_position_id = JAP_kitaokawa_dream_bubble_shadow
+		x = -3
+		y = 4
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_kitaokawa_minami_world_federation_crossroads"
+			swap_ideas = {
+				remove_idea = JAP_koidea_minami_peace_voice
+				add_idea = JAP_koidea_minami_world_federation_crossroads
+			}
+			remove_idea = JAP_koidea_minami_end_party_strife
+			remove_idea = JAP_koidea_dream_bubble_shadow
+			add_political_power = 75
+			add_popularity = { ideology = market_liberal popularity = 0.05 }
+			country_event = {
+				id = SCBJAP.311
+				days = 3
+			}
+		}
+	}
+
+# ---- 宫武外骨（社自-激进进步主义）：反骨与爱娇 ----
+	# 宫武外骨的“反骨”和“爱娇”
+	focus = {
+		id = JAP_kitaokawa_miyatake_rebellion_and_charm
+		icon = GFX_goal_generic_culture2
+		prerequisite = {
+			focus = JAP_kitaokawa_dream_bubble_shadow
+		}
+		available = {
+			has_country_flag = SCB_JAP_ko_elected_miyatake
+		}
+		relative_position_id = JAP_kitaokawa_dream_bubble_shadow
+		x = 3
+		y = 1
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_kitaokawa_miyatake_rebellion_and_charm"
+			add_ideas = JAP_koidea_miyatake_rebellion_charm
+			add_political_power = 50
+			add_stability = 0.02
+			add_popularity = { ideology = social_liberal popularity = 0.03 }
+		}
+	}
+
+	# 过激者们的稳健联盟
+	focus = {
+		id = JAP_kitaokawa_miyatake_moderate_radical_alliance
+		icon = GFX_goal_generic_workers_democracy
+		prerequisite = {
+			focus = JAP_kitaokawa_miyatake_rebellion_and_charm
+		}
+		relative_position_id = JAP_kitaokawa_dream_bubble_shadow
+		x = 2
+		y = 2
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_kitaokawa_miyatake_moderate_radical_alliance"
+			add_ideas = JAP_koidea_miyatake_moderate_alliance
+			add_political_power = 25
+			add_stability = 0.02
+		}
+	}
+
+	# 向弃权者出拳
+	focus = {
+		id = JAP_kitaokawa_miyatake_punch_abstainers
+		icon = GFX_goal_generic_elections
+		prerequisite = {
+			focus = JAP_kitaokawa_miyatake_rebellion_and_charm
+		}
+		relative_position_id = JAP_kitaokawa_dream_bubble_shadow
+		x = 4
+		y = 2
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_kitaokawa_miyatake_punch_abstainers"
+			add_ideas = JAP_koidea_miyatake_punch_abstainers
+			add_popularity = { ideology = social_liberal popularity = 0.02 }
+			add_political_power = 25
+		}
+	}
+
+	# 平民的吹鼓手
+	focus = {
+		id = JAP_kitaokawa_miyatake_town_crier
+		icon = GFX_goal_generic_propaganda_film
+		prerequisite = {
+			focus = JAP_kitaokawa_miyatake_moderate_radical_alliance
+		}
+		relative_position_id = JAP_kitaokawa_dream_bubble_shadow
+		x = 2
+		y = 3
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_kitaokawa_miyatake_town_crier"
+			swap_ideas = {
+				remove_idea = JAP_koidea_miyatake_moderate_alliance
+				add_idea = JAP_koidea_miyatake_town_crier
+			}
+			add_political_power = 50
+			add_stability = 0.02
+		}
+	}
+
+	# 推动大众观念开放
+	focus = {
+		id = JAP_kitaokawa_miyatake_open_mass_thought
+		icon = GFX_goal_generic_lightbulb
+		prerequisite = {
+			focus = JAP_kitaokawa_miyatake_punch_abstainers
+		}
+		relative_position_id = JAP_kitaokawa_dream_bubble_shadow
+		x = 4
+		y = 3
+		cost = 4
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_kitaokawa_miyatake_open_mass_thought"
+			swap_ideas = {
+				remove_idea = JAP_koidea_miyatake_punch_abstainers
+				add_idea = JAP_koidea_miyatake_open_mass_thought
+			}
+			add_popularity = { ideology = social_liberal popularity = 0.02 }
+			add_political_power = 50
+		}
+	}
+
+	# 滑稽之中见真章
+	focus = {
+		id = JAP_kitaokawa_miyatake_truth_in_humor
+		icon = GFX_goal_AST_freedom_of_the_press
+		prerequisite = {
+			focus = JAP_kitaokawa_miyatake_town_crier
+		}
+		prerequisite = {
+			focus = JAP_kitaokawa_miyatake_open_mass_thought
+		}
+		relative_position_id = JAP_kitaokawa_dream_bubble_shadow
+		x = 3
+		y = 4
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_kitaokawa_miyatake_truth_in_humor"
+			swap_ideas = {
+				remove_idea = JAP_koidea_miyatake_town_crier
+				add_idea = JAP_koidea_miyatake_truth_in_humor
+			}
+			remove_idea = JAP_koidea_miyatake_open_mass_thought
+			remove_idea = JAP_koidea_dream_bubble_shadow
+			add_political_power = 75
+			add_popularity = { ideology = social_liberal popularity = 0.05 }
+			country_event = {
+				id = SCBJAP.312
+				days = 3
+			}
+		}
+	}
+
+# ---- 北一辉（社民-纯粹社会主义）：纯粹社会主义的真正实现 ----
+	# 纯粹社会主义的真正实现
+	focus = {
+		id = JAP_kitaokawa_kita_pure_socialism_realized
+		icon = GFX_goal_generic_workers_rights
+		prerequisite = {
+			focus = JAP_kitaokawa_dream_bubble_shadow
+		}
+		available = {
+			has_country_flag = SCB_JAP_ko_elected_kita
+		}
+		relative_position_id = JAP_kitaokawa_dream_bubble_shadow
+		x = 9
+		y = 1
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_kitaokawa_kita_pure_socialism_realized"
+			add_ideas = JAP_koidea_kita_pure_socialism
+			add_political_power = 50
+			add_stability = 0.02
+			add_popularity = { ideology = social_democrat popularity = 0.03 }
+		}
+	}
+
+	# 义务教育与日本精神之宣扬
+	focus = {
+		id = JAP_kitaokawa_kita_compulsory_education
+		icon = GFX_goal_generic_lightbulb
+		prerequisite = {
+			focus = JAP_kitaokawa_kita_pure_socialism_realized
+		}
+		relative_position_id = JAP_kitaokawa_dream_bubble_shadow
+		x = 8
+		y = 2
+		cost = 4
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_kitaokawa_kita_compulsory_education"
+			add_ideas = JAP_koidea_compulsory_education
+			add_political_power = 25
+			add_stability = 0.02
+		}
+	}
+
+	# 建立日本特色的“民众社会主义”
+	focus = {
+		id = JAP_kitaokawa_kita_people_socialism
+		icon = GFX_goal_generic_takeover_industries
+		prerequisite = {
+			focus = JAP_kitaokawa_kita_pure_socialism_realized
+		}
+		relative_position_id = JAP_kitaokawa_dream_bubble_shadow
+		x = 10
+		y = 2
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_kitaokawa_kita_people_socialism"
+			add_ideas = JAP_koidea_people_socialism
+			add_popularity = { ideology = social_democrat popularity = 0.02 }
+			add_political_power = 25
+		}
+	}
+
+	# 私和公有经济的共同繁荣
+	focus = {
+		id = JAP_kitaokawa_kita_public_private_prosperity
+		icon = GFX_goal_generic_investments
+		prerequisite = {
+			focus = JAP_kitaokawa_kita_compulsory_education
+		}
+		relative_position_id = JAP_kitaokawa_dream_bubble_shadow
+		x = 8
+		y = 3
+		cost = 4
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_kitaokawa_kita_public_private_prosperity"
+			swap_ideas = {
+				remove_idea = JAP_koidea_compulsory_education
+				add_idea = JAP_koidea_public_private_prosperity
+			}
+			add_offsite_building = { type = industrial_complex level = 2 }
+			add_political_power = 50
+		}
+	}
+
+	# 泛亚国家社会主义联盟
+	focus = {
+		id = JAP_kitaokawa_kita_pan_asian_ns_league
+		icon = GFX_goal_JAP_co_prosperity_sphere
+		prerequisite = {
+			focus = JAP_kitaokawa_kita_people_socialism
+		}
+		relative_position_id = JAP_kitaokawa_dream_bubble_shadow
+		x = 10
+		y = 3
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_kitaokawa_kita_pan_asian_ns_league"
+			swap_ideas = {
+				remove_idea = JAP_koidea_people_socialism
+				add_idea = JAP_koidea_pan_asian_ns_league
+			}
+			add_political_power = 50
+			add_stability = 0.02
+		}
+	}
+
+	# 日本通向社会主义之路
+	focus = {
+		id = JAP_kitaokawa_kita_japan_road_to_socialism
+		icon = GFX_goal_generic_national_unity_red
+		prerequisite = {
+			focus = JAP_kitaokawa_kita_public_private_prosperity
+		}
+		prerequisite = {
+			focus = JAP_kitaokawa_kita_pan_asian_ns_league
+		}
+		relative_position_id = JAP_kitaokawa_dream_bubble_shadow
+		x = 9
+		y = 4
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_kitaokawa_kita_japan_road_to_socialism"
+			swap_ideas = {
+				remove_idea = JAP_koidea_public_private_prosperity
+				add_idea = JAP_koidea_japan_road_to_socialism
+			}
+			remove_idea = JAP_koidea_pan_asian_ns_league
+			remove_idea = JAP_koidea_dream_bubble_shadow
+			add_political_power = 75
+			add_popularity = { ideology = social_democrat popularity = 0.05 }
+			country_event = {
+				id = SCBJAP.313
+				days = 3
+			}
+		}
+	}
+}

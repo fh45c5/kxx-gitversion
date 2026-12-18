@@ -307,3 +307,80 @@ JAP_Shakai_Taishuto_balance = {
 	}
 }
 
+JAP_Kodo_Faction_balance = {
+	initial_value = 0
+	icon = GFX_idea_JAP_kokutai_idea
+	left_side = JAP_Kodo_national_socialist_side
+	right_side = JAP_Kodo_extreme_royalist_side
+	decision_category = JAP_Kodo_Faction_Struggle
+
+	range = { #相持不下
+		id = JAP_Kodo_Faction_balanced
+		min = -0.25
+		max = 0.25
+		modifier = { }
+		on_activate = {
+			log = "Kodo faction struggle: balanced"
+		}
+	}
+
+	side = {
+		id = JAP_Kodo_national_socialist_side
+		icon = GFX_idea_JAP_new_age_japanese_socialism
+		range = { #国民社会主义抬头
+			id = JAP_Kodo_national_socialism_rising
+			min = -0.60
+			max = -0.25
+			modifier = {
+				political_power_gain = 0.03
+				stability_weekly = 0.001
+			}
+			on_activate = {
+				log = "Kodo faction struggle: national socialism rising"
+			}
+		}
+		range = { #国民社会主义主导
+			id = JAP_Kodo_national_socialism_dominant
+			min = -1.00
+			max = -0.60
+			modifier = {
+				political_power_gain = 0.05
+				war_support_factor = 0.05
+				social_democrat_drift = 0.01
+			}
+			on_activate = {
+				log = "Kodo faction struggle: national socialism dominant"
+			}
+		}
+	}
+
+	side = {
+		id = JAP_Kodo_extreme_royalist_side
+		icon = GFX_idea_state_shintoism
+		range = { #极端保皇主义抬头
+			id = JAP_Kodo_extreme_royalism_rising
+			min = 0.25
+			max = 0.60
+			modifier = {
+				army_morale_factor = 0.03
+				stability_weekly = 0.001
+			}
+			on_activate = {
+				log = "Kodo faction struggle: extreme royalism rising"
+			}
+		}
+		range = { #极端保皇主义主导
+			id = JAP_Kodo_extreme_royalism_dominant
+			min = 0.60
+			max = 1.00
+			modifier = {
+				army_morale_factor = 0.05
+				war_support_factor = 0.05
+				national_populist_drift = 0.01
+			}
+			on_activate = {
+				log = "Kodo faction struggle: extreme royalism dominant"
+			}
+		}
+	}
+}

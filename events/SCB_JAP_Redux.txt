@@ -1809,40 +1809,8 @@ country_event = {
 
 country_event = {
 	id = SCBJAP.47
-	immediate = { 
+	immediate = {
 		log = "[GetDateText]: [Root.GetName]: event SCBJAP.47"
-		hidden_effect = {
-			add_popularity = {
-				ideology = totalist
-				popularity = 0.3
-			}
-			add_popularity = {
-				ideology = national_populist
-				popularity = 0.3
-			}		
-			set_party_name = {
-				ideology = totalist
-				long_name = JAP_party_nishida_long
-				name = JAP_party_nishida
-			}
-			set_party_name = {
-				ideology = national_populist
-				long_name = JAP_party_nishida_long
-				name = JAP_party_nishida
-			}
-			create_country_leader = {
-				name = "北一辉"
-				picture = "gfx/leaders/JAP/Portrait_JAP_Kita_Ikki.png"
-				expire = "1965.1.1"
-				ideology = ikki_kita_thought_subtype
-			}
-			create_country_leader = {
-				name = "西田税"
-				picture = "gfx/leaders/JAP/Portrait_JAP_Nishida_Mitsugi.png"
-				expire = "1965.1.1"
-				ideology = natpop_showa_statism_subtype
-			}
-		}
 	}
 	title = SCBJAP.47.t
 	desc = SCBJAP.47.d
@@ -1851,55 +1819,16 @@ country_event = {
 
 	option = {
 		name = SCBJAP.47.a
-		ai_chance = {
-			base = 50
-		}
-		set_politics = {
-			ruling_party = totalist
-			elections_allowed = no
-		}	
-		load_focus_tree = japan-pan-asianist
-		complete_national_focus = JAPPAN_pure_socialism_has_arrived
-		set_cosmetic_tag = JAP_KITA		
-		remove_all_ministers = yes
-		add_ideas = {
-			JAP_Kita_Ikki_hog_tot
-			JAP_Okawa_Shumei_for_npo
-			JAP_Nishida_Mitsugi_eco_npo
-			JAP_Kingoro_Hashimoto_sec_tot
-		}
+		set_country_flag = SCB_JAP_kitaokawa_path
+		load_focus_tree = SCB_JAP_Kita_Okawa_Nationalists
+		set_cosmetic_tag = JAP_KITA
+		complete_national_focus = JAP_kitaokawa_sixth_demon_king_arrives
 		mark_focus_tree_layout_dirty = yes
 		if = {
 			limit = { has_country_flag = KXX_hirohito_missing }
 			country_event = KXXJAP.153
 		}
 	}
-	option = {
-		name = SCBJAP.47.b
-		ai_chance = {
-			base = 50
-		}
-		set_politics = {
-			ruling_party = national_populist
-			elections_allowed = no
-		}		
-		load_focus_tree = japan-pan-asianist
-		complete_national_focus = JAPPAN_pure_socialism_has_arrived
-		set_cosmetic_tag = JAP_kodoha
-		remove_all_ministers = yes
-		add_ideas = {
-			JAP_Kita_Ikki_hog_tot
-			JAP_Okawa_Shumei_for_npo
-			JAP_Nishida_Mitsugi_eco_npo
-			JAP_Kingoro_Hashimoto_sec_tot
-		}
-		mark_focus_tree_layout_dirty = yes	
-		if = {
-			limit = { has_country_flag = KXX_hirohito_missing }
-			country_event = KXXJAP.153
-		}		
-	}
-
 }
 
 country_event = {
@@ -3412,4 +3341,500 @@ country_event = { # 回执：对方拒签联邦约章
 	is_triggered_only = yes
 
 	option = { name = SCBJAP.243.a }
+}
+
+# ==================== 北一辉—西田税：事件 ====================
+
+country_event = { #第六天魔王之登场
+	id = SCBJAP.300
+	immediate = { log = "[GetDateText]: [Root.GetName]: event SCBJAP.300" }
+	title = SCBJAP.300.t
+	desc = SCBJAP.300.d
+	picture = GFX_event_SCB_report_event_1
+
+	is_triggered_only = yes
+
+	option = {
+		name = SCBJAP.300.a
+		add_political_power = 50
+	}
+}
+
+country_event = { #非保皇派的宣言
+	id = SCBJAP.301
+	immediate = { log = "[GetDateText]: [Root.GetName]: event SCBJAP.301" }
+	title = SCBJAP.301.t
+	desc = SCBJAP.301.d
+	picture = GFX_event_SCB_report_event_2
+
+	is_triggered_only = yes
+
+	option = {
+		name = SCBJAP.301.a
+		add_political_power = 50
+	}
+}
+
+country_event = { #义勇之将校的奋起
+	id = SCBJAP.302
+	immediate = { log = "[GetDateText]: [Root.GetName]: event SCBJAP.302" }
+	title = SCBJAP.302.t
+	desc = SCBJAP.302.d
+	picture = GFX_report_event_JAP_coup
+
+	is_triggered_only = yes
+
+	option = {
+		name = SCBJAP.302.a
+		add_political_power = 25
+		army_experience = 10
+	}
+}
+
+country_event = { #普通选举：决定由谁组阁
+	id = SCBJAP.303
+	immediate = { log = "[GetDateText]: [Root.GetName]: event SCBJAP.303" }
+	title = SCBJAP.303.t
+	desc = SCBJAP.303.d
+	picture = GFX_report_event_JAP_voting
+
+	is_triggered_only = yes
+
+	option = { #小川友三：勤劳博爱人民党
+		name = SCBJAP.303.a
+		ai_chance = {
+			base = 30
+		}
+		set_country_flag = SCB_JAP_ko_elected_ogawa
+		clr_country_flag = SCB_JAP_ko_elected_minami
+		clr_country_flag = SCB_JAP_ko_elected_miyatake
+		clr_country_flag = SCB_JAP_ko_elected_kita
+		remove_ideas = {
+			JAP_koidea_minami_world_federation_lead
+			JAP_koidea_minami_stabilize_livelihood
+			JAP_koidea_minami_inclusiveness
+			JAP_koidea_minami_peace_voice
+			JAP_koidea_minami_end_party_strife
+			JAP_koidea_minami_world_federation_crossroads
+			JAP_koidea_miyatake_rebellion_charm
+			JAP_koidea_miyatake_moderate_alliance
+			JAP_koidea_miyatake_punch_abstainers
+			JAP_koidea_miyatake_town_crier
+			JAP_koidea_miyatake_open_mass_thought
+			JAP_koidea_miyatake_truth_in_humor
+			JAP_koidea_kita_pure_socialism
+			JAP_koidea_compulsory_education
+			JAP_koidea_people_socialism
+			JAP_koidea_public_private_prosperity
+			JAP_koidea_pan_asian_ns_league
+			JAP_koidea_japan_road_to_socialism
+		}
+		add_ideas = JAP_koidea_ogawa_labor_benevolence
+		set_politics = {
+			ruling_party = social_conservative
+			elections_allowed = yes
+		}
+		remove_all_ministers = yes
+		create_country_leader = {
+			name = "小川友三"
+			picture = "gfx/leaders/JAP/Portrait_JAP_Tomozo_Ogawa.png"
+			expire = "1965.1.1"
+			ideology = conservative_populism_subtype
+		}
+		add_popularity = { ideology = social_conservative popularity = 0.05 }
+		add_political_power = 50
+	}
+
+	option = { #南俊夫：自由国际同盟
+		name = SCBJAP.303.b
+		ai_chance = {
+			base = 20
+		}
+		set_country_flag = SCB_JAP_ko_elected_minami
+		clr_country_flag = SCB_JAP_ko_elected_ogawa
+		clr_country_flag = SCB_JAP_ko_elected_miyatake
+		clr_country_flag = SCB_JAP_ko_elected_kita
+		remove_ideas = {
+			JAP_koidea_ogawa_labor_benevolence
+			JAP_koidea_ogawa_fiscal_relief
+			JAP_koidea_ogawa_daily_care
+			JAP_koidea_ogawa_strong_nation
+			JAP_koidea_ogawa_rich_people
+			JAP_koidea_ogawa_make_japan_great_again
+			JAP_koidea_miyatake_rebellion_charm
+			JAP_koidea_miyatake_moderate_alliance
+			JAP_koidea_miyatake_punch_abstainers
+			JAP_koidea_miyatake_town_crier
+			JAP_koidea_miyatake_open_mass_thought
+			JAP_koidea_miyatake_truth_in_humor
+			JAP_koidea_kita_pure_socialism
+			JAP_koidea_compulsory_education
+			JAP_koidea_people_socialism
+			JAP_koidea_public_private_prosperity
+			JAP_koidea_pan_asian_ns_league
+			JAP_koidea_japan_road_to_socialism
+		}
+		add_ideas = JAP_koidea_minami_world_federation_lead
+		set_politics = {
+			ruling_party = market_liberal
+			elections_allowed = yes
+		}
+		remove_all_ministers = yes
+		create_country_leader = {
+			name = "南俊夫"
+			picture = "gfx/leaders/JAP/Portrait_JAP_Minami_Toshio.png"
+			expire = "1965.1.1"
+			ideology = marlib_internationalism_subtype
+		}
+		add_popularity = { ideology = market_liberal popularity = 0.05 }
+		add_political_power = 50
+	}
+
+	option = { #宫武外骨：激进进步党
+		name = SCBJAP.303.c
+		ai_chance = {
+			base = 20
+		}
+		set_country_flag = SCB_JAP_ko_elected_miyatake
+		clr_country_flag = SCB_JAP_ko_elected_ogawa
+		clr_country_flag = SCB_JAP_ko_elected_minami
+		clr_country_flag = SCB_JAP_ko_elected_kita
+		remove_ideas = {
+			JAP_koidea_ogawa_labor_benevolence
+			JAP_koidea_ogawa_fiscal_relief
+			JAP_koidea_ogawa_daily_care
+			JAP_koidea_ogawa_strong_nation
+			JAP_koidea_ogawa_rich_people
+			JAP_koidea_ogawa_make_japan_great_again
+			JAP_koidea_minami_world_federation_lead
+			JAP_koidea_minami_stabilize_livelihood
+			JAP_koidea_minami_inclusiveness
+			JAP_koidea_minami_peace_voice
+			JAP_koidea_minami_end_party_strife
+			JAP_koidea_minami_world_federation_crossroads
+			JAP_koidea_kita_pure_socialism
+			JAP_koidea_compulsory_education
+			JAP_koidea_people_socialism
+			JAP_koidea_public_private_prosperity
+			JAP_koidea_pan_asian_ns_league
+			JAP_koidea_japan_road_to_socialism
+		}
+		add_ideas = JAP_koidea_miyatake_rebellion_charm
+		set_politics = {
+			ruling_party = social_liberal
+			elections_allowed = yes
+		}
+		remove_all_ministers = yes
+		create_country_leader = {
+			name = "宫武外骨"
+			picture = "gfx/leaders/JAP/Portrait_JAP_Miyatake_Gaikotsu.png"
+			expire = "1965.1.1"
+			ideology = soclib_radical_progressivism_subtype
+		}
+		add_popularity = { ideology = social_liberal popularity = 0.05 }
+		add_political_power = 50
+	}
+
+	option = { #北一辉：纯粹社同盟
+		name = SCBJAP.303.e
+		ai_chance = {
+			base = 30
+		}
+		set_country_flag = SCB_JAP_ko_elected_kita
+		clr_country_flag = SCB_JAP_ko_elected_ogawa
+		clr_country_flag = SCB_JAP_ko_elected_minami
+		clr_country_flag = SCB_JAP_ko_elected_miyatake
+		remove_ideas = {
+			JAP_koidea_ogawa_labor_benevolence
+			JAP_koidea_ogawa_fiscal_relief
+			JAP_koidea_ogawa_daily_care
+			JAP_koidea_ogawa_strong_nation
+			JAP_koidea_ogawa_rich_people
+			JAP_koidea_ogawa_make_japan_great_again
+			JAP_koidea_minami_world_federation_lead
+			JAP_koidea_minami_stabilize_livelihood
+			JAP_koidea_minami_inclusiveness
+			JAP_koidea_minami_peace_voice
+			JAP_koidea_minami_end_party_strife
+			JAP_koidea_minami_world_federation_crossroads
+			JAP_koidea_miyatake_rebellion_charm
+			JAP_koidea_miyatake_moderate_alliance
+			JAP_koidea_miyatake_punch_abstainers
+			JAP_koidea_miyatake_town_crier
+			JAP_koidea_miyatake_open_mass_thought
+			JAP_koidea_miyatake_truth_in_humor
+		}
+		add_ideas = JAP_koidea_kita_pure_socialism
+		set_politics = {
+			ruling_party = social_democrat
+			elections_allowed = yes
+		}
+		remove_all_ministers = yes
+		add_popularity = { ideology = social_democrat popularity = 0.05 }
+		add_political_power = 50
+	}
+}
+
+country_event = { #超额资产的充公
+	id = SCBJAP.304
+	immediate = { log = "[GetDateText]: [Root.GetName]: event SCBJAP.304" }
+	title = SCBJAP.304.t
+	desc = SCBJAP.304.d
+	picture = GFX_event_SCB_report_event_1
+
+	is_triggered_only = yes
+
+	option = {
+		name = SCBJAP.304.a
+		add_political_power = 75
+	}
+}
+
+country_event = { #二十年来一点一画无订正
+	id = SCBJAP.305
+	immediate = { log = "[GetDateText]: [Root.GetName]: event SCBJAP.305" }
+	title = SCBJAP.305.t
+	desc = SCBJAP.305.d
+	picture = GFX_report_event_JAP_voting
+
+	is_triggered_only = yes
+
+	option = {
+		name = SCBJAP.305.a
+		remove_idea = JAP_koidea_manifesto
+		add_ideas = JAP_koidea_tm_open_elections_euphoria
+		add_political_power = 50
+		add_stability = 0.05
+		add_popularity = {
+			ideology = social_democrat
+			popularity = 0.03
+		}
+	}
+}
+
+country_event = { #一君万民之维新
+	id = SCBJAP.306
+	immediate = { log = "[GetDateText]: [Root.GetName]: event SCBJAP.306" }
+	title = SCBJAP.306.t
+	desc = SCBJAP.306.d
+	picture = GFX_report_event_JAP_coup
+
+	is_triggered_only = yes
+
+	option = { #极权-北一辉思想
+		name = SCBJAP.306.a
+		ai_chance = {
+			base = 50
+		}
+		remove_idea = JAP_koidea_veterans_councils
+		remove_idea = JAP_koidea_rikko_anjo_adherents
+		set_country_flag = SCB_JAP_kitaokawa_totalist
+		set_politics = {
+			ruling_party = totalist
+			elections_allowed = no
+		}
+		remove_all_ministers = yes
+		set_party_name = {
+			ideology = totalist
+			long_name = "日本国家改造派"
+			name = "改造派"
+		}
+		add_popularity = {
+			ideology = totalist
+			popularity = 0.35
+		}
+		create_country_leader = {
+			name = "北一辉"
+			picture = "gfx/leaders/JAP/Portrait_JAP_Kita_Ikki.png"
+			expire = "1965.1.1"
+			ideology = ikki_kita_thought_subtype
+		}
+		add_political_power = 100
+	}
+
+	option = { #民粹-昭和国家主义
+		name = SCBJAP.306.b
+		ai_chance = {
+			base = 50
+		}
+		remove_idea = JAP_koidea_veterans_councils
+		set_country_flag = SCB_JAP_kitaokawa_natpop
+		set_politics = {
+			ruling_party = national_populist
+			elections_allowed = no
+		}
+		remove_all_ministers = yes
+		set_party_name = {
+			ideology = national_populist
+			long_name = "昭和国家主义国民同盟"
+			name = "昭和国家同盟"
+		}
+		add_popularity = {
+			ideology = national_populist
+			popularity = 0.35
+		}
+		create_country_leader = {
+			name = "西田税"
+			picture = "gfx/leaders/JAP/Portrait_JAP_Nishida_Mitsugi.png"
+			expire = "1965.1.1"
+			ideology = natpop_showa_statism_subtype
+		}
+		add_political_power = 100
+	}
+}
+
+country_event = { #梦幻泡影
+	id = SCBJAP.307
+	immediate = { log = "[GetDateText]: [Root.GetName]: event SCBJAP.307" }
+	title = SCBJAP.307.t
+	desc = SCBJAP.307.d
+	picture = GFX_event_SCB_report_event_2
+
+	is_triggered_only = yes
+
+	option = {
+		name = SCBJAP.307.a
+		add_political_power = 50
+	}
+}
+
+country_event = { #让日本再次伟大！
+	id = SCBJAP.310
+	immediate = { log = "[GetDateText]: [Root.GetName]: event SCBJAP.310" }
+	title = SCBJAP.310.t
+	desc = SCBJAP.310.d
+	picture = GFX_report_event_JAP_announcement
+
+	is_triggered_only = yes
+
+	option = {
+		name = SCBJAP.310.a
+		add_political_power = 75
+		add_stability = 0.03
+		add_popularity = {
+			ideology = social_conservative
+			popularity = 0.03
+		}
+	}
+}
+
+country_event = { #站在通往世界联邦的十字路口
+	id = SCBJAP.311
+	immediate = { log = "[GetDateText]: [Root.GetName]: event SCBJAP.311" }
+	title = SCBJAP.311.t
+	desc = SCBJAP.311.d
+	picture = GFX_report_event_JAP_announcement
+
+	is_triggered_only = yes
+
+	option = { #倡议世界联邦宪章
+		name = SCBJAP.311.a
+		ai_chance = {
+			base = 50
+		}
+		set_country_flag = SCB_JAP_ko_world_federation_ready
+		add_political_power = 50
+		add_stability = 0.05
+	}
+
+	option = { #保持行动自由
+		name = SCBJAP.311.b
+		ai_chance = {
+			base = 50
+		}
+		set_country_flag = SCB_JAP_ko_world_federation_refused
+		add_political_power = 75
+		add_war_support = 0.05
+	}
+}
+
+country_event = { #滑稽之中见真章
+	id = SCBJAP.312
+	immediate = { log = "[GetDateText]: [Root.GetName]: event SCBJAP.312" }
+	title = SCBJAP.312.t
+	desc = SCBJAP.312.d
+	picture = GFX_event_SCB_report_event_2
+
+	is_triggered_only = yes
+
+	option = {
+		name = SCBJAP.312.a
+		add_political_power = 75
+		add_stability = 0.03
+		add_popularity = {
+			ideology = social_liberal
+			popularity = 0.03
+		}
+	}
+}
+
+country_event = { #日本通向社会主义之路
+	id = SCBJAP.313
+	immediate = { log = "[GetDateText]: [Root.GetName]: event SCBJAP.313" }
+	title = SCBJAP.313.t
+	desc = SCBJAP.313.d
+	picture = GFX_event_SCB_report_event_1
+
+	is_triggered_only = yes
+
+	option = {
+		name = SCBJAP.313.a
+		add_political_power = 75
+		add_stability = 0.05
+		add_popularity = {
+			ideology = social_democrat
+			popularity = 0.03
+		}
+	}
+}
+
+country_event = { #遵从反抗西方帝国之天意
+	id = SCBJAP.314
+	immediate = { log = "[GetDateText]: [Root.GetName]: event SCBJAP.314" }
+	title = SCBJAP.314.t
+	desc = SCBJAP.314.d
+	picture = GFX_report_event_JAP_announcement
+
+	is_triggered_only = yes
+
+	option = {
+		name = SCBJAP.314.a
+		add_political_power = 50
+		add_war_support = 0.05
+	}
+}
+
+country_event = { #世界联邦谈判的回音
+	id = SCBJAP.315
+	immediate = { log = "[GetDateText]: [Root.GetName]: event SCBJAP.315" }
+	title = SCBJAP.315.t
+	desc = SCBJAP.315.d
+	picture = GFX_report_event_JAP_announcement
+
+	is_triggered_only = yes
+
+	option = { #在宪章上签字
+		name = SCBJAP.315.a
+		ai_chance = {
+			base = 50
+		}
+		remove_idea = JAP_koidea_heaven_against_western_empires
+		set_country_flag = SCB_JAP_ko_world_federation_signed
+		add_political_power = 50
+		add_stability = 0.05
+		add_popularity = {
+			ideology = market_liberal
+			popularity = 0.03
+		}
+	}
+
+	option = { #拒绝签字，保留主权
+		name = SCBJAP.315.b
+		ai_chance = {
+			base = 50
+		}
+		set_country_flag = SCB_JAP_ko_world_federation_rejected
+		add_political_power = 75
+		add_war_support = 0.05
+	}
 }

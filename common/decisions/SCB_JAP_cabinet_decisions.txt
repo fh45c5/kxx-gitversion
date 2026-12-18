@@ -1842,3 +1842,450 @@ JAP_military_cabinet = {
 	}
 
 }
+
+# ==================== 皇道派：极端保皇主义与国民社会主义的派系斗争 ====================
+JAP_Kodo_Faction_Struggle = {
+
+	JAP_kodo_ns_spread_outline = {
+		icon = GFX_decision_generic_propaganda
+		allowed = { always = yes }
+		available = {
+			has_country_flag = SCB_JAP_kitaokawa_started
+			NOT = { has_country_flag = SCB_JAP_kitaokawa_branch_resolved }
+		}
+		cost = 35
+		fire_only_once = no
+		days_re_enable = 14
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 50
+				has_political_power > 150
+			}
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision JAP_kodo_ns_spread_outline"
+			add_power_balance_value = {
+				id = JAP_Kodo_Faction_balance
+				value = -0.1
+			}
+		}
+	}
+
+	JAP_kodo_ns_tenant_league = {
+		icon = GFX_decision_generic_civil_support
+		allowed = { always = yes }
+		available = {
+			has_country_flag = SCB_JAP_kitaokawa_started
+			NOT = { has_country_flag = SCB_JAP_kitaokawa_branch_resolved }
+		}
+		cost = 35
+		fire_only_once = no
+		days_re_enable = 14
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 40
+				has_political_power > 150
+			}
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision JAP_kodo_ns_tenant_league"
+			add_power_balance_value = {
+				id = JAP_Kodo_Faction_balance
+				value = -0.12
+			}
+		}
+	}
+
+	JAP_kodo_royal_court_lectures = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { always = yes }
+		available = {
+			has_country_flag = SCB_JAP_kitaokawa_started
+			NOT = { has_country_flag = SCB_JAP_kitaokawa_branch_resolved }
+		}
+		cost = 35
+		fire_only_once = no
+		days_re_enable = 14
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 50
+				has_political_power > 150
+			}
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision JAP_kodo_royal_court_lectures"
+			add_power_balance_value = {
+				id = JAP_Kodo_Faction_balance
+				value = 0.1
+			}
+		}
+	}
+
+	JAP_kodo_royal_officers_petition = {
+		icon = GFX_decision_generic_flags
+		allowed = { always = yes }
+		available = {
+			has_country_flag = SCB_JAP_kitaokawa_started
+			NOT = { has_country_flag = SCB_JAP_kitaokawa_branch_resolved }
+		}
+		cost = 35
+		fire_only_once = no
+		days_re_enable = 14
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 40
+				has_political_power > 150
+			}
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision JAP_kodo_royal_officers_petition"
+			add_power_balance_value = {
+				id = JAP_Kodo_Faction_balance
+				value = 0.12
+			}
+		}
+	}
+}
+
+# ==================== 北一辉—西田税：内阁决议 ====================
+JAP_KitaOkawa_Cabinet = {
+
+	JAP_ko_manifesto_circulation = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { always = yes }
+		available = {
+			has_completed_focus = JAP_kitaokawa_sixth_demon_king_arrives
+			has_idea = JAP_koidea_manifesto
+			NOT = { has_country_flag = SCB_JAP_kitaokawa_democratized }
+		}
+		cost = 25
+		days_remove = 90
+		fire_only_once = no
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				has_political_power < 60
+				factor = 0
+			}
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision JAP_ko_manifesto_circulation"
+			add_ideas = JAP_koidea_tm_manifesto_circulation
+		}
+	}
+
+	JAP_ko_lecture_tour = {
+		icon = GFX_decision_generic_political_rally
+		allowed = { always = yes }
+		available = {
+			OR = {
+				has_idea = JAP_koidea_anti_emperor_superstition
+				has_idea = JAP_koidea_abolish_evil_laws
+				has_idea = JAP_koidea_slay_traitors
+			}
+		}
+		cost = 50
+		days_remove = 120
+		fire_only_once = no
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				has_political_power < 60
+				factor = 0
+			}
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision JAP_ko_lecture_tour"
+			add_ideas = JAP_koidea_tm_lecture_tour
+		}
+	}
+
+	JAP_ko_tenant_league = {
+		icon = GFX_decision_generic_civil_support
+		allowed = { always = yes }
+		available = {
+			has_completed_focus = JAP_kitaokawa_support_workers_tenants
+			has_idea = JAP_koidea_support_workers_tenants
+		}
+		cost = 35
+		days_remove = 90
+		fire_only_once = no
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				has_political_power < 60
+				factor = 0
+			}
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision JAP_ko_tenant_league"
+			add_ideas = JAP_koidea_tm_tenant_league
+		}
+	}
+
+	JAP_ko_workers_welfare_act = {
+		icon = GFX_decision_generic_socialism
+		allowed = { always = yes }
+		available = {
+			OR = {
+				has_completed_focus = JAP_kitaokawa_equal_national_civil_rights
+				has_completed_focus = JAP_kitaokawa_support_workers_tenants
+			}
+			has_idea = JAP_koidea_support_workers_tenants
+		}
+		cost = 50
+		days_remove = 180
+		fire_only_once = no
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				has_political_power < 70
+				factor = 0
+			}
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision JAP_ko_workers_welfare_act"
+			add_ideas = JAP_koidea_tm_workers_welfare
+		}
+	}
+
+	JAP_ko_veterans_council_mobilization = {
+		icon = GFX_decision_generic_militia
+		allowed = { always = yes }
+		available = {
+			has_completed_focus = JAP_kitaokawa_empower_veterans_councils
+			has_idea = JAP_koidea_veterans_councils
+		}
+		cost = 50
+		days_remove = 120
+		fire_only_once = no
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				has_political_power < 70
+				factor = 0
+			}
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision JAP_ko_veterans_council_mobilization"
+			add_ideas = JAP_koidea_tm_veterans_mobilization
+		}
+	}
+
+	JAP_ko_confiscate_zaibatsu = {
+		icon = GFX_decision_generic_money
+		allowed = { always = yes }
+		available = {
+			OR = {
+				has_idea = JAP_koidea_return_excess_property
+				has_idea = JAP_koidea_destroy_tenpo_clique
+			}
+			NOT = { has_country_flag = SCB_JAP_ko_confiscation_done }
+		}
+		cost = 75
+		days_remove = 45
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 15
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision JAP_ko_confiscate_zaibatsu"
+			add_political_power = 50
+			add_stability = -0.02
+			add_ideas = JAP_koidea_tm_confiscation_revenue
+		}
+		remove_effect = {
+			set_country_flag = SCB_JAP_ko_confiscation_done
+			country_event = {
+				id = SCBJAP.304
+			}
+		}
+	}
+
+	JAP_ko_negotiate_world_federation = {
+		icon = GFX_decision_generic_agreement
+		allowed = { always = yes }
+		available = {
+			has_country_flag = SCB_JAP_ko_world_federation_ready
+			has_idea = JAP_koidea_minami_world_federation_crossroads
+			NOT = { has_country_flag = SCB_JAP_ko_world_federation_done }
+		}
+		cost = 100
+		days_remove = 21
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 20
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision JAP_ko_negotiate_world_federation"
+			add_political_power = -50
+		}
+		remove_effect = {
+			set_country_flag = SCB_JAP_ko_world_federation_done
+			country_event = {
+				id = SCBJAP.315
+			}
+		}
+	}
+}
+
+# ==================== 北一辉—西田税：民主化后的选举与选战 ====================
+JAP_KitaOkawa_Election = {
+
+	JAP_ko_open_elections = {
+		icon = GFX_decision_generic_ballot_box
+		allowed = { always = yes }
+		available = {
+			has_completed_focus = JAP_kitaokawa_twenty_years_no_correction
+			has_idea = JAP_koidea_twenty_years_no_correction
+			NOT = { has_country_flag = SCB_JAP_ko_open_elections_done }
+		}
+		cost = 50
+		days_remove = 30
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision JAP_ko_open_elections"
+		}
+		remove_effect = {
+			set_country_flag = SCB_JAP_ko_open_elections_done
+			country_event = {
+				id = SCBJAP.303
+			}
+		}
+	}
+
+	JAP_ko_hold_general_election = {
+		icon = GFX_decision_generic_ballot_box
+		allowed = { always = yes }
+		available = {
+			has_country_flag = SCB_JAP_ko_open_elections_done
+			has_idea = JAP_koidea_universal_suffrage_system
+		}
+		cost = 50
+		days_remove = 30
+		fire_only_once = no
+		days_re_enable = 1460
+		ai_will_do = {
+			factor = 30
+			modifier = {
+				has_country_flag = SCB_JAP_ko_world_federation_signed
+				factor = 0
+			}
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision JAP_ko_hold_general_election"
+		}
+		remove_effect = {
+			country_event = {
+				id = SCBJAP.303
+			}
+		}
+	}
+
+	JAP_ko_campaign_ogawa = {
+		icon = GFX_decision_generic_bread
+		allowed = { always = yes }
+		available = {
+			has_country_flag = SCB_JAP_kitaokawa_democratized
+		}
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 30
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 10
+				has_political_power > 150
+			}
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision JAP_ko_campaign_ogawa"
+			add_popularity = {
+				ideology = social_conservative
+				popularity = 0.03
+			}
+		}
+	}
+
+	JAP_ko_campaign_minami = {
+		icon = GFX_decision_generic_agreement
+		allowed = { always = yes }
+		available = {
+			has_country_flag = SCB_JAP_kitaokawa_democratized
+		}
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 30
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 10
+				has_political_power > 150
+			}
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision JAP_ko_campaign_minami"
+			add_popularity = {
+				ideology = market_liberal
+				popularity = 0.03
+			}
+		}
+	}
+
+	JAP_ko_campaign_miyatake = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { always = yes }
+		available = {
+			has_country_flag = SCB_JAP_kitaokawa_democratized
+		}
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 30
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 10
+				has_political_power > 150
+			}
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision JAP_ko_campaign_miyatake"
+			add_popularity = {
+				ideology = social_liberal
+				popularity = 0.03
+			}
+		}
+	}
+
+	JAP_ko_campaign_kita = {
+		icon = GFX_decision_generic_political_rally
+		allowed = { always = yes }
+		available = {
+			has_country_flag = SCB_JAP_kitaokawa_democratized
+		}
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 30
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 10
+				has_political_power > 150
+			}
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision JAP_ko_campaign_kita"
+			add_popularity = {
+				ideology = social_democrat
+				popularity = 0.03
+			}
+		}
+	}
+}
