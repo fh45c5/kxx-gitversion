@@ -3400,7 +3400,7 @@ country_event = { #普通选举：决定由谁组阁
 
 	is_triggered_only = yes
 
-	option = { #小川友三：勤劳博爱人民党
+	option = { #小川友三
 		name = SCBJAP.303.a
 		ai_chance = {
 			base = 30
@@ -3445,7 +3445,7 @@ country_event = { #普通选举：决定由谁组阁
 		add_political_power = 50
 	}
 
-	option = { #南俊夫：自由国际同盟
+	option = { #南俊夫
 		name = SCBJAP.303.b
 		ai_chance = {
 			base = 20
@@ -3490,7 +3490,7 @@ country_event = { #普通选举：决定由谁组阁
 		add_political_power = 50
 	}
 
-	option = { #宫武外骨：激进进步党
+	option = { #宫武外骨
 		name = SCBJAP.303.c
 		ai_chance = {
 			base = 20
@@ -3535,7 +3535,7 @@ country_event = { #普通选举：决定由谁组阁
 		add_political_power = 50
 	}
 
-	option = { #北一辉：纯粹社同盟
+	option = { #北一辉
 		name = SCBJAP.303.e
 		ai_chance = {
 			base = 30
@@ -3602,12 +3602,72 @@ country_event = { #二十年来一点一画无订正
 	option = {
 		name = SCBJAP.305.a
 		remove_idea = JAP_koidea_manifesto
-		add_ideas = JAP_koidea_tm_open_elections_euphoria
+		add_ideas = JAP_koidea_open_elections_held
+		set_country_flag = SCB_JAP_ko_open_elections_done
+		set_country_flag = SCB_JAP_kitaokawa_branch_resolved
+		set_country_flag = SCB_JAP_kitaokawa_democratized
+		set_politics = {
+			ruling_party = social_democrat
+			elections_allowed = yes
+		}
+		remove_all_ministers = yes
+		add_popularity = { ideology = social_democrat popularity = 0.35 }
+		add_popularity = { ideology = social_liberal popularity = 0.2 }
+		add_popularity = { ideology = market_liberal popularity = 0.2 }
+		add_popularity = { ideology = social_conservative popularity = 0.25 }
+		create_country_leader = {
+			name = "北一辉"
+			picture = "gfx/leaders/JAP/Portrait_JAP_Kita_Ikki.png"
+			expire = "1965.1.1"
+			ideology = junsei_socialism_subtype
+		}
+		create_country_leader = {
+			name = "小川友三"
+			picture = "gfx/leaders/JAP/Portrait_JAP_Tomozo_Ogawa.png"
+			expire = "1965.1.1"
+			ideology = conservative_populism_subtype
+		}
+		create_country_leader = {
+			name = "南俊夫"
+			picture = "gfx/leaders/JAP/Portrait_JAP_Minami_Toshio.png"
+			expire = "1965.1.1"
+			ideology = marlib_internationalism_subtype
+		}
+		create_country_leader = {
+			name = "宫武外骨"
+			picture = "gfx/leaders/JAP/Portrait_JAP_Miyatake_Gaikotsu.png"
+			expire = "1965.1.1"
+			ideology = soclib_radical_progressivism_subtype
+		}
+		set_party_name = {
+			ideology = social_democrat
+			long_name = "国民日本党"
+			name = "国民日本党"
+		}
+		set_party_name = {
+			ideology = social_liberal
+			long_name = "政界廓清落选期成同盟"
+			name = "政界廓清落选期成同盟"
+		}
+		set_party_name = {
+			ideology = market_liberal
+			long_name = "世界联邦日本政治联盟"
+			name = "世界联邦日本政治联盟"
+		}
+		set_party_name = {
+			ideology = social_conservative
+			long_name = "勤劳博爱人民党"
+			name = "人民党"
+		}
 		add_political_power = 50
 		add_stability = 0.05
 		add_popularity = {
 			ideology = social_democrat
 			popularity = 0.03
+		}
+		country_event = {
+			id = SCBJAP.303
+			days = 15
 		}
 	}
 }
@@ -3628,6 +3688,7 @@ country_event = { #一君万民之维新
 		}
 		remove_idea = JAP_koidea_veterans_councils
 		remove_idea = JAP_koidea_rikko_anjo_adherents
+		add_ideas = JAP_koidea_kita_totalist_thought
 		set_country_flag = SCB_JAP_kitaokawa_totalist
 		set_politics = {
 			ruling_party = totalist
@@ -3658,6 +3719,7 @@ country_event = { #一君万民之维新
 			base = 50
 		}
 		remove_idea = JAP_koidea_veterans_councils
+		add_ideas = JAP_koidea_showa_statism
 		set_country_flag = SCB_JAP_kitaokawa_natpop
 		set_politics = {
 			ruling_party = national_populist
@@ -3797,10 +3859,39 @@ country_event = { #遵从反抗西方帝国之天意
 
 	is_triggered_only = yes
 
-	option = {
+	option = { #谋求亚洲核心：向控制北平的势力递出约章，解锁亚细亚革命改造联盟决议
 		name = SCBJAP.314.a
-		add_political_power = 50
+		ai_chance = {
+			base = 30
+		}
+		custom_effect_tooltip = SCB_JAP_ko_asia_union_decision_unlock
+		set_country_flag = SCB_JAP_ko_asia_union_claimed
+		add_political_power = 25
 		add_war_support = 0.05
+		# 向控制北平的势力递出第一份约章（本国已控制北平或正与其交战时不再递）
+		if = {
+			limit = {
+				608 = { NOT = { is_controlled_by = ROOT } }
+				NOT = { 608 = { controller = { has_war_with = ROOT } } }
+			}
+			608 = {
+				controller = {
+					set_country_flag = SCB_JAP_ko_beiping_invitation
+					country_event = { id = SCBJAP.316 }
+				}
+			}
+		}
+	}
+
+	option = { #不谋求亚洲核心
+		name = SCBJAP.314.b
+		ai_chance = {
+			base = 70
+		}
+		set_country_flag = SCB_JAP_ko_asia_union_declined
+		add_political_power = 75
+		add_stability = 0.05
+		add_war_support = 0.03
 	}
 }
 
@@ -3826,6 +3917,11 @@ country_event = { #世界联邦谈判的回音
 			ideology = market_liberal
 			popularity = 0.03
 		}
+		set_cosmetic_tag = JAP_World_Gov
+		country_event = {
+			id = SCBJAP.319
+			days = 7
+		}
 	}
 
 	option = { #拒绝签字，保留主权
@@ -3836,5 +3932,143 @@ country_event = { #世界联邦谈判的回音
 		set_country_flag = SCB_JAP_ko_world_federation_rejected
 		add_political_power = 75
 		add_war_support = 0.05
+	}
+}
+
+country_event = { #亚细亚革命改造联盟的邀请
+	id = SCBJAP.316
+	immediate = { log = "[GetDateText]: [Root.GetName]: event SCBJAP.316" }
+	title = SCBJAP.316.t
+	desc = SCBJAP.316.d
+	picture = GFX_report_event_JAP_announcement
+
+	is_triggered_only = yes
+
+	option = { # 接受合并
+		name = SCBJAP.316.a
+		# 先给东京回执，此时对方尚在，[From.GetName] 才取得到名字
+		JAP = { country_event = { id = SCBJAP.317 } }
+		JAP = { set_country_flag = SCB_JAP_ko_asia_union_has_members }
+		clr_country_flag = SCB_JAP_ko_beiping_invitation
+		ai_chance = {
+			base = 30
+			modifier = { # 傀儡照办
+				add = 300
+				is_puppet_of = JAP
+			}
+			modifier = { # 关系尚可
+				add = 25
+				has_opinion = { target = JAP value > 50 }
+			}
+			modifier = { # 已在同一阵营内，合并只是换个名分
+				add = 20
+				is_in_faction_with = JAP
+			}
+			modifier = { # 日本的体量本身就是理由
+				add = 15
+				JAP = { num_of_factories > 60 }
+			}
+		}
+		# 合并前先按其核心/宣称清单落core，否则annex后原tag不存在便无从遍历
+		every_state = {
+			limit = { is_core_of = ROOT }
+			add_core_of = JAP
+		}
+		every_state = {
+			limit = { is_claimed_by = ROOT }
+			add_claim_by = JAP
+		}
+		leave_faction = yes
+		JAP = { annex_country = { target = ROOT } }
+		if = {
+			limit = { is_ai = no }
+			JAP = { change_tag_from = ROOT }
+		}
+	}
+
+	option = { # 婉拒
+		name = SCBJAP.316.b
+		# 先给东京回执，此时对方尚在，[From.GetName] 才取得到名字
+		JAP = { country_event = { id = SCBJAP.318 } }
+		ai_chance = {
+			base = 70
+			modifier = {
+				factor = 0
+				is_puppet_of = JAP
+			}
+		}
+		# 拒了就是拒了，不再重复递约章
+		set_country_flag = SCB_JAP_ko_asia_union_refused
+		# 北平的约章被拒：东京由此拿到出兵的由头
+		if = {
+			limit = { has_country_flag = SCB_JAP_ko_beiping_invitation }
+			clr_country_flag = SCB_JAP_ko_beiping_invitation
+			JAP = { create_wargoal = { type = annex_everything target = ROOT } }
+		}
+	}
+}
+
+country_event = { # 回执：对方签署改造联盟约章
+	id = SCBJAP.317
+	immediate = { log = "[GetDateText]: [Root.GetName]: event SCBJAP.317 joined by [From.GetName]" }
+	title = SCBJAP.317.t
+	desc = SCBJAP.317.d
+	picture = GFX_report_event_JAP_announcement
+
+	is_triggered_only = yes
+
+	option = { name = SCBJAP.317.a }
+}
+
+country_event = { # 回执：对方拒绝改造联盟约章
+	id = SCBJAP.318
+	immediate = { log = "[GetDateText]: [Root.GetName]: event SCBJAP.318 declined by [From.GetName]" }
+	title = SCBJAP.318.t
+	desc = SCBJAP.318.d
+	picture = GFX_report_event_JAP_announcement
+
+	is_triggered_only = yes
+
+	option = { name = SCBJAP.318.a }
+}
+
+
+country_event = { #世界联邦的二重前途
+	id = SCBJAP.319
+	immediate = { log = "[GetDateText]: [Root.GetName]: event SCBJAP.319" }
+	title = SCBJAP.319.t
+	desc = SCBJAP.319.d
+	picture = GFX_report_event_JAP_announcement
+
+	is_triggered_only = yes
+
+	option = { #组建世界联邦阵营
+		name = SCBJAP.319.a
+		ai_chance = {
+			base = 100
+		}
+		if = {
+			limit = { is_faction_leader = yes }
+			set_faction_name = SCB_JAP_ko_world_federation_faction
+		}
+		else = {
+			if = {
+				limit = { is_in_faction = yes }
+				leave_faction = yes
+			}
+			create_faction_from_template = {
+				template = faction_template_generic
+				name = SCB_JAP_ko_world_federation_faction
+				icon = GFX_faction_united_nations
+			}
+		}
+	}
+
+	option = { #宣布世界联邦为普遍国家：全球核心
+		name = SCBJAP.319.b
+		ai_chance = {
+			base = 0
+		}
+		every_state = { add_core_of = ROOT }
 	}
 }
