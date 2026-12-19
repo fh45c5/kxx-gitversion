@@ -3412,7 +3412,10 @@ country_event = { #义勇之将校的奋起
 
 country_event = { #普通选举：决定由谁组阁
 	id = SCBJAP.303
-	immediate = { log = "[GetDateText]: [Root.GetName]: event SCBJAP.303" }
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event SCBJAP.303"
+		clr_country_flag = SCB_JAP_ko_election_pending
+	}
 	title = SCBJAP.303.t
 	desc = SCBJAP.303.d
 	picture = GFX_report_event_JAP_voting
@@ -3509,6 +3512,12 @@ country_event = { #普通选举：决定由谁组阁
 			elections_allowed = yes
 		}
 		remove_all_ministers = yes
+		create_country_leader = {
+			name = "北一辉"
+			picture = "gfx/leaders/JAP/Portrait_JAP_Kita_Ikki.png"
+			expire = "1965.1.1"
+			ideology = junsei_socialism_subtype
+		}
 		add_popularity = { ideology = social_democrat popularity = 0.05 }
 		add_political_power = 50
 	}
@@ -3543,6 +3552,7 @@ country_event = { #二十年来一点一画无订正
 		remove_idea = JAP_koidea_manifesto
 		add_ideas = JAP_koidea_open_elections_held
 		set_country_flag = SCB_JAP_ko_open_elections_done
+		set_country_flag = SCB_JAP_ko_election_pending
 		set_country_flag = SCB_JAP_kitaokawa_branch_resolved
 		set_country_flag = SCB_JAP_kitaokawa_democratized
 		set_politics = {
@@ -3731,17 +3741,17 @@ country_event = { #站在通往世界联邦的十字路口
 	option = { #倡议世界联邦宪章
 		name = SCBJAP.311.a
 		ai_chance = {
-			base = 50
+			base = 100
 		}
-		set_country_flag = SCB_JAP_ko_world_federation_ready
 		add_political_power = 50
 		add_stability = 0.05
+		country_event = { id = SCBJAP.315 }
 	}
 
 	option = { #保持行动自由
 		name = SCBJAP.311.b
 		ai_chance = {
-			base = 50
+			base = 0
 		}
 		set_country_flag = SCB_JAP_ko_world_federation_refused
 		add_political_power = 75
@@ -3801,7 +3811,7 @@ country_event = { #遵从反抗西方帝国之天意
 	option = { #谋求亚洲核心：向控制北平的势力递出约章，解锁亚细亚革命改造联盟决议
 		name = SCBJAP.314.a
 		ai_chance = {
-			base = 30
+			base = 70
 		}
 		custom_effect_tooltip = SCB_JAP_ko_asia_union_decision_unlock
 		set_country_flag = SCB_JAP_ko_asia_union_claimed
@@ -3825,7 +3835,7 @@ country_event = { #遵从反抗西方帝国之天意
 	option = { #不谋求亚洲核心
 		name = SCBJAP.314.b
 		ai_chance = {
-			base = 70
+			base = 30
 		}
 		set_country_flag = SCB_JAP_ko_asia_union_declined
 		add_political_power = 75
@@ -3850,13 +3860,17 @@ country_event = { #世界联邦谈判的回音
 		}
 		remove_idea = JAP_koidea_heaven_against_western_empires
 		set_country_flag = SCB_JAP_ko_world_federation_signed
+		if = {
+			limit = { has_country_flag = SCB_JAP_ko_asia_union_claimed }
+			clr_country_flag = SCB_JAP_ko_asia_union_claimed
+			set_country_flag = SCB_JAP_ko_asia_union_declined
+		}
 		add_political_power = 50
 		add_stability = 0.05
 		add_popularity = {
 			ideology = market_liberal
 			popularity = 0.03
 		}
-		set_cosmetic_tag = JAP_World_Gov
 		country_event = {
 			id = SCBJAP.319
 			days = 7
@@ -3974,7 +3988,10 @@ country_event = { # 回执：对方拒绝改造联盟约章
 
 country_event = { #世界联邦的二重前途
 	id = SCBJAP.319
-	immediate = { log = "[GetDateText]: [Root.GetName]: event SCBJAP.319" }
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event SCBJAP.319"
+		set_cosmetic_tag = JAP_World_Gov
+	}
 	title = SCBJAP.319.t
 	desc = SCBJAP.319.d
 	picture = GFX_report_event_JAP_announcement

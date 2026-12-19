@@ -2105,66 +2105,6 @@ JAP_KitaOkawa_Cabinet = {
 			}
 		}
 	}
-
-	JAP_ko_negotiate_world_federation = {
-		icon = GFX_decision_generic_agreement
-		allowed = { always = yes }
-		available = {
-			has_country_flag = SCB_JAP_ko_world_federation_ready
-			has_idea = JAP_koidea_minami_world_federation_crossroads
-			NOT = { has_country_flag = SCB_JAP_ko_world_federation_done }
-		}
-		cost = 100
-		days_remove = 21
-		fire_only_once = yes
-		ai_will_do = {
-			factor = 20
-		}
-		complete_effect = {
-			log = "[GetDateText]: [Root.GetName]: Decision JAP_ko_negotiate_world_federation"
-			add_political_power = -50
-		}
-		remove_effect = {
-			set_country_flag = SCB_JAP_ko_world_federation_done
-			country_event = {
-				id = SCBJAP.315
-			}
-		}
-	}
-}
-
-# ==================== 北一辉—西田税：民主化后的选举与选战 ====================
-JAP_KitaOkawa_Election = {
-
-	JAP_ko_hold_general_election = {
-		icon = GFX_decision_generic_ballot_box
-		allowed = { always = yes }
-		available = {
-			has_country_flag = SCB_JAP_ko_open_elections_done
-			has_idea = JAP_koidea_universal_suffrage_system
-		}
-		cost = 50
-		days_remove = 30
-		fire_only_once = no
-		days_re_enable = 1460
-		ai_will_do = {
-			factor = 30
-			modifier = {
-				has_country_flag = SCB_JAP_ko_world_federation_signed
-				factor = 0
-			}
-		}
-		complete_effect = {
-			log = "[GetDateText]: [Root.GetName]: Decision JAP_ko_hold_general_election"
-			add_ideas = JAP_koidea_open_elections_held
-		}
-		remove_effect = {
-			country_event = {
-				id = SCBJAP.303
-			}
-		}
-	}
-
 }
 
 # ==================== 北一辉—西田税：亚细亚革命改造联盟 ====================
@@ -2178,6 +2118,7 @@ JAP_KitaOkawa_Asia = {
 		visible = {
 			has_country_flag = SCB_JAP_ko_asia_union_claimed
 			NOT = { has_country_flag = SCB_JAP_ko_asia_union_founded }
+			NOT = { has_country_flag = SCB_JAP_ko_world_federation_signed }
 		}
 
 		available = {
@@ -2439,6 +2380,7 @@ JAP_KitaOkawa_Asia = {
 
 		visible = {
 			has_country_flag = SCB_JAP_ko_asia_union_claimed
+			NOT = { has_country_flag = SCB_JAP_ko_world_federation_signed }
 		}
 
 		available = { has_political_power > 24 }
