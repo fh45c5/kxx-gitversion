@@ -4029,3 +4029,194 @@ country_event = { #世界联邦的二重前途
 		every_state = { add_core_of = ROOT }
 	}
 }
+
+###################################
+# 大川周明住院与继承人交接过渡事件 #
+###################################
+
+country_event = { #大川周明入院与出院评估
+	id = SCBJAP.350
+	immediate = { log = "[GetDateText]: [Root.GetName]: event SCBJAP.350" }
+	title = SCBJAP.350.t
+	desc = SCBJAP.350.d
+	# picture = GFX_event_JAP_okawa_matsuzawa # 预留专属事件图注册位
+
+	is_triggered_only = yes
+
+	option = { #正常让大川出院
+		name = SCBJAP.350.a
+		ai_chance = {
+			base = 35
+		}
+		set_country_flag = JAP_okawa_discharged_normally
+		add_stability = 0.03
+		add_political_power = 25
+	}
+
+	option = { #把他当作精神病继续收治
+		name = SCBJAP.350.b
+		ai_chance = {
+			base = 65
+		}
+		set_country_flag = JAP_okawa_declared_insane
+		add_stability = -0.02
+		hidden_effect = {
+			country_event = {
+				id = SCBJAP.351
+				days = 7
+			}
+		}
+	}
+}
+
+country_event = { #精神病后续：大川被强行塞回松泽病院
+	id = SCBJAP.351
+	immediate = { log = "[GetDateText]: [Root.GetName]: event SCBJAP.351" }
+	title = SCBJAP.351.t
+	desc = SCBJAP.351.d
+	# picture = GFX_event_JAP_okawa_returned_to_hospital # 预留专属事件图注册位
+
+	is_triggered_only = yes
+
+	option = { #把大川塞回医院，准备另选继承人
+		name = SCBJAP.351.a
+		ai_chance = {
+			base = 100
+		}
+		set_country_flag = JAP_okawa_locked_up_again
+		if = {
+			limit = { has_idea = JAP_Okawa_Shumei_hog_npo }
+			remove_ideas = JAP_Okawa_Shumei_hog_npo
+		}
+		if = {
+			limit = { has_idea = JAP_Okawa_Shumei_hog_tot }
+			remove_ideas = JAP_Okawa_Shumei_hog_tot
+		}
+		add_stability = -0.05
+		add_political_power = -50
+		hidden_effect = {
+			country_event = {
+				id = SCBJAP.352
+				days = 5
+			}
+		}
+	}
+}
+
+country_event = { #疯王的王座：从三位继承人中选出一人
+	id = SCBJAP.352
+	immediate = { log = "[GetDateText]: [Root.GetName]: event SCBJAP.352" }
+	title = SCBJAP.352.t
+	desc = SCBJAP.352.d
+	# picture = GFX_event_JAP_okawa_successors # 预留专属事件图注册位
+
+	is_triggered_only = yes
+
+	option = { #何盛三（totalist / tot_nova_esperantism_subtype）
+		name = SCBJAP.352.a
+		ai_chance = {
+			base = 34
+		}
+		set_country_flag = JAP_okawa_successor_ga_morizo
+		create_country_leader = {
+			name = "何盛三"
+			picture = "gfx/leaders/JAP/Portrait_JAP_Ga_Morizo.png"
+			expire = "1965.1.1"
+			ideology = tot_nova_esperantism_subtype
+		}
+		set_party_name = {
+			ideology = totalist
+			long_name = JAP_party_kyokutokai_long
+			name = JAP_party_kyokutokai
+		}
+		hidden_effect = {
+			set_politics = {
+				ruling_party = totalist
+				elections_allowed = no
+			}
+			add_popularity = {
+				ideology = totalist
+				popularity = 0.05
+			}
+			if = {
+				limit = {
+					has_focus_tree = SCB_JAP_Okawa_Successors
+					NOT = { has_completed_focus = JAP_okawa_mad_kings_throne }
+				}
+				complete_national_focus = JAP_okawa_mad_kings_throne
+			}
+		}
+	}
+
+	option = { #嶋野三郎（national_populist / natpop_eurasian_kyofukushugi_subtype）
+		name = SCBJAP.352.b
+		ai_chance = {
+			base = 33
+		}
+		set_country_flag = JAP_okawa_successor_shimano_saburo
+		create_country_leader = {
+			name = "嶋野三郎"
+			picture = "gfx/leaders/JAP/Portrait_JAP_Shimano_Saburo.png"
+			expire = "1965.1.1"
+			ideology = natpop_eurasian_kyofukushugi_subtype
+		}
+		set_party_name = {
+			ideology = national_populist
+			long_name = JAP_party_kyofukukai_long
+			name = JAP_party_kyofukukai
+		}
+		hidden_effect = {
+			set_politics = {
+				ruling_party = national_populist
+				elections_allowed = no
+			}
+			add_popularity = {
+				ideology = national_populist
+				popularity = 0.15
+			}
+			if = {
+				limit = {
+					has_focus_tree = SCB_JAP_Okawa_Successors
+					NOT = { has_completed_focus = JAP_okawa_mad_kings_throne }
+				}
+				complete_national_focus = JAP_okawa_mad_kings_throne
+			}
+		}
+	}
+
+	option = { #楢崎皐月（national_populist / paranormalism_subtype）
+		name = SCBJAP.352.c
+		ai_chance = {
+			base = 33
+		}
+		set_country_flag = JAP_okawa_successor_narasaki_satsuki
+		create_country_leader = {
+			name = "楢崎皐月"
+			picture = "gfx/leaders/JAP/Portrait_JAP_Narasaki_Satsuki.png"
+			expire = "1965.1.1"
+			ideology = paranormalism_subtype
+		}
+		set_party_name = {
+			ideology = national_populist
+			long_name = JAP_party_kaiikai_long
+			name = JAP_party_kaiikai
+		}
+		hidden_effect = {
+			set_politics = {
+				ruling_party = national_populist
+				elections_allowed = no
+			}
+			add_popularity = {
+				ideology = national_populist
+				popularity = 0.15
+			}
+			if = {
+				limit = {
+					has_focus_tree = SCB_JAP_Okawa_Successors
+					NOT = { has_completed_focus = JAP_okawa_mad_kings_throne }
+				}
+				complete_national_focus = JAP_okawa_mad_kings_throne
+			}
+		}
+	}
+}
