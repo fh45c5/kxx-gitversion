@@ -1484,46 +1484,17 @@ country_event = {
 		ai_chance = {
 			base = 35
 		}
-		country_event = SCBJAP.45
-		set_party_name = {
-			ideology = social_democrat
-			long_name = "新村运动"
-			name = "新村运动"
-		}
-		set_party_name = {
-			ideology = national_populist
-			long_name = "皇国农民自治联盟"
-			name = "皇国农民自治联盟"
-		}
-		set_party_name = {
-			ideology = totalist
-			long_name = "建国会"
-			name = "建国会"
-		}		
-		set_cosmetic_tag = JAP_nouhonsyugi
-		add_ideas = {
-			JAP_Kozaburo_Tachibana_hog_npo
-			JAP_Soetsu_Yanagi_for_npo
-			JAP_Ikki_Kita_eco_tot
-			JAP_Akira_Kazami_sec_ade
-		}
-		load_focus_tree = kozaburoa-2
-		mark_focus_tree_layout_dirty = yes		
+		clr_country_flag = SCB_JAP_okawa_buddhist_path
+		set_country_flag = SCB_JAP_okawa_tridemism_path
 	}
 	option = {
 		name = SCBJAP.44.c
 		ai_chance = {
 			base = 30
 		}
-		country_event = SCBJAP.46
-		set_cosmetic_tag = JAP_nichiren_redux
-		hidden_effect = {	
-			load_focus_tree = nichiren-japan
-			mark_focus_tree_layout_dirty = yes
-			complete_national_focus = JAPNICH_the_league_of_blood_incident
-		}		
+		clr_country_flag = SCB_JAP_okawa_tridemism_path
+		set_country_flag = SCB_JAP_okawa_buddhist_path
 	}
-
 }
 
 country_event = {
@@ -1817,6 +1788,10 @@ country_event = {
 
 	option = {
 		name = SCBJAP.47.a
+		ai_chance = { factor = 1 }
+		custom_effect_tooltip = SCBJAP.47.a.tt
+		clr_country_flag = SCB_JAP_kita_dream_officers
+		set_country_flag = SCB_JAP_kita_dream_people
 		set_country_flag = SCB_JAP_kitaokawa_path
 		load_focus_tree = SCB_JAP_Kita_Okawa_Nationalists
 		set_power_balance = {
@@ -1827,24 +1802,63 @@ country_event = {
 		complete_national_focus = JAP_kitaokawa_sixth_demon_king_arrives
 		mark_focus_tree_layout_dirty = yes
 		set_politics = {
-			ruling_party = authoritarian_democrat
+			ruling_party = totalist
 			elections_allowed = no
 		}
 		add_popularity = {
-			ideology = authoritarian_democrat
+			ideology = totalist
 			popularity = 0.35
-		}		
+		}
 		set_party_name = {
-			ideology = authoritarian_democrat
-			long_name = "看守内阁"
-			name = "看守内阁"
+			ideology = totalist
+			long_name = "日本国家改造派"
+			name = "改造派"
 		}
 		create_country_leader = {
 			name = "北一辉"
 			picture = "gfx/leaders/JAP/Portrait_JAP_Kita_Ikki.png"
 			expire = "1965.1.1"
-			ideology = transitional_government_subtype
-		}		
+			ideology = ikki_kita_thought_subtype
+		}
+		if = {
+			limit = { has_country_flag = KXX_hirohito_missing }
+			country_event = KXXJAP.153
+		}
+	}
+	option = {
+		name = SCBJAP.47.b
+		ai_chance = { factor = 1 }
+		custom_effect_tooltip = SCBJAP.47.b.tt
+		clr_country_flag = SCB_JAP_kita_dream_people
+		set_country_flag = SCB_JAP_kita_dream_officers
+		set_country_flag = SCB_JAP_kitaokawa_path
+		load_focus_tree = SCB_JAP_Kita_Okawa_Nationalists
+		set_power_balance = {
+			id = JAP_Kodo_Faction_balance
+			set_value = 0
+		}
+		set_cosmetic_tag = JAP_KITA
+		complete_national_focus = JAP_kitaokawa_sixth_demon_king_arrives
+		mark_focus_tree_layout_dirty = yes
+		set_politics = {
+			ruling_party = totalist
+			elections_allowed = no
+		}
+		add_popularity = {
+			ideology = totalist
+			popularity = 0.35
+		}
+		set_party_name = {
+			ideology = totalist
+			long_name = "日本国家改造派"
+			name = "改造派"
+		}
+		create_country_leader = {
+			name = "北一辉"
+			picture = "gfx/leaders/JAP/Portrait_JAP_Kita_Ikki.png"
+			expire = "1965.1.1"
+			ideology = ikki_kita_thought_subtype
+		}
 		if = {
 			limit = { has_country_flag = KXX_hirohito_missing }
 			country_event = KXXJAP.153
@@ -3626,71 +3640,112 @@ country_event = { #一君万民之维新
 	id = SCBJAP.306
 	immediate = { log = "[GetDateText]: [Root.GetName]: event SCBJAP.306" }
 	title = SCBJAP.306.t
-	desc = SCBJAP.306.d
+	desc = SCBJAP.306.desc
 	picture = GFX_report_event_JAP_coup
 
 	is_triggered_only = yes
 
-	option = { #极权-北一辉思想
+	option = { # 北一辉
 		name = SCBJAP.306.a
-		ai_chance = {
-			base = 50
-		}
-		remove_idea = JAP_koidea_veterans_councils
-		remove_idea = JAP_koidea_rikko_anjo_adherents
+		ai_chance = { base = 20 }
 		add_ideas = JAP_koidea_kita_totalist_thought
 		set_country_flag = SCB_JAP_kitaokawa_totalist
-		set_politics = {
-			ruling_party = totalist
-			elections_allowed = no
-		}
-		remove_all_ministers = yes
-		set_party_name = {
-			ideology = totalist
-			long_name = "日本国家改造派"
-			name = "改造派"
-		}
-		add_popularity = {
-			ideology = totalist
-			popularity = 0.35
-		}
-		create_country_leader = {
-			name = "北一辉"
-			picture = "gfx/leaders/JAP/Portrait_JAP_Kita_Ikki.png"
-			expire = "1965.1.1"
-			ideology = ikki_kita_thought_subtype
-		}
 		add_political_power = 100
 	}
 
-	option = { #民粹-昭和国家主义
+	option = { # 安藤辉三
 		name = SCBJAP.306.b
-		ai_chance = {
-			base = 50
-		}
-		remove_idea = JAP_koidea_veterans_councils
+		ai_chance = { base = 20 }
 		add_ideas = JAP_koidea_showa_statism
-		set_country_flag = SCB_JAP_kitaokawa_natpop
-		set_politics = {
-			ruling_party = national_populist
-			elections_allowed = no
-		}
-		remove_all_ministers = yes
 		set_party_name = {
 			ideology = national_populist
 			long_name = "昭和国家主义国民同盟"
 			name = "昭和国家同盟"
 		}
-		add_popularity = {
-			ideology = national_populist
-			popularity = 0.35
-		}
 		create_country_leader = {
-			name = "西田税"
-			picture = "gfx/leaders/JAP/Portrait_JAP_Nishida_Mitsugi.png"
+			name = "安藤辉三"
+			picture = "gfx/leaders/JAP/Portrait_JAP_Teruzo_Ando_KX.png"
 			expire = "1965.1.1"
 			ideology = natpop_showa_statism_subtype
 		}
+		set_politics = {
+			ruling_party = national_populist
+			elections_allowed = no
+		}
+		add_popularity = { ideology = national_populist popularity = 0.35 }
+		set_country_flag = SCB_JAP_kitaokawa_natpop
+		remove_all_ministers = yes
+		add_political_power = 100
+	}
+
+	option = { # 矶部浅一
+		name = SCBJAP.306.c
+		ai_chance = { base = 20 }
+		add_ideas = JAP_koidea_showa_statism
+		set_party_name = {
+			ideology = totalist
+			long_name = "昭和国家主义国民同盟"
+			name = "昭和国家同盟"
+		}
+		create_country_leader = {
+			name = "矶部浅一"
+			picture = "gfx/leaders/JAP/Portrait_JAP_Asaichi_Isobe_KX.png"
+			expire = "1965.1.1"
+			ideology = tot_showa_statism_subtype
+		}
+		set_politics = {
+			ruling_party = totalist
+			elections_allowed = no
+		}
+		set_country_flag = SCB_JAP_kitaokawa_totalist
+		remove_all_ministers = yes
+		add_political_power = 100
+	}
+
+	option = { # 田中泽二
+		name = SCBJAP.306.d
+		ai_chance = { base = 20 }
+		set_party_name = {
+			ideology = national_populist
+			long_name = JAP_party_nichiren_long
+			name = JAP_party_nichiren
+		}
+		create_country_leader = {
+			name = "田中泽二"
+			picture = "gfx/leaders/JAP/Portrait_JAP_Tanaka_Takuji.png"
+			expire = "1965.1.1"
+			ideology = natpop_nichiren_buddhism_subtype
+		}
+		set_politics = {
+			ruling_party = national_populist
+			elections_allowed = no
+		}
+		add_popularity = { ideology = national_populist popularity = 0.35 }
+		set_country_flag = SCB_JAP_kitaokawa_natpop
+		remove_all_ministers = yes
+		add_political_power = 100
+	}
+
+	option = { # 桥本欣五郎
+		name = SCBJAP.306.e
+		ai_chance = { base = 20 }
+		set_party_name = {
+			ideology = totalist
+			long_name = JAP_party_sakurakai_long
+			name = JAP_party_sakurakai
+		}
+		create_country_leader = {
+			name = "桥本欣五郎"
+			picture = "gfx/leaders/JAP/Portrait_JAP_Kingoro_Hashimoto_2.png"
+			expire = "1965.1.1"
+			ideology = tot_nihon_socialism_subtype
+		}
+		set_politics = {
+			ruling_party = totalist
+			elections_allowed = no
+		}
+		set_country_flag = SCB_JAP_kitaokawa_totalist
+		remove_all_ministers = yes
 		add_political_power = 100
 	}
 }
