@@ -8,7 +8,8 @@ focus_tree = {
 	shared_focus = JAP_land_reform_focus
 	shared_focus = JAP_revise_imperial_defence_policy
 
-	# 大川周明
+	# ==================== 大川周明主线 ====================
+
 	# “须佐之男”降临
 	focus = {
 		id = JAP_okawa_susanoo_descends
@@ -17,7 +18,20 @@ focus_tree = {
 		y = 0
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {}
+		ai_will_do = {
+			factor = 100
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_okawa_susanoo_descends"
+			add_political_power = 75
+			add_stability = 0.02
+			add_war_support = 0.03
+			add_popularity = {
+				ideology = totalist
+				popularity = 0.03
+			}
+			add_ideas = JAP_okawa_idea_susanoo_spirit
+		}
 	}
 
 	# 吾乃社会主义者
@@ -29,7 +43,24 @@ focus_tree = {
 		y = 1
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_okawa_i_am_a_socialist"
+			add_political_power = 50
+			add_popularity = {
+				ideology = totalist
+				popularity = 0.04
+			}
+			if = {
+				limit = { has_idea = JAP_okawa_idea_susanoo_spirit }
+				swap_ideas = {
+					remove_idea = JAP_okawa_idea_susanoo_spirit
+					add_idea = JAP_okawa_idea_national_socialist_creed
+				}
+			}
+			else = {
+				add_ideas = JAP_okawa_idea_national_socialist_creed
+			}
+		}
 	}
 
 	# 重组神武会
@@ -41,7 +72,14 @@ focus_tree = {
 		y = 2
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_okawa_reorganize_jinmukai"
+			add_political_power = 40
+			add_war_support = 0.03
+			add_manpower = 10000
+			army_experience = 20
+			add_ideas = JAP_okawa_idea_reorganized_jinmukai
+		}
 	}
 
 	# 帝国议会的结局？
@@ -53,7 +91,23 @@ focus_tree = {
 		y = 2
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_okawa_fate_of_the_imperial_diet"
+			add_political_power = 60
+			add_stability = -0.02
+			add_popularity = {
+				ideology = totalist
+				popularity = 0.04
+			}
+			add_popularity = {
+				ideology = market_liberal
+				popularity = -0.03
+			}
+			add_popularity = {
+				ideology = social_conservative
+				popularity = -0.03
+			}
+		}
 	}
 
 	# 自由精神生活之培养
@@ -65,7 +119,18 @@ focus_tree = {
 		y = 2
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_okawa_freedom_in_spiritual_life"
+			add_political_power = 35
+			add_stability = 0.03
+			add_ideas = JAP_okawa_idea_spiritual_freedom
+			add_tech_bonus = {
+				name = JAP_okawa_freedom_in_spiritual_life
+				bonus = 1
+				uses = 1
+				category = electronics
+			}
+		}
 	}
 
 	# 经济生活之友爱
@@ -78,7 +143,25 @@ focus_tree = {
 		y = 3
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_okawa_fraternity_in_economic_life"
+			add_political_power = 40
+			add_stability = 0.02
+			add_offsite_building = {
+				type = industrial_complex
+				level = 2
+			}
+			if = {
+				limit = { has_idea = JAP_okawa_idea_reorganized_jinmukai }
+				swap_ideas = {
+					remove_idea = JAP_okawa_idea_reorganized_jinmukai
+					add_idea = JAP_okawa_idea_economic_fraternity
+				}
+			}
+			else = {
+				add_ideas = JAP_okawa_idea_economic_fraternity
+			}
+		}
 	}
 
 	# 政治生活之平等
@@ -91,7 +174,25 @@ focus_tree = {
 		y = 3
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_okawa_equality_in_political_life"
+			add_political_power = 50
+			add_stability = 0.03
+			add_popularity = {
+				ideology = totalist
+				popularity = 0.03
+			}
+			if = {
+				limit = { has_idea = JAP_okawa_idea_spiritual_freedom }
+				swap_ideas = {
+					remove_idea = JAP_okawa_idea_spiritual_freedom
+					add_idea = JAP_okawa_idea_political_equality
+				}
+			}
+			else = {
+				add_ideas = JAP_okawa_idea_political_equality
+			}
+		}
 	}
 
 	# 经济改造和生产统制
@@ -103,7 +204,46 @@ focus_tree = {
 		y = 4
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_okawa_economic_reform_and_production_control"
+			add_political_power = 30
+			add_offsite_building = {
+				type = arms_factory
+				level = 2
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_tech_bonus = {
+				name = JAP_okawa_economic_reform_and_production_control
+				bonus = 1
+				uses = 1
+				category = industry
+			}
+			if = {
+				limit = { has_idea = JAP_okawa_idea_economic_fraternity }
+				swap_ideas = {
+					remove_idea = JAP_okawa_idea_economic_fraternity
+					add_idea = JAP_okawa_idea_production_control
+				}
+			}
+			else = {
+				add_ideas = JAP_okawa_idea_production_control
+			}
+		}
 	}
 
 	# 国家改造中枢之确立
@@ -116,7 +256,22 @@ focus_tree = {
 		y = 4
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_okawa_establish_state_reform_center"
+			add_political_power = 75
+			add_stability = 0.04
+			command_power = 25
+			if = {
+				limit = { has_idea = JAP_okawa_idea_national_socialist_creed }
+				swap_ideas = {
+					remove_idea = JAP_okawa_idea_national_socialist_creed
+					add_idea = JAP_okawa_idea_state_reform_center
+				}
+			}
+			else = {
+				add_ideas = JAP_okawa_idea_state_reform_center
+			}
+		}
 	}
 
 	# 瑞光寮与大川塾
@@ -128,7 +283,27 @@ focus_tree = {
 		y = 4
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_okawa_zuikoryo_and_okawa_academy"
+			add_political_power = 35
+			add_research_slot_until_six = yes
+			add_tech_bonus = {
+				name = JAP_okawa_zuikoryo_and_okawa_academy
+				bonus = 1
+				uses = 1
+				category = construction_tech
+			}
+			if = {
+				limit = { has_idea = JAP_okawa_idea_political_equality }
+				swap_ideas = {
+					remove_idea = JAP_okawa_idea_political_equality
+					add_idea = JAP_okawa_idea_okawa_academy
+				}
+			}
+			else = {
+				add_ideas = JAP_okawa_idea_okawa_academy
+			}
+		}
 	}
 
 	# 师法佐藤信渊之农政
@@ -141,7 +316,31 @@ focus_tree = {
 		y = 5
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_okawa_sato_nobuhiro_agrarian_policy"
+			add_political_power = 40
+			add_stability = 0.03
+			add_manpower = 12000
+			add_offsite_building = {
+				type = industrial_complex
+				level = 2
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					free_building_slots = {
+						building = infrastructure
+						size > 0
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
 	}
 
 	# 审视吾国二千六百年之历史
@@ -154,10 +353,21 @@ focus_tree = {
 		y = 5
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_okawa_review_2600_years_of_japan"
+			add_political_power = 60
+			add_stability = 0.04
+			add_war_support = 0.04
+			add_popularity = {
+				ideology = totalist
+				popularity = 0.04
+			}
+			army_experience = 25
+			navy_experience = 15
+		}
 	}
 
-	# “新亚细亚”之建设
+	# “新亚细亚”之建设（菱形收束清栏）
 	focus = {
 		id = JAP_okawa_build_a_new_asia
 		icon = GFX_goal_JAP_okawa_build_a_new_asia
@@ -167,10 +377,36 @@ focus_tree = {
 		y = 6
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_okawa_build_a_new_asia"
+			add_political_power = 60
+			add_war_support = 0.04
+			add_offsite_building = {
+				type = arms_factory
+				level = 1
+			}
+			if = {
+				limit = { has_idea = JAP_okawa_idea_production_control }
+				remove_idea = JAP_okawa_idea_production_control
+			}
+			if = {
+				limit = { has_idea = JAP_okawa_idea_okawa_academy }
+				remove_idea = JAP_okawa_idea_okawa_academy
+			}
+			if = {
+				limit = { has_idea = JAP_okawa_idea_state_reform_center }
+				swap_ideas = {
+					remove_idea = JAP_okawa_idea_state_reform_center
+					add_idea = JAP_okawa_idea_new_asia_vision
+				}
+			}
+			else = {
+				add_ideas = JAP_okawa_idea_new_asia_vision
+			}
+		}
 	}
 
-	# 有色人种之解放
+	# 有色人种之解放（无序双分支）
 	focus = {
 		id = JAP_okawa_liberation_of_colored_peoples
 		icon = GFX_goal_JAP_okawa_liberation_of_colored_peoples
@@ -179,10 +415,32 @@ focus_tree = {
 		y = 7
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_okawa_liberation_of_colored_peoples"
+			add_war_support = 0.05
+			add_manpower = 15000
+			army_experience = 25
+			if = {
+				limit = { has_idea = JAP_okawa_idea_new_asia_morality }
+				swap_ideas = {
+					remove_idea = JAP_okawa_idea_new_asia_morality
+					add_idea = JAP_okawa_idea_new_asia_full
+				}
+			}
+			else_if = {
+				limit = { has_idea = JAP_okawa_idea_new_asia_vision }
+				swap_ideas = {
+					remove_idea = JAP_okawa_idea_new_asia_vision
+					add_idea = JAP_okawa_idea_new_asia_liberation
+				}
+			}
+			else = {
+				add_ideas = JAP_okawa_idea_new_asia_liberation
+			}
+		}
 	}
 
-	# 世界道义之统一
+	# 世界道义之统一（无序双分支）
 	focus = {
 		id = JAP_okawa_unify_the_worlds_morality
 		icon = GFX_goal_JAP_okawa_unify_the_worlds_morality
@@ -191,7 +449,32 @@ focus_tree = {
 		y = 7
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_okawa_unify_the_worlds_morality"
+			add_political_power = 60
+			add_stability = 0.04
+			add_popularity = {
+				ideology = totalist
+				popularity = 0.03
+			}
+			if = {
+				limit = { has_idea = JAP_okawa_idea_new_asia_liberation }
+				swap_ideas = {
+					remove_idea = JAP_okawa_idea_new_asia_liberation
+					add_idea = JAP_okawa_idea_new_asia_full
+				}
+			}
+			else_if = {
+				limit = { has_idea = JAP_okawa_idea_new_asia_vision }
+				swap_ideas = {
+					remove_idea = JAP_okawa_idea_new_asia_vision
+					add_idea = JAP_okawa_idea_new_asia_morality
+				}
+			}
+			else = {
+				add_ideas = JAP_okawa_idea_new_asia_morality
+			}
+		}
 	}
 
 	# 大东亚共同宣言
@@ -204,59 +487,96 @@ focus_tree = {
 		y = 8
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_okawa_greater_east_asia_declaration"
+			add_political_power = 100
+			add_stability = 0.05
+			add_war_support = 0.05
+			if = {
+				limit = { has_idea = JAP_okawa_idea_new_asia_full }
+				swap_ideas = {
+					remove_idea = JAP_okawa_idea_new_asia_full
+					add_idea = JAP_okawa_idea_greater_east_asia
+				}
+			}
+			else_if = {
+				limit = { has_idea = JAP_okawa_idea_new_asia_liberation }
+				swap_ideas = {
+					remove_idea = JAP_okawa_idea_new_asia_liberation
+					add_idea = JAP_okawa_idea_greater_east_asia
+				}
+			}
+			else_if = {
+				limit = { has_idea = JAP_okawa_idea_new_asia_morality }
+				swap_ideas = {
+					remove_idea = JAP_okawa_idea_new_asia_morality
+					add_idea = JAP_okawa_idea_greater_east_asia
+				}
+			}
+			else_if = {
+				limit = { has_idea = JAP_okawa_idea_new_asia_vision }
+				swap_ideas = {
+					remove_idea = JAP_okawa_idea_new_asia_vision
+					add_idea = JAP_okawa_idea_greater_east_asia
+				}
+			}
+			else = {
+				add_ideas = JAP_okawa_idea_greater_east_asia
+			}
+			hidden_effect = {
+				country_event = {
+					id = SCBJAP.350
+					days = 7
+				}
+			}
+		}
 	}
 
-	# 三位继承人
-	# 疯王的王座
+	# ==================== 三位继承人 ====================
+
+	# 疯王的王座（由 SCBJAP.352 自动完成）
 	focus = {
 		id = JAP_okawa_mad_kings_throne
 		icon = GFX_goal_JAP_okawa_mad_kings_throne
+		available = {
+			always = no
+		}
 		relative_position_id = JAP_okawa_greater_east_asia_declaration
 		x = 0
 		y = 2
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_okawa_mad_kings_throne"
+			add_political_power = 25
+			add_stability = -0.02
+		}
 	}
+
+	# ---------- 继承人一：何盛三（阿么徒 / 新世界语） ----------
 
 	# 神鬼莫测的“何先生”
 	focus = {
 		id = JAP_okawa_mysterious_mr_ga
 		icon = GFX_goal_JAP_okawa_mysterious_mr_ga
 		prerequisite = { focus = JAP_okawa_mad_kings_throne }
+		available = {
+			has_country_flag = JAP_okawa_successor_ga_morizo
+		}
 		relative_position_id = JAP_okawa_mad_kings_throne
 		x = -4
 		y = 1
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {}
-	}
-
-	# 经天纬地的“希马诺夫”
-	focus = {
-		id = JAP_okawa_visionary_shimanov
-		icon = GFX_goal_JAP_okawa_visionary_shimanov
-		prerequisite = { focus = JAP_okawa_mad_kings_throne }
-		relative_position_id = JAP_okawa_mad_kings_throne
-		x = 0
-		y = 1
-		cost = 4
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {}
-	}
-
-	# 燮理阴阳的“第三教师”
-	focus = {
-		id = JAP_okawa_third_teacher
-		icon = GFX_goal_JAP_okawa_third_teacher
-		prerequisite = { focus = JAP_okawa_mad_kings_throne }
-		relative_position_id = JAP_okawa_mad_kings_throne
-		x = 4
-		y = 1
-		cost = 4
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_okawa_mysterious_mr_ga"
+			add_political_power = 50
+			add_popularity = {
+				ideology = totalist
+				popularity = 0.05
+			}
+			add_ideas = JAP_okawa_idea_ga_network
+		}
 	}
 
 	# 新世界语主义泛亚运动
@@ -269,49 +589,30 @@ focus_tree = {
 		y = 2
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_okawa_pan_asian_nova_esperantism"
+			add_political_power = 40
+			add_stability = 0.02
+			add_tech_bonus = {
+				name = JAP_okawa_pan_asian_nova_esperantism
+				bonus = 1
+				uses = 1
+				category = electronics
+			}
+			if = {
+				limit = { has_idea = JAP_okawa_idea_ga_network }
+				swap_ideas = {
+					remove_idea = JAP_okawa_idea_ga_network
+					add_idea = JAP_okawa_idea_ga_nova_esperanto
+				}
+			}
+			else = {
+				add_ideas = JAP_okawa_idea_ga_nova_esperanto
+			}
+		}
 	}
 
-	# 从大和到突厥的回教纽带
-	focus = {
-		id = JAP_okawa_islamic_belt_yamato_to_turkestan
-		icon = GFX_goal_JAP_okawa_islamic_belt_yamato_to_turkestan
-		prerequisite = { focus = JAP_okawa_visionary_shimanov }
-		relative_position_id = JAP_okawa_mad_kings_throne
-		x = -1
-		y = 2
-		cost = 4
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {}
-	}
-
-	# 跨越大陆的“共同事业”
-	focus = {
-		id = JAP_okawa_common_task_across_the_continent
-		icon = GFX_goal_JAP_okawa_common_task_across_the_continent
-		prerequisite = { focus = JAP_okawa_visionary_shimanov }
-		relative_position_id = JAP_okawa_mad_kings_throne
-		x = 1
-		y = 2
-		cost = 4
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {}
-	}
-
-	# 卡塔卡姆那的遗产
-	focus = {
-		id = JAP_okawa_legacy_of_katakamuna
-		icon = GFX_goal_JAP_okawa_legacy_of_katakamuna
-		prerequisite = { focus = JAP_okawa_third_teacher }
-		relative_position_id = JAP_okawa_mad_kings_throne
-		x = 4
-		y = 2
-		cost = 4
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {}
-	}
-
-	# 东方灵性宗教大统一
+	# 东方灵性宗教大统一（无序双分支）
 	focus = {
 		id = JAP_okawa_unify_eastern_spiritual_religions
 		icon = GFX_goal_JAP_okawa_unify_eastern_spiritual_religions
@@ -321,10 +622,35 @@ focus_tree = {
 		y = 3
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_okawa_unify_eastern_spiritual_religions"
+			add_political_power = 45
+			add_stability = 0.04
+			add_popularity = {
+				ideology = totalist
+				popularity = 0.03
+			}
+			if = {
+				limit = { has_idea = JAP_okawa_idea_ga_amoto }
+				swap_ideas = {
+					remove_idea = JAP_okawa_idea_ga_amoto
+					add_idea = JAP_okawa_idea_ga_esperanto_full
+				}
+			}
+			else_if = {
+				limit = { has_idea = JAP_okawa_idea_ga_nova_esperanto }
+				swap_ideas = {
+					remove_idea = JAP_okawa_idea_ga_nova_esperanto
+					add_idea = JAP_okawa_idea_ga_spiritual_unity
+				}
+			}
+			else = {
+				add_ideas = JAP_okawa_idea_ga_spiritual_unity
+			}
+		}
 	}
 
-	# 阿么徒的普罗爱国主义
+	# 阿么徒的普罗爱国主义（无序双分支）
 	focus = {
 		id = JAP_okawa_amotous_proletarian_patriotism
 		icon = GFX_goal_JAP_okawa_amotous_proletarian_patriotism
@@ -334,47 +660,32 @@ focus_tree = {
 		y = 3
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {}
-	}
-
-	# 从理想日本到理想欧亚
-	focus = {
-		id = JAP_okawa_from_ideal_japan_to_ideal_eurasia
-		icon = GFX_goal_JAP_okawa_from_ideal_japan_to_ideal_eurasia
-		prerequisite = { focus = JAP_okawa_islamic_belt_yamato_to_turkestan }
-		prerequisite = { focus = JAP_okawa_common_task_across_the_continent }
-		relative_position_id = JAP_okawa_mad_kings_throne
-		x = 0
-		y = 3
-		cost = 4
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {}
-	}
-
-	# 静电三法与炭素埋设
-	focus = {
-		id = JAP_okawa_electrostatics_and_buried_charcoal
-		icon = GFX_goal_JAP_okawa_electrostatics_and_buried_charcoal
-		prerequisite = { focus = JAP_okawa_legacy_of_katakamuna }
-		relative_position_id = JAP_okawa_mad_kings_throne
-		x = 3
-		y = 3
-		cost = 4
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {}
-	}
-
-	# 植物波农法与优生之国
-	focus = {
-		id = JAP_okawa_plant_wave_farming
-		icon = GFX_goal_JAP_okawa_plant_wave_farming
-		prerequisite = { focus = JAP_okawa_legacy_of_katakamuna }
-		relative_position_id = JAP_okawa_mad_kings_throne
-		x = 5
-		y = 3
-		cost = 4
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_okawa_amotous_proletarian_patriotism"
+			add_war_support = 0.04
+			add_manpower = 12000
+			add_offsite_building = {
+				type = industrial_complex
+				level = 2
+			}
+			if = {
+				limit = { has_idea = JAP_okawa_idea_ga_spiritual_unity }
+				swap_ideas = {
+					remove_idea = JAP_okawa_idea_ga_spiritual_unity
+					add_idea = JAP_okawa_idea_ga_esperanto_full
+				}
+			}
+			else_if = {
+				limit = { has_idea = JAP_okawa_idea_ga_nova_esperanto }
+				swap_ideas = {
+					remove_idea = JAP_okawa_idea_ga_nova_esperanto
+					add_idea = JAP_okawa_idea_ga_amoto
+				}
+			}
+			else = {
+				add_ideas = JAP_okawa_idea_ga_amoto
+			}
+		}
 	}
 
 	# 照耀世界的南十字星
@@ -388,7 +699,191 @@ focus_tree = {
 		y = 4
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_okawa_southern_cross_illuminates_the_world"
+			add_political_power = 75
+			add_stability = 0.04
+			add_war_support = 0.04
+			add_offsite_building = {
+				type = arms_factory
+				level = 2
+			}
+			if = {
+				limit = { has_idea = JAP_okawa_idea_ga_esperanto_full }
+				swap_ideas = {
+					remove_idea = JAP_okawa_idea_ga_esperanto_full
+					add_idea = JAP_okawa_idea_ga_southern_cross
+				}
+			}
+			else_if = {
+				limit = { has_idea = JAP_okawa_idea_ga_spiritual_unity }
+				swap_ideas = {
+					remove_idea = JAP_okawa_idea_ga_spiritual_unity
+					add_idea = JAP_okawa_idea_ga_southern_cross
+				}
+			}
+			else_if = {
+				limit = { has_idea = JAP_okawa_idea_ga_amoto }
+				swap_ideas = {
+					remove_idea = JAP_okawa_idea_ga_amoto
+					add_idea = JAP_okawa_idea_ga_southern_cross
+				}
+			}
+			else = {
+				add_ideas = JAP_okawa_idea_ga_southern_cross
+			}
+		}
+	}
+
+	# ---------- 继承人二：嶋野三郎（希马诺夫 / 欧亚共福主义） ----------
+
+	# 经天纬地的“希马诺夫”
+	focus = {
+		id = JAP_okawa_visionary_shimanov
+		icon = GFX_goal_JAP_okawa_visionary_shimanov
+		prerequisite = { focus = JAP_okawa_mad_kings_throne }
+		available = {
+			has_country_flag = JAP_okawa_successor_shimano_saburo
+		}
+		relative_position_id = JAP_okawa_mad_kings_throne
+		x = 0
+		y = 1
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_okawa_visionary_shimanov"
+			add_political_power = 50
+			add_popularity = {
+				ideology = national_populist
+				popularity = 0.05
+			}
+			add_ideas = JAP_okawa_idea_shimano_eurasian_circle
+		}
+	}
+
+	# 从大和到突厥的回教纽带（无序双分支）
+	focus = {
+		id = JAP_okawa_islamic_belt_yamato_to_turkestan
+		icon = GFX_goal_JAP_okawa_islamic_belt_yamato_to_turkestan
+		prerequisite = { focus = JAP_okawa_visionary_shimanov }
+		relative_position_id = JAP_okawa_mad_kings_throne
+		x = -1
+		y = 2
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_okawa_islamic_belt_yamato_to_turkestan"
+			add_political_power = 40
+			add_war_support = 0.03
+			add_manpower = 10000
+			army_experience = 20
+			if = {
+				limit = { has_idea = JAP_okawa_idea_shimano_common_task }
+				swap_ideas = {
+					remove_idea = JAP_okawa_idea_shimano_common_task
+					add_idea = JAP_okawa_idea_shimano_eurasian_axis
+				}
+			}
+			else_if = {
+				limit = { has_idea = JAP_okawa_idea_shimano_eurasian_circle }
+				swap_ideas = {
+					remove_idea = JAP_okawa_idea_shimano_eurasian_circle
+					add_idea = JAP_okawa_idea_shimano_islamic_belt
+				}
+			}
+			else = {
+				add_ideas = JAP_okawa_idea_shimano_islamic_belt
+			}
+		}
+	}
+
+	# 跨越大陆的“共同事业”（无序双分支）
+	focus = {
+		id = JAP_okawa_common_task_across_the_continent
+		icon = GFX_goal_JAP_okawa_common_task_across_the_continent
+		prerequisite = { focus = JAP_okawa_visionary_shimanov }
+		relative_position_id = JAP_okawa_mad_kings_throne
+		x = 1
+		y = 2
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_okawa_common_task_across_the_continent"
+			add_political_power = 40
+			add_offsite_building = {
+				type = industrial_complex
+				level = 2
+			}
+			add_tech_bonus = {
+				name = JAP_okawa_common_task_across_the_continent
+				bonus = 1
+				uses = 1
+				category = industry
+			}
+			if = {
+				limit = { has_idea = JAP_okawa_idea_shimano_islamic_belt }
+				swap_ideas = {
+					remove_idea = JAP_okawa_idea_shimano_islamic_belt
+					add_idea = JAP_okawa_idea_shimano_eurasian_axis
+				}
+			}
+			else_if = {
+				limit = { has_idea = JAP_okawa_idea_shimano_eurasian_circle }
+				swap_ideas = {
+					remove_idea = JAP_okawa_idea_shimano_eurasian_circle
+					add_idea = JAP_okawa_idea_shimano_common_task
+				}
+			}
+			else = {
+				add_ideas = JAP_okawa_idea_shimano_common_task
+			}
+		}
+	}
+
+	# 从理想日本到理想欧亚
+	focus = {
+		id = JAP_okawa_from_ideal_japan_to_ideal_eurasia
+		icon = GFX_goal_JAP_okawa_from_ideal_japan_to_ideal_eurasia
+		prerequisite = { focus = JAP_okawa_islamic_belt_yamato_to_turkestan }
+		prerequisite = { focus = JAP_okawa_common_task_across_the_continent }
+		relative_position_id = JAP_okawa_mad_kings_throne
+		x = 0
+		y = 3
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_okawa_from_ideal_japan_to_ideal_eurasia"
+			add_political_power = 60
+			add_stability = 0.03
+			add_offsite_building = {
+				type = arms_factory
+				level = 2
+			}
+			if = {
+				limit = { has_idea = JAP_okawa_idea_shimano_eurasian_axis }
+				swap_ideas = {
+					remove_idea = JAP_okawa_idea_shimano_eurasian_axis
+					add_idea = JAP_okawa_idea_shimano_ideal_eurasia
+				}
+			}
+			else_if = {
+				limit = { has_idea = JAP_okawa_idea_shimano_islamic_belt }
+				swap_ideas = {
+					remove_idea = JAP_okawa_idea_shimano_islamic_belt
+					add_idea = JAP_okawa_idea_shimano_ideal_eurasia
+				}
+			}
+			else_if = {
+				limit = { has_idea = JAP_okawa_idea_shimano_common_task }
+				swap_ideas = {
+					remove_idea = JAP_okawa_idea_shimano_common_task
+					add_idea = JAP_okawa_idea_shimano_ideal_eurasia
+				}
+			}
+			else = {
+				add_ideas = JAP_okawa_idea_shimano_ideal_eurasia
+			}
+		}
 	}
 
 	# 成吉思汗的继承者们
@@ -401,7 +896,178 @@ focus_tree = {
 		y = 4
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_okawa_heirs_of_genghis_khan"
+			add_political_power = 75
+			add_war_support = 0.05
+			add_manpower = 15000
+			army_experience = 30
+			if = {
+				limit = { has_idea = JAP_okawa_idea_shimano_ideal_eurasia }
+				swap_ideas = {
+					remove_idea = JAP_okawa_idea_shimano_ideal_eurasia
+					add_idea = JAP_okawa_idea_shimano_genghis_heirs
+				}
+			}
+			else = {
+				add_ideas = JAP_okawa_idea_shimano_genghis_heirs
+			}
+		}
+	}
+
+	# ---------- 继承人三：楢崎皐月（卡塔卡姆那 / 第三教师） ----------
+
+	# 燮理阴阳的“第三教师”
+	focus = {
+		id = JAP_okawa_third_teacher
+		icon = GFX_goal_JAP_okawa_third_teacher
+		prerequisite = { focus = JAP_okawa_mad_kings_throne }
+		available = {
+			has_country_flag = JAP_okawa_successor_narasaki_satsuki
+		}
+		relative_position_id = JAP_okawa_mad_kings_throne
+		x = 4
+		y = 1
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_okawa_third_teacher"
+			add_political_power = 50
+			add_popularity = {
+				ideology = national_populist
+				popularity = 0.05
+			}
+			add_ideas = JAP_okawa_idea_narasaki_third_teacher
+		}
+	}
+
+	# 卡塔卡姆那的遗产
+	focus = {
+		id = JAP_okawa_legacy_of_katakamuna
+		icon = GFX_goal_JAP_okawa_legacy_of_katakamuna
+		prerequisite = { focus = JAP_okawa_third_teacher }
+		relative_position_id = JAP_okawa_mad_kings_throne
+		x = 4
+		y = 2
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_okawa_legacy_of_katakamuna"
+			add_political_power = 40
+			add_research_slot_until_six = yes
+			add_tech_bonus = {
+				name = JAP_okawa_legacy_of_katakamuna
+				bonus = 1
+				uses = 1
+				category = electronics
+			}
+			if = {
+				limit = { has_idea = JAP_okawa_idea_narasaki_third_teacher }
+				swap_ideas = {
+					remove_idea = JAP_okawa_idea_narasaki_third_teacher
+					add_idea = JAP_okawa_idea_narasaki_katakamuna
+				}
+			}
+			else = {
+				add_ideas = JAP_okawa_idea_narasaki_katakamuna
+			}
+		}
+	}
+
+	# 静电三法与炭素埋设（无序双分支）
+	focus = {
+		id = JAP_okawa_electrostatics_and_buried_charcoal
+		icon = GFX_goal_JAP_okawa_electrostatics_and_buried_charcoal
+		prerequisite = { focus = JAP_okawa_legacy_of_katakamuna }
+		relative_position_id = JAP_okawa_mad_kings_throne
+		x = 3
+		y = 3
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_okawa_electrostatics_and_buried_charcoal"
+			add_offsite_building = {
+				type = arms_factory
+				level = 2
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_tech_bonus = {
+				name = JAP_okawa_electrostatics_and_buried_charcoal
+				bonus = 1
+				uses = 1
+				category = industry
+			}
+			if = {
+				limit = { has_idea = JAP_okawa_idea_narasaki_plant_wave }
+				swap_ideas = {
+					remove_idea = JAP_okawa_idea_narasaki_plant_wave
+					add_idea = JAP_okawa_idea_narasaki_applied_katakamuna
+				}
+			}
+			else_if = {
+				limit = { has_idea = JAP_okawa_idea_narasaki_katakamuna }
+				swap_ideas = {
+					remove_idea = JAP_okawa_idea_narasaki_katakamuna
+					add_idea = JAP_okawa_idea_narasaki_electrostatics
+				}
+			}
+			else = {
+				add_ideas = JAP_okawa_idea_narasaki_electrostatics
+			}
+		}
+	}
+
+	# 植物波农法与优生之国（无序双分支）
+	focus = {
+		id = JAP_okawa_plant_wave_farming
+		icon = GFX_goal_JAP_okawa_plant_wave_farming
+		prerequisite = { focus = JAP_okawa_legacy_of_katakamuna }
+		relative_position_id = JAP_okawa_mad_kings_throne
+		x = 5
+		y = 3
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_okawa_plant_wave_farming"
+			add_stability = 0.03
+			add_manpower = 12000
+			add_offsite_building = {
+				type = industrial_complex
+				level = 2
+			}
+			if = {
+				limit = { has_idea = JAP_okawa_idea_narasaki_electrostatics }
+				swap_ideas = {
+					remove_idea = JAP_okawa_idea_narasaki_electrostatics
+					add_idea = JAP_okawa_idea_narasaki_applied_katakamuna
+				}
+			}
+			else_if = {
+				limit = { has_idea = JAP_okawa_idea_narasaki_katakamuna }
+				swap_ideas = {
+					remove_idea = JAP_okawa_idea_narasaki_katakamuna
+					add_idea = JAP_okawa_idea_narasaki_plant_wave
+				}
+			}
+			else = {
+				add_ideas = JAP_okawa_idea_narasaki_plant_wave
+			}
+		}
 	}
 
 	# 贯穿潜象界与现世的神歌
@@ -415,8 +1081,45 @@ focus_tree = {
 		y = 4
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_okawa_divine_song_across_realms"
+			add_political_power = 75
+			add_stability = 0.04
+			add_war_support = 0.04
+			add_tech_bonus = {
+				name = JAP_okawa_divine_song_across_realms
+				bonus = 1
+				uses = 1
+				category = construction_tech
+			}
+			if = {
+				limit = { has_idea = JAP_okawa_idea_narasaki_applied_katakamuna }
+				swap_ideas = {
+					remove_idea = JAP_okawa_idea_narasaki_applied_katakamuna
+					add_idea = JAP_okawa_idea_narasaki_divine_song
+				}
+			}
+			else_if = {
+				limit = { has_idea = JAP_okawa_idea_narasaki_electrostatics }
+				swap_ideas = {
+					remove_idea = JAP_okawa_idea_narasaki_electrostatics
+					add_idea = JAP_okawa_idea_narasaki_divine_song
+				}
+			}
+			else_if = {
+				limit = { has_idea = JAP_okawa_idea_narasaki_plant_wave }
+				swap_ideas = {
+					remove_idea = JAP_okawa_idea_narasaki_plant_wave
+					add_idea = JAP_okawa_idea_narasaki_divine_song
+				}
+			}
+			else = {
+				add_ideas = JAP_okawa_idea_narasaki_divine_song
+			}
+		}
 	}
+
+	# ---------- 最终收束 ----------
 
 	# 惟新世界
 	focus = {
@@ -428,6 +1131,44 @@ focus_tree = {
 		y = 5
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus JAP_okawa_a_renewed_world"
+			add_political_power = 100
+			add_stability = 0.05
+			add_war_support = 0.05
+			add_manpower = 15000
+			add_offsite_building = {
+				type = industrial_complex
+				level = 3
+			}
+			add_offsite_building = {
+				type = arms_factory
+				level = 3
+			}
+			if = {
+				limit = { has_idea = JAP_okawa_idea_ga_southern_cross }
+				swap_ideas = {
+					remove_idea = JAP_okawa_idea_ga_southern_cross
+					add_idea = JAP_okawa_idea_a_renewed_world
+				}
+			}
+			else_if = {
+				limit = { has_idea = JAP_okawa_idea_shimano_genghis_heirs }
+				swap_ideas = {
+					remove_idea = JAP_okawa_idea_shimano_genghis_heirs
+					add_idea = JAP_okawa_idea_a_renewed_world
+				}
+			}
+			else_if = {
+				limit = { has_idea = JAP_okawa_idea_narasaki_divine_song }
+				swap_ideas = {
+					remove_idea = JAP_okawa_idea_narasaki_divine_song
+					add_idea = JAP_okawa_idea_a_renewed_world
+				}
+			}
+			else = {
+				add_ideas = JAP_okawa_idea_a_renewed_world
+			}
+		}
 	}
 }
