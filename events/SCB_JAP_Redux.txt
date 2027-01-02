@@ -1461,8 +1461,8 @@ country_event = {
 		set_cosmetic_tag = JAP_SHUMEI
 		remove_all_ministers = yes
 		add_ideas = {
-			JAP_Okawa_Shumei_hog_tot
-			JAP_Kametaro_Mitsukawa_for_npo
+			JAP_Kametaro_Mitsukawa_hog_tot
+			JAP_Hirota_Koki_for_npo
 			JAP_Atsutaro_Suyama_eco_tot
 			JAP_Seishiro_Itagaki_sec_npo
 		}		
@@ -4199,6 +4199,7 @@ country_event = { #疯王的王座：从三位继承人中选出一人
 			base = 34
 		}
 		set_country_flag = JAP_okawa_successor_ga_morizo
+		set_cosmetic_tag = JAP_GA_MORIZO
 		create_country_leader = {
 			name = "何盛三"
 			picture = "gfx/leaders/JAP/Portrait_JAP_Ga_Morizo.png"
@@ -4235,6 +4236,7 @@ country_event = { #疯王的王座：从三位继承人中选出一人
 			base = 33
 		}
 		set_country_flag = JAP_okawa_successor_shimano_saburo
+		set_cosmetic_tag = JAP_SHIMANO
 		create_country_leader = {
 			name = "嶋野三郎"
 			picture = "gfx/leaders/JAP/Portrait_JAP_Shimano_Saburo.png"
@@ -4271,6 +4273,7 @@ country_event = { #疯王的王座：从三位继承人中选出一人
 			base = 33
 		}
 		set_country_flag = JAP_okawa_successor_narasaki_satsuki
+		set_cosmetic_tag = JAP_NARASAKI
 		create_country_leader = {
 			name = "楢崎皐月"
 			picture = "gfx/leaders/JAP/Portrait_JAP_Narasaki_Satsuki.png"
@@ -4299,5 +4302,258 @@ country_event = { #疯王的王座：从三位继承人中选出一人
 				complete_national_focus = JAP_okawa_mad_kings_throne
 			}
 		}
+	}
+}
+
+# ==================== 大川周明：大东亚共同宣言 ====================
+country_event = { #大东亚共同宣言（复用 SCBJAP.314 模板；选项B暗中触发松泽病院链）
+	id = SCBJAP.353
+	immediate = { log = "[GetDateText]: [Root.GetName]: event SCBJAP.353" }
+	title = SCBJAP.353.t
+	desc = SCBJAP.353.d
+	picture = GFX_report_event_JAP_announcement
+
+	is_triggered_only = yes
+
+	option = { #神采奕奕：解锁大亚细亚联盟决议，向控制北平的势力递出约章
+		name = SCBJAP.353.a
+		ai_chance = {
+			base = 50
+		}
+		custom_effect_tooltip = SCB_JAP_okawa_asia_union_decision_unlock
+		set_country_flag = SCB_JAP_ko_asia_union_claimed
+		add_political_power = 25
+		add_war_support = 0.05
+		if = {
+			limit = {
+				608 = { NOT = { is_controlled_by = ROOT } }
+				NOT = { 608 = { controller = { has_war_with = ROOT } } }
+			}
+			608 = {
+				controller = {
+					set_country_flag = SCB_JAP_ko_beiping_invitation
+					country_event = { id = SCBJAP.316 }
+				}
+			}
+		}
+	}
+
+	option = { #精力不济：表面与 SCBJAP.314.b 相同，实则隐藏触发 SCBJAP.350 入院事件链
+		name = SCBJAP.353.b
+		ai_chance = {
+			base = 50
+		}
+		custom_effect_tooltip = SCB_JAP_okawa_not_well_tt
+		set_country_flag = SCB_JAP_ko_asia_union_declined
+		add_political_power = 75
+		add_stability = 0.05
+		add_war_support = 0.03
+		hidden_effect = {
+			country_event = {
+				id = SCBJAP.350
+				days = 10
+			}
+		}
+	}
+}
+
+# ==================== 泛亚达成后的全球核心隐藏事件 ====================
+country_event = { #北一辉（义勇之将校线）：亚细亚一统后的全球视野
+	id = SCBJAP.354
+	immediate = { log = "[GetDateText]: [Root.GetName]: event SCBJAP.354" }
+	title = SCBJAP.354.t
+	desc = SCBJAP.354.d
+	picture = GFX_report_event_JAP_announcement
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		has_focus_tree = SCB_JAP_Kita_Okawa_Nationalists
+		has_completed_focus = JAP_kitaokawa_righteous_officers
+		has_country_flag = SCB_JAP_ko_asia_union_claimed
+		NOT = { has_country_flag = SCB_JAP_ko_world_federation_signed }
+		NOT = { has_cosmetic_tag = JAP_IKKI_KITA_WORLD }
+		SCB_JAP_controls_all_pan_asia_states = yes
+	}
+
+	mean_time_to_happen = {
+		days = 15
+	}
+
+	option = { #迈向革命大帝国：全球核心与全球版国名国旗
+		name = SCBJAP.354.a
+		ai_chance = {
+			base = 0
+		}
+		set_cosmetic_tag = JAP_IKKI_KITA_WORLD
+		every_state = { add_core_of = ROOT }
+		add_political_power = 100
+		add_war_support = 0.10
+	}
+
+	option = { #止步于亚细亚革命改造联盟
+		name = SCBJAP.354.b
+		ai_chance = {
+			base = 100
+		}
+		add_political_power = 150
+		add_stability = 0.10
+		add_war_support = 0.05
+	}
+}
+
+country_event = { #大川周明本人：大亚细亚一统后的世界道义统一
+	id = SCBJAP.355
+	immediate = { log = "[GetDateText]: [Root.GetName]: event SCBJAP.355" }
+	title = SCBJAP.355.t
+	desc = SCBJAP.355.d
+	picture = GFX_report_event_JAP_announcement
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		has_focus_tree = SCB_JAP_Okawa_Successors
+		has_completed_focus = JAP_okawa_greater_east_asia_declaration
+		has_country_flag = SCB_JAP_ko_asia_union_claimed
+		NOT = { has_country_flag = SCB_JAP_ko_asia_union_declined }
+		NOT = { has_country_flag = JAP_okawa_successor_ga_morizo }
+		NOT = { has_country_flag = JAP_okawa_successor_shimano_saburo }
+		NOT = { has_country_flag = JAP_okawa_successor_narasaki_satsuki }
+		NOT = { has_cosmetic_tag = JAP_SHUMEI_WORLD }
+		SCB_JAP_controls_all_pan_asia_states = yes
+	}
+
+	mean_time_to_happen = {
+		days = 15
+	}
+
+	option = { #迈向世界道义大帝国：全球核心与全球版国名国旗
+		name = SCBJAP.355.a
+		ai_chance = {
+			base = 0
+		}
+		set_cosmetic_tag = JAP_SHUMEI_WORLD
+		every_state = { add_core_of = ROOT }
+		add_political_power = 100
+		add_war_support = 0.10
+	}
+
+	option = { #止步于大亚细亚联盟
+		name = SCBJAP.355.b
+		ai_chance = {
+			base = 100
+		}
+		add_political_power = 150
+		add_stability = 0.10
+		add_war_support = 0.05
+	}
+}
+
+# ==================== 三位继承人「惟新世界」收束事件 ====================
+country_event = { #何盛三：新世界帝国（全球核心）
+	id = SCBJAP.356
+	immediate = { log = "[GetDateText]: [Root.GetName]: event SCBJAP.356" }
+	title = SCBJAP.356.t
+	desc = SCBJAP.356.d
+	picture = GFX_report_event_JAP_announcement
+
+	is_triggered_only = yes
+
+	option = { #宣告新世界帝国：全球核心与扩张后旗帜
+		name = SCBJAP.356.a
+		ai_chance = {
+			base = 100
+		}
+		set_cosmetic_tag = JAP_GA_MORIZO_WORLD
+		every_state = { add_core_of = ROOT }
+		add_political_power = 100
+		add_war_support = 0.10
+		add_stability = 0.05
+	}
+
+	option = { #暂且维持新日本帝国
+		name = SCBJAP.356.b
+		ai_chance = {
+			base = 0
+		}
+		add_political_power = 150
+		add_stability = 0.10
+		add_war_support = 0.05
+	}
+}
+
+country_event = { #嶋野三郎：欧亚共福帝国（欧亚核心）
+	id = SCBJAP.357
+	immediate = { log = "[GetDateText]: [Root.GetName]: event SCBJAP.357" }
+	title = SCBJAP.357.t
+	desc = SCBJAP.357.d
+	picture = GFX_report_event_JAP_announcement
+
+	is_triggered_only = yes
+
+	option = { #宣告欧亚共福帝国：欧亚核心与扩张后旗帜
+		name = SCBJAP.357.a
+		ai_chance = {
+			base = 100
+		}
+		set_cosmetic_tag = JAP_SHIMANO_EURASIA
+		every_state = {
+			limit = {
+				OR = {
+					is_on_continent = asia
+					is_on_continent = india
+					is_on_continent = middle_east
+					is_on_continent = europe
+				}
+			}
+			add_core_of = ROOT
+		}
+		add_political_power = 100
+		add_war_support = 0.10
+		add_stability = 0.05
+	}
+
+	option = { #暂且维持东亚共福帝国
+		name = SCBJAP.357.b
+		ai_chance = {
+			base = 0
+		}
+		add_political_power = 150
+		add_stability = 0.10
+		add_war_support = 0.05
+	}
+}
+
+country_event = { #楢崎皐月：弥盛地（全球核心）
+	id = SCBJAP.358
+	immediate = { log = "[GetDateText]: [Root.GetName]: event SCBJAP.358" }
+	title = SCBJAP.358.t
+	desc = SCBJAP.358.d
+	picture = GFX_report_event_JAP_announcement
+
+	is_triggered_only = yes
+
+	option = { #将世界化为弥盛地：全球核心与扩张后旗帜
+		name = SCBJAP.358.a
+		ai_chance = {
+			base = 100
+		}
+		set_cosmetic_tag = JAP_NARASAKI_IYASHIROCHI
+		every_state = { add_core_of = ROOT }
+		add_political_power = 100
+		add_war_support = 0.10
+		add_stability = 0.05
+	}
+
+	option = { #暂且维持阿希雅国
+		name = SCBJAP.358.b
+		ai_chance = {
+			base = 0
+		}
+		add_political_power = 150
+		add_stability = 0.10
+		add_war_support = 0.05
 	}
 }
