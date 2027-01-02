@@ -1,0 +1,444 @@
+﻿capital = 117
+
+oob = "SIC"
+set_naval_oob= "SIC_naval"
+
+set_research_slots = 3
+
+### Starting Technologies ###
+if = {
+	limit = {
+		NOT = { has_dlc = "No Step Back" }
+	}
+	set_technology = {
+		gwtank = 1
+		basic_light_tank = 1
+	}
+}
+if = {
+	limit = {
+		has_dlc = "No Step Back"
+	}
+	set_technology = {
+		gwtank_chassis = 1
+		basic_light_tank_chassis = 1
+	}
+	create_equipment_variant = {
+			name = "L5/21"		# Fiat 3000 mod.30
+			type = light_tank_chassis_0
+			show_position = no
+			parent_version = 0
+			modules = {
+				main_armament_slot = tank_small_cannon
+				turret_type_slot = tank_light_one_man_tank_turret
+				suspension_type_slot = tank_bogie_suspension
+				armor_type_slot = tank_riveted_armor
+				engine_type_slot = tank_gasoline_engine
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 1
+			}
+	}
+	create_equipment_variant = {
+			name = "L3/34"		# L3/35
+			type = light_tank_chassis_1
+			show_position = no
+			parent_version = 0
+			modules = {
+				main_armament_slot = tank_heavy_machine_gun
+				turret_type_slot = tank_light_fixed_superstructure_turret
+				suspension_type_slot = tank_bogie_suspension
+				armor_type_slot = tank_riveted_armor
+				engine_type_slot = tank_gasoline_engine
+				special_type_slot_1 = secondary_turret_hmg		# Both HMGs were twinned but hoi4 can't portray that
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 1
+				tank_nsb_armor_upgrade = 1
+			}
+	}
+	create_equipment_variant = {
+			name = "M10/33"		# Ansaldo 10t
+			type = medium_tank_chassis_0
+			show_position = no
+			parent_version = 0
+			modules = {
+				main_armament_slot = tank_small_cannon
+				turret_type_slot = tank_light_one_man_tank_turret
+				suspension_type_slot = tank_bogie_suspension
+				armor_type_slot = tank_riveted_armor
+				engine_type_slot = tank_gasoline_engine
+				special_type_slot_1 = secondary_turret_hmg
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 1
+			}
+	}
+}
+set_technology = {
+	basic_train = 1
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	tech_support = 1
+	tech_engineers = 1
+	tech_trucks = 1
+	motorised_infantry = 1
+	gw_artillery = 1
+}
+
+if = {
+	limit = { has_dlc = "By Blood Alone" }
+		set_air_oob = "SIC_air_bba"
+		set_technology = {
+			aa_lmg = 1
+			early_bombs = 1
+			engines_1 = 1
+			iw_small_airframe = 1
+			iw_medium_airframe = 1
+			iw_large_airframe = 1
+			air_torpedoe_1 = 1
+			bba_early_transport_plane = 1
+		}
+		SRI_BBA_air_variants = yes
+	else = {
+		set_air_oob = "SIC_air_legacy"
+		set_technology = {
+			early_fighter = 1
+			naval_bomber1 = 1
+			early_bomber = 1
+			CAS1 = 1
+			early_transport_plane = 1
+		}
+	}
+}
+
+### Navy - MtG ###
+set_technology = {
+	early_ship_hull_light = 1
+	basic_ship_hull_light = 1
+	early_ship_hull_cruiser = 1
+	basic_ship_hull_cruiser = 1
+	panzerschiffe = 1
+	early_ship_hull_submarine = 1
+	basic_ship_hull_submarine = 1
+	early_ship_hull_carrier = 1
+	basic_ship_hull_carrier = 1
+	early_ship_hull_heavy = 1
+	basic_ship_hull_heavy = 1
+	pre_dreadnoughts = 1
+	
+	basic_naval_mines = 1
+	submarine_mine_laying = 1
+
+	## Modules##
+	basic_battery = 1
+	basic_light_battery = 1
+	
+	basic_heavy_battery = 1
+	basic_depth_charges = 1
+	basic_torpedo = 1
+	improved_ship_torpedo_launcher = 1
+	basic_cruiser_armor_scheme = 1
+	basic_heavy_armor_scheme = 1
+	sonar = 1
+
+	### Transport ###
+	mtg_transport = 1
+}
+country_event = { id = sic.1010 days = 20 }
+
+set_convoys = 50
+set_stability = 0.55
+set_war_support = 0.20
+starting_train_buffer = 1
+
+give_military_access = PAP
+give_guarantee = PAP
+add_to_array = { PAP.guarantor_array = SIC }
+clr_country_flag = LEADER_GUI_VISIBLE
+country_event = { id = sic.1 days = 1 }
+country_event = { id = sic.61 days = 720 }
+set_country_flag = NR_LEADER_GUI_VISIBLE
+set_country_flag = SIC_Ferdinand_Pius_di_Borbone_visible_tt
+add_ideas = {
+	SIC_bourbon_restoration_idea
+	SIC_identity_question_idea
+	SIC_shipyard_profits
+	SIC_pretty_much_feudalism
+	SIC_crime_problem
+	SIC_Luigi_Sturzo_hog_sco
+	SIC_Ernesto_Vassallo_for_sco
+	SIC_Pasquale_Saraceno_eco_sco
+	SIC_Carlo_De_Cardona_sec_sco
+}
+
+set_politics = {
+	ruling_party = social_conservative
+	last_election = "1932.5.5"
+	election_frequency = 60
+	elections_allowed = yes
+}
+
+set_popularities = {
+	totalist = 0
+	syndicalist = 0
+	radical_socialist = 8
+	social_democrat = 10
+	social_liberal = 10
+	market_liberal = 12
+	social_conservative = 30
+	authoritarian_democrat = 8
+	paternal_autocrat = 12
+	national_populist = 10
+}
+
+create_country_leader = {# Amadeo Bordiga
+	name = "Amadeo Bordiga"
+	picture = "gfx/leaders/SIC/Portrait_SIC_Amadeo_Bordiga.png"
+	expire = "1.1.1"
+	ideology = bordigism_subtype
+}
+create_country_leader = {# Girolamo Li Causi
+	name = "Girolamo Li Causi"
+	picture = "gfx/leaders/SIC/Portrait_SIC_Girolamo_Li_Causi.png"
+	expire = "1.1.1"
+	ideology = syndicalist_subtype
+}
+create_country_leader = {# Riccardo Lombardi
+	name = "Riccardo Lombardi"
+	desc = "POLITICS_RICCARDO_LOMBARDI_DESC"
+	picture = "gfx/leaders/SIC/Portrait_SIC_Riccardo_Lombardi.png"
+	expire = "1.1.1"
+	ideology = fascism_subtype
+}
+create_country_leader = {# Gaetano Salvemini
+	name = "Gaetano Salvemini"
+	picture = "gfx/leaders/SIC/Portrait_SIC_Gaetano_Salvemini.png"
+	expire = "1.1.1"
+	ideology = concretismo_subtype
+}
+create_country_leader = {# Francesco Saverio Nitti
+	name = "Francesco Saverio Nitti"
+	picture = "gfx/leaders/SIC/Portrait_SIC_Francesco_Saverio_Nitti.png"
+	expire = "1.1.1"
+	ideology = radical_liberalism_subtype
+}
+create_country_leader = {# Benedetto Croce
+	name = "Benedetto Croce"
+	picture = "gfx/leaders/SIC/Portrait_SIC_Benedetto_Croce.png"
+	expire = "1.1.1"
+	ideology = liberalism_spirit_subtype
+}
+create_country_leader = {# Luigi Sturzo
+	name = "Luigi Sturzo"
+	picture = "gfx/leaders/SIC/Portrait_SIC_Luigi_Sturzo.png"
+	expire = "1.1.1"
+	ideology = popularism_subtype
+}
+create_country_leader = {# Pietro Lanza di Scalea
+	name = "Pietro Lanza di Scalea"
+	picture = "gfx/leaders/SIC/Portrait_SIC_Pietro_Lanza_di_Scalea.png"
+	expire = "1.1.1"
+	ideology = authdem_agrarianism_subtype
+}
+create_country_leader = {# Carlo Alianello
+	name = "Carlo Alianello"
+	picture = "gfx/leaders/SIC/Portrait_SIC_Carlo_Alianello.png"
+	expire = "1.1.1"
+	ideology = neoborbonismo_subtype
+}
+create_country_leader = {# Giovanni Preziosi
+	name = "Giovanni Preziosi"
+	picture = "gfx/leaders/SIC/Portrait_SIC_Giovanni_Preziosi.png"
+	expire = "1.1.1"
+	ideology = integralism_subtype
+}
+
+### Generals and Field Marshal
+create_field_marshal = {# Alessandro Pirzio Biroli
+	name = "Alessandro Pirzio Biroli"
+	portrait_path = "gfx/leaders/SIC/Portrait_SIC_Alessandro_Pirzio_Biroli.png"
+	traits = {
+		trait_cautious
+		brilliant_strategist
+		organizer
+		logistics_wizard
+	}
+	id = 540
+	skill = 2
+	attack_skill = 1
+	defense_skill = 1
+	planning_skill = 2
+	logistics_skill = 3
+}
+create_corps_commander = {# Giovanni Messe
+	name = "Giovanni Messe"
+	portrait_path = "gfx/leaders/SIC/Portrait_SIC_Giovanni_Messe.png"
+	traits = {
+		cavalry_officer
+		organizer
+	}
+	id = 541
+	skill = 4
+	attack_skill = 3
+	defense_skill = 4
+	planning_skill = 3
+	logistics_skill = 3
+}
+create_corps_commander = {# Antonio Gualano
+	name = "Antonio Gualano"
+	portrait_path = "gfx/leaders/SIC/Portrait_SIC_Gualano.png"
+	traits = {
+		politically_connected
+		inflexible_strategist
+	}
+	id = 542
+	skill = 1
+	attack_skill = 1
+	defense_skill = 1
+	planning_skill = 1
+	logistics_skill = 1
+}
+create_corps_commander = {# Giuseppe Izzo
+	name = "Giuseppe Izzo"
+	portrait_path = "gfx/leaders/SIC/Portrait_SIC_Izzo.png"
+	traits = {
+		career_officer
+		infantry_officer
+		infantry_leader
+	}
+	id = 543
+	skill = 2
+	attack_skill = 2
+	defense_skill = 2
+	planning_skill = 1
+	logistics_skill = 2
+}
+create_corps_commander = {# Carlo Geloso
+	name = "Carlo Geloso"
+	portrait_path = "gfx/leaders/SIC/Portrait_SIC_Carlo_Geloso.png"
+	traits = {
+		SIC_camicie_nere_trait
+		politically_connected
+		trait_reckless
+		infantry_leader
+	}
+	id = 544
+	skill = 1
+	attack_skill = 1
+	defense_skill = 1
+	planning_skill = 1
+	logistics_skill = 2
+}
+create_corps_commander = {
+	name = "Ubaldo Soddu"
+	portrait_path = "gfx/leaders/SIC/Portrait_SIC_Ubaldo_Soddu.png"
+	traits = {
+		SIC_camicie_nere_trait
+		career_officer 
+		trait_cautious
+	}
+	skill = 1
+	attack_skill = 1
+	defense_skill = 1
+	planning_skill = 1
+	logistics_skill = 1
+}
+create_corps_commander = {
+	name = "Mario Arisio"
+	portrait_path = "gfx/leaders/SIC/Portrait_SIC_Mario_Arisio.png"
+	traits = {
+		trait_reckless
+	}
+	skill = 2
+	attack_skill = 2
+	defense_skill = 1
+	planning_skill = 1
+	logistics_skill = 3
+}
+
+create_corps_commander = {
+	name = "Pietro Ago"
+	portrait_path = "gfx/leaders/SIC/Portrait_SIC_Pietro_Ago.png"
+	traits = {
+		career_officer
+		artillery_specialist
+	}
+	skill = 3
+	attack_skill = 2
+	defense_skill = 3
+	planning_skill = 2
+	logistics_skill = 3
+}
+
+### Admirals ###
+create_navy_leader = {
+	name = "Giulio Ingianni"
+	portrait_path = "gfx/leaders/SIC/Portrait_SIC_Ingianni.png"
+	id = 546
+	traits = { navy_career_officer }
+	skill = 2
+	attack_skill = 2
+	defense_skill = 1
+	maneuvering_skill = 2
+	coordination_skill = 2
+}
+create_navy_leader = {
+	name = "Salvatore Todaro"
+	portrait_path = "gfx/leaders/SIC/Portrait_SIC_Salvatore_Todaro.png"
+	traits = {
+		seawolf
+	}
+	id = 547
+	skill = 3
+	attack_skill = 3
+	defense_skill = 3
+	maneuvering_skill = 2
+	coordination_skill = 3
+}
+create_navy_leader = {
+	name = "Antonino Toscano"
+	portrait_path = "gfx/leaders/SIC/Portrait_SIC_Toscano.png"
+	id = 548
+	traits = { war_hero }
+	skill = 2
+	attack_skill = 2
+	defense_skill = 2
+	maneuvering_skill = 1
+	coordination_skill = 2
+}
+create_navy_leader = {
+	name = "Romeo Oliva"
+	portrait_path = "gfx/leaders/SIC/Portrait_SIC_Romeo_Oliva.png"
+	traits = {spotter}
+	id = 549
+	skill = 2
+	attack_skill = 1
+	defense_skill = 2
+	maneuvering_skill = 2
+	coordination_skill = 2
+}
+create_navy_leader = {
+	name = "Luigi Rizzo"
+	portrait_path = "gfx/leaders/SIC/Portrait_SIC_Luigi_Rizzo.png"
+	traits = {seawolf}
+	id = 1550
+	skill = 2
+	attack_skill = 3
+	defense_skill = 1
+	maneuvering_skill = 2
+	coordination_skill = 2
+}
+
+# Decisions
+
+### Integration ###
+SIC_enable_integration = yes
+
+### Scientists
+
+recruit_character = SIC_Umberto_Nobile
+recruit_character = SIC_Gaetano_Crocco
+recruit_character = SIC_Ettore_Majorana
+
+SIC_start_naval_variant = yes

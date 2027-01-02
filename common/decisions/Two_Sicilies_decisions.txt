@@ -1,0 +1,105 @@
+SIC_catholicisis_category = {
+	SIC_terror_attack_target = {
+		icon = generic_nationalism
+
+		visible = {
+			has_completed_focus = SIC_cru_heresy_god
+			FROM = {
+				has_socialist_government = yes
+			}
+		}
+
+		target_array = global.european_tags_array
+		target_root_trigger = {
+			has_completed_focus = SIC_cru_heresy_god
+		}
+		target_trigger = {
+			FROM = {
+				has_socialist_government = yes
+			}
+		}
+
+		custom_cost_trigger = {
+			has_manpower > 500
+		}
+		custom_cost_text = manpower_for_police
+		days_remove = 10
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 0
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision TUR_increase_police_presence"
+			add_manpower = -500
+		}
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove FRA_invade_liberation_target target: [From.GetName]"
+			FROM = {
+				add_timed_idea = {
+					idea = SIC_terror_attack
+					days = 180
+				}
+			}
+
+		}
+	}
+}
+political_actions = {
+	SIC_near_collapse = {
+		icon = generic_ignite_civil_war
+
+		allowed = { always = no } #manually activated
+
+		available = {
+			hidden_trigger = { always = no }
+		}
+
+		selectable_mission = no
+		days_mission_timeout = 150
+		is_good = no
+		fire_only_once = yes
+
+		cancel_trigger = {
+			NOT = {
+				has_idea = SIC_identity_question_idea
+			}
+		}
+		timeout_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision timeout PLX_surviving_german_invasion_ger"
+			add_war_support = -0.10
+			add_stability = -0.10
+			custom_effect_tooltip = SIC_collapse_tooltip
+			if = {
+				limit = {
+					has_completed_focus = SIC_fs_split
+				}
+				#insert mafia
+				country_event = sic.1737
+			}
+			else_if = {
+				limit = {
+					has_completed_focus = SIC_fc_moderate
+				}
+				#insert freemason
+				country_event = sic.1740
+			}
+			else_if = {
+				limit = {
+					has_completed_focus = SIC_ft_preserve
+				}
+				#insert unity movement
+				
+				country_event = sic.1738
+			}
+			
+		}
+
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision PLX_surviving_german_invasion_ger"
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+	}	
+}
